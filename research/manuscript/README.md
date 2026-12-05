@@ -1,5 +1,36 @@
 # MDN manuscript and reproduction guide
 
+## Travelling fronts in multidimensional binary carrying
+
+The [engineer's guide](../../output/pdf/carrying_eight_engineers_guide.pdf)
+starts with the numbers written in four cells and follows the carries by hand.
+[Editable guide source](carrying_eight_engineers_guide.tex)
+
+The [binary carrying paper](../../output/pdf/travelling_carry_fronts.pdf)
+classifies nonnegative origin piles in every dimension. In three directions
+eight through eleven give a translating front. Twelve is the first seed
+whose incoming mass grows exponentially. The appendix illustrates the
+directional tenth, its mixed product, and the fractal display of one third.
+[LaTeX source](travelling_carry_fronts.tex) ·
+[Proofs and numerical certificates](../carry_geometry/README.md) ·
+[Manuscript audit](travelling_carry_fronts_audit.md)
+
+To reproduce the thresholds and compile the paper, run from the repository root
+with Python 3 and a LaTeX distribution that includes TikZ.
+
+```bash
+python3 research/carry_geometry/carries.py
+python3 -m unittest discover -s research/carry_geometry -v
+mkdir -p build/binary-carry-paper
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build/binary-carry-paper research/manuscript/travelling_carry_fronts.tex
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build/binary-carry-paper research/manuscript/travelling_carry_fronts.tex
+```
+
+To build the illustrated guide, run the same two LaTeX commands with
+`research/manuscript/carrying_eight_engineers_guide.tex` as the input.
+
+## Boundary-sensitive products and periodic carry patterns
+
 David Gaden's [manuscript](../../output/pdf/mdn_carry_dynamics.pdf),
 *Boundary-sensitive products and periodic carry patterns in a two-dimensional
 radix system*, is a draft for independent proof and novelty review.

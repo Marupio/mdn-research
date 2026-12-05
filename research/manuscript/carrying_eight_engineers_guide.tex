@@ -1,0 +1,337 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{tgheros}
+\usepackage[letterpaper,left=0.92in,right=0.92in,top=0.74in,bottom=0.78in,footskip=0.38in]{geometry}
+\usepackage{amsmath,booktabs,graphicx,array,tabularx,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What happens when you carry eight? An engineer's guide to multidimensional numbers},pdfauthor={David Gaden}}
+\graphicspath{{research/carry_geometry/}{../carry_geometry/}}
+\definecolor{ink}{HTML}{172D33}
+\definecolor{teal}{HTML}{11686A}
+\definecolor{slate}{HTML}{4E6177}
+\definecolor{light}{HTML}{E8F3F0}
+\definecolor{gridline}{HTML}{CDD9D8}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.2pt plus 0.5pt}
+\renewcommand{\arraystretch}{1.24}
+\newcommand{\pagetitle}[1]{{\sffamily\bfseries\fontsize{24}{28}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\topic}[1]{\par\addvspace{7pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\figtext}[1]{{\small #1\par}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\sffamily\color{slate}Multidimensional numbers \enspace/\enspace An engineer's guide}
+\fancyfoot[R]{\small\sffamily\color{slate}\thepage}
+\raggedbottom
+\begin{document}
+
+\pagetitle{What happens when you carry eight?}
+{\large\sffamily David Gaden}\par
+Think of a grid drawn on paper. The whole grid represents one number,
+a multidimensional number (MDN). Write a 5 in one cell. The formal paper
+calls that ``five chips.'' A chip is one unit of the number written there.
+You can do the entire experiment with a pencil and an eraser.
+
+\topic{Try one carry by hand}
+In ordinary binary, a pair of units in one place can be replaced by a
+single unit in the next place. In a three-direction MDN, each cell has
+three forward neighbours, one along each axis. Cross out a
+pair in the original cell and add 1 to \emph{each} of those neighbours.
+
+Start with 5 and three empty neighbours. There are two pairs in 5, with
+1 left over. Do the carry twice. Here is the entire change.
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& Original cell & \(x\) neighbour & \(y\) neighbour & \(z\) neighbour\\
+\midrule
+Before carrying & \textbf{5} & 0 & 0 & 0\\
+After the first pair & 3 & 1 & 1 & 1\\
+After the second pair & \textbf{1} & \textbf{2} & \textbf{2} & \textbf{2}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The entries in the last row add up to 7. Yet the whole grid still represents
+five. How can that be? In ordinary decimal, ten ones can be written as one
+ten because the \emph{places} matter. Here the carry rule defines which
+changes of place preserve the number. Adding up the marks on paper tells
+us how busy the carrying process is. It doesn't tell us which number
+the whole grid represents.
+
+\topic{Now let the neighbours carry too}
+Whenever a cell contains a pair, apply the same rule. A finished binary
+display has only 0s and 1s. We can now ask a practical question. If you
+put a whole number in a single cell and let it carry, will you ever finish
+writing its binary display? Call the cells one forward step from the
+start layer 1, those two steps away layer 2, and so on.
+
+\begin{center}
+\begin{tabularx}{.96\linewidth}{@{}>{\bfseries}lX@{}}
+\toprule
+At the starting cell & What happens on a three-direction grid\\
+\midrule
+0 through 7 & Carrying finishes. Every occupied cell holds a 1.\\
+8 through 11 & A pattern of numbers moves across the grid forever, leaving a regular trail of 1s.\\
+12 and above & The sum of the numbers arriving at each new layer eventually grows exponentially.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+That middle range is the puzzle. Every carry turns two units into three,
+yet eight can carry forever with exactly the same amount arriving on
+each new layer from layer three onward.
+
+\newpage
+\pagetitle{Follow the eight}
+Write 8 at the origin, the cell where the three axes meet. It contains four
+pairs, so each of the three neighbouring cells gets 4. A total of 12 arrives
+one step from the start. Those three cells each have two pairs. Each adds
+2 to its three neighbours, so a total of 18 arrives two steps from the start.
+Some cells receive contributions from more than one neighbour.
+
+A \textbf{layer} is all the cells reached in the same number of forward
+steps. The paper calls the pattern waiting on the newest layer the
+\textbf{front}. To read the picture, imagine slicing a cubic grid across
+a corner. Each triangular slice below is one layer. A label is the number
+in that cell just before you carry it.
+
+\begin{center}
+\includegraphics[width=\linewidth,trim=0bp 61bp 0bp 31bp,clip]{binary_eight.png}
+\end{center}
+\figtext{On layer 3, the middle cell holds 6. The six cells marked 3 each leave
+one behind, as do the three cells marked 1. The light dots on the later
+layers are empty cells.}
+
+\topic{Why the pattern can keep moving forever}
+Add the labels on layer 3 and you get 27. Nine units stay behind as settled
+1s. That leaves 18 units in pairs. Those nine pairs each send one unit in
+three directions, so \textbf{27 units arrive on the next layer}.
+The same accounting works on layers 4 and 5.
+
+Matching totals alone would leave open what happens next. Look instead
+at the first and last pictures. Every label has returned to the same
+place \emph{within the pattern}. On the actual grid, every one of those
+cells is now one step farther along \(x\), one along \(y\), and one along
+\(z\). The rule is identical there. It must produce the same next three
+pictures, then the same three again. Every cycle writes another 27 permanent
+1s. At any finite stopping point you must also keep the numbers still
+waiting to be carried.
+
+\topic{Could a clever sequence of carries finish the job?}
+Suppose a cell has received 5. To leave at most 1, it must carry at
+least two pairs. Allowing a negative final digit gives it the option to
+carry \emph{more}. Three pairs would leave \(-1\) and send an extra 1 to
+each neighbour. Starting before the first affected layer and applying
+this reasoning one layer at a time, even a sequence that undoes some
+carries must, on balance, carry at least as much at each cell as the
+ordinary procedure. Eight requires carries at endlessly many cells.
+That is why every finite way of writing it has some entry of 2 or more.
+Four, meanwhile, finishes with thirteen 1s. Adding that grid to itself
+gives an ordinary, exact eight whose binary display can never be finished.
+
+\newpage
+\pagetitle{Why seven stops and twelve grows}
+For seven, the totals arriving on successive layers are
+\(\mathbf{7,\ 9,\ 9,\ 9,\ 3,\ 0}\). Once a layer receives zero, the work is
+over. Starting with a smaller number can only send the same amount or
+less to each cell. That settles every starting number below seven too.
+
+Why do 9, 10 and 11 travel with eight? Start with 8 or 9 and each of the
+first three neighbours gets 4. Start with 10 or 11 and each gets 5.
+Both 4 and 5 contain two pairs, so each neighbour sends exactly the same
+amount onward. The extra units stay behind. By layer two the four
+calculations agree cell for cell.
+
+\topic{Twelve passes a limit eight never reaches}
+A bigger early total alone proves little. Seven also grows at first.
+To see why twelve really does grow forever, take the most generous
+possible view of how many units future cells could keep. Each binary cell
+can keep at most one. On layer 11 there are 78 possible cells, followed
+by 91 on layer 12 and 105 on layer 13.
+
+There is a conversion factor between layers. Every two units that go
+forward produce three arrivals. So a unit kept one layer later accounts
+for only \(2/3\) of a unit in today's total. A unit kept two layers later
+accounts for \((2/3)^2\). Expressed in layer-11 units, the most that
+\emph{all remaining layers together} could keep is
+\[
+  78 + \tfrac{2}{3}\times91 + (\tfrac{2}{3})^2\times105
+       + \text{all later layers} = \mathbf{324}.
+\]
+Starting with twelve actually delivers \textbf{378} units to layer 11.
+Even after allowing every possible future cell to keep one, at least
+54 layer-11 units must keep propagating. Ten layers later those 54 alone
+account for at least \(54(3/2)^{10}\) arrivals. The proof also shows that
+the ratio of one layer's total to the previous layer's approaches \(3/2\).
+Every larger starting pile passes the same test.
+
+\topic{What changes with the number of directions?}
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Binary grid & Finishes & Travels in a repeating pattern & Grows exponentially\\
+\midrule
+1 or 2 directions & Every starting pile & --- & ---\\
+3 directions & 0--7 & 8--11 & 12 and above\\
+4 directions & 0--3 & 4--7 & 8 and above\\
+5 or more & 0--3 & --- & 4 and above\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table starts every pile at one cell. In four directions the travelling
+pattern repeats after four layers and leaves 32 ones per cycle. With five
+directions, a starting 4 already delivers 10 to a single cell five layers
+later, enough to run two copies of the original process.
+
+For other bases, compare the units spent on a carry with the number of
+neighbours receiving one. If you spend more than you send, every finite
+nonnegative start finishes. If it spends exactly as many as it sends, carrying still finishes. For a positive
+total to persist forever, eventually nothing could settle anywhere. Along
+an exposed outer edge each cell would then have to divide its incoming
+whole number exactly by the base forever. Even a very large whole number
+eventually runs out of such divisions. When a carry sends more than it
+spends, sufficiently large starting piles grow. Which other bases also
+allow a travelling middle range remains open here.
+
+\newpage
+\pagetitle{Choose a direction for a tenth}
+Now return to the original MDN grid, with \textbf{two directions in base ten}.
+A carry takes ten units out of a cell and adds one to its right neighbour
+and one to its upper neighbour. The origin is the \emph{unity cell}.
+One unit written there means one.
+
+\topic{The same number can have different displays}
+Start with 1 at unity. Subtract ten there and add one at each forward
+neighbour. The new display reads \(-9\) at unity, \(+1\) at the right and
+\(+1\) above. Undo that move and you have your original 1 again.
+That freedom to write the same MDN several ways is \textbf{polymorphism}.
+Here we are using the carry as an equality that can be applied in either
+direction, so a negative cell entry is allowed.
+
+\topic{A directional tenth has a mirror image}
+An integer entered at unity treats the two directions alike. For a fraction
+you choose a primary axis, the \textbf{fraxis}. With \(x\) primary, the
+first term of a tenth sits one step left of unity. Each further term goes
+one more step left and one step up, alternating in sign. With \(y\) primary,
+exchange left for down and up for right. The selections are mirror images
+across the diagonal \(x=y\).
+
+\begin{center}
+\begin{tikzpicture}[x=.66cm,y=.66cm,>=Stealth,
+ dot/.style={circle,minimum size=5.7mm,inner sep=0pt,font=\sffamily\bfseries\small,text=white}]
+ \draw[gridline,step=1] (-3,-3) grid (2,2);
+ \draw[slate,->] (-3.5,0)--(2.55,0) node[right]{\(x\)};
+ \draw[slate,->] (0,-3.45)--(0,2.5) node[above]{\(y\)};
+ \draw[gridline,dashed] (-2.9,-2.9)--(1.9,1.9);
+ \draw[teal,very thick,->] (-1,0)--(-3.48,2.48);
+ \draw[slate,very thick,->] (0,-1)--(2.48,-3.48);
+ \foreach \x/\y/\sign in {-1/0/+,-2/1/-,-3/2/+}
+   \node[dot,fill=teal] at (\x,\y) {\(\sign\)};
+ \foreach \x/\y/\sign in {0/-1/+,1/-2/-,2/-3/+}
+   \node[dot,fill=slate] at (\x,\y) {\(\sign\)};
+ \fill[ink] (0,0) circle (2pt);
+ \node[anchor=south west,fill=white,inner sep=1.5pt,font=\sffamily\small] at (.12,.08){unity};
+ \node[teal,anchor=east,font=\sffamily\small] at (-3.5,1.4){\(x\) primary};
+ \node[slate,anchor=west,font=\sffamily\small] at (2.6,-2.25){\(y\) primary};
+\end{tikzpicture}
+\end{center}
+\figtext{The signs mean \(+1\) and \(-1\). Each coloured line shows a separate
+entry. You can stop after any number of terms. With two terms, multiplying
+the \(x\) entry by ten leaves \(+1\) at unity and \(-1\) two steps left
+and two steps up. That distant entry records where you stopped.}
+
+\topic{What makes the mixed product ``fuzzy''?}
+Multiply the two directional tenths, stopping them at the same length.
+In grid multiplication, you multiply the signs and add the positions.
+Watch the cell one step left and one step down from unity. The two first
+terms land there together, contributing \(+1\). The two second terms
+also land there, contributing \((-1)(-1)=+1\). Each matching pair adds
+one more, and only matching pairs land there. No lower layer feeds that cell.
+
+So with five terms on each side the cell reads 5. With six, it reads
+\(-4\) if the ten display digits are \(-4,-3,\ldots,5\). Six carries as
+\(10-4\). With ten terms it reads 0, and with eleven it reads 1. Extending
+both ends changes this digit in a ten-step cycle. That reproducible
+dependence on where you stop is what ``fuzzy'' means in this example.
+
+\newpage
+\pagetitle{Why one third draws a fractal}
+Enter the decimal digits \(0.333\ldots\) with \(x\) as the primary axis.
+The first 3 produces a tenths cascade. The next 3 produces a hundredths
+cascade. The next produces a thousandths cascade. They occupy different
+diagonals. When you carry, each cell can pass a contribution to two
+neighbours, so contributions from different diagonals meet.
+
+To see the pattern, give each decimal place its own column and each step
+along its cascade its own row. Thus the first column follows the tenths
+diagonal from the preceding page. Move one column right and you follow
+the hundredths diagonal. The bottom row contains the original string of
+3s. Mark a square wherever the settled digit is nonzero.
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \offset/\side in {0/3,4.25/9,8.5/27}{
+ \begin{scope}[xshift=\offset cm]
+ \pgfmathtruncatemacro{\last}{\side-1}
+ \begin{scope}[scale={2.48/\side}]
+ \foreach \i in {0,...,\last}{
+  \foreach \j in {0,...,\last}{
+   \pgfmathtruncatemacro{\occupied}{
+     (mod(\i,3)+mod(\j,3)<3) &&
+     (mod(div(\i,3),3)+mod(div(\j,3),3)<3) &&
+     (div(\i,9)+div(\j,9)<3)}
+   \ifnum\occupied=1 \fill[teal] (\i,\j) rectangle ++(1,1);\fi
+  }
+ }
+ \ifnum\side=3
+   \draw[gridline,line width=.4pt] (0,0) grid (3,3);
+   \foreach \x/\y/\digit in {0/0/3,1/0/3,2/0/3,0/1/-4,1/1/3,0/2/3}
+     \node[white,font=\sffamily\bfseries\small] at (\x+.5,\y+.5){\(\digit\)};
+   \foreach \x/\y in {2/1,1/2,2/2}
+     \node[slate,font=\sffamily\small] at (\x+.5,\y+.5){0};
+ \fi
+ \draw[slate,line width=.45pt] (0,0) rectangle (\side,\side);
+ \end{scope}
+ \node[anchor=north,font=\sffamily\small] at (1.24,-.12){\(\side\times\side\) cells};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+\figtext{All three views start at the same cell. From left to right they include
+more decimal places and more rows. The small view shows the actual digits.
+In the larger views teal means any nonzero digit and white means zero.}
+
+\topic{Why the holes recur at larger scales}
+Consider a cell one column over and one row up from the bottom left.
+There are two shortest routes to it. You can go across then up, or up then across.
+One more column over, reaching the same row takes two steps across and
+one up. There are three routes, since the up step can come first, second
+or last. Counting those routes at every cell builds Pascal's triangle.
+
+For a third, the proof in the paper shows exactly what survives decimal
+carrying. If the route count divides evenly by three, the settled digit
+is zero. If it leaves a remainder, the digit is nonzero. You can check
+the two examples in the first picture. Two routes give the middle 3.
+Three routes give the 0 just to its right. This statement uses the signed
+digits \(-4\) through 5. We enter a finite string of threes with no carry
+coming in from beyond its end, then extend the string. Each cell in the
+picture eventually settles.
+
+Enlarge the first square by a factor of three in each direction. It now
+contains nine blocks the size of the first picture. Six repeat the same
+occupied shape and three are empty. Enlarge it again and the same thing
+happens. There are \textbf{6, then 36, then 216} occupied cells in the
+three views. That exact repetition across scales is what makes this
+display a fractal.
+
+In the binary experiment, you could slide one triangular slice of eight
+onto a later one and match their entries. Here you can enlarge a window
+of the decimal third and find six smaller copies of its occupied pattern
+inside. Those are two distinct predictions you can see for yourself.
+\end{document}

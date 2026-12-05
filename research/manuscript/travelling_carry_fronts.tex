@@ -1,0 +1,414 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,titling,tikz}
+\setlength{\droptitle}{-3.8em}
+\posttitle{\par\end{center}\vspace{-0.6em}}
+\postauthor{\end{tabular}\par\end{center}\vspace{-0.6em}}
+\postdate{\par\end{center}\vspace{-0.8em}}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,caption}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Travelling fronts in multidimensional binary carrying},pdfauthor={David Gaden}}
+\graphicspath{{research/carry_geometry/}{../carry_geometry/}}
+\captionsetup{font=small,labelfont=bf}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb Z_{\geq 0}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\title{Travelling fronts in multidimensional binary carrying}
+\author{David Gaden}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A site of the nonnegative cubic lattice fires by spending two chips and
+sending one to each of its three forward neighbours. For a pile of \(N\)
+chips at the origin we classify the entire evolution. Piles of at most
+seven halt. For eight through eleven, from layer three onward the incoming
+configuration repeats every three layers, translated by \((1,1,1)\), and deposits nine permanent
+ones per layer. For every \(N\ge12\) the incoming mass on layer \(n\)
+is asymptotic to \(C_N(3/2)^n\) with \(C_N>0\). The travelling regime
+also obstructs digit representations. Eight has no finite equivalent
+display with every digit at most one, even on the full integer lattice.
+We give finite certificates for both transitions and determine the binary
+thresholds in every dimension.
+\end{abstract}
+
+\section{A pile of eight}
+In ordinary binary, four plus four carries to a single one three places
+from the origin. What happens when a pair sends a chip in each of three
+directions? Four still settles. Its sum with itself leaves a block of 27
+ones. The entire incoming pattern then recurs one step farther along every axis. The same
+block then reappears indefinitely. Adding four more chips at the outset
+changes the asymptotic behaviour altogether. The question arose from a
+positional arithmetic in which one number admits several grid displays.
+Its two-dimensional fractional examples appear in the appendix.
+
+Write \(e_i\) for the \(i\)th coordinate vector. Layer \(n\) of
+\(\N^d\) consists of the sites \(x\) with \(\sum_i x_i=n\). Let \(A_n(x)\)
+be the number of chips arriving at \(x\) before that layer fires, starting with
+\(A_0(0)=N\). The \emph{front} is the complete array \(A_n\), extended by
+zero off its layer, and \(M_n=\sum_x A_n(x)\) is its mass.
+Write \((\tau_v A)(x)=A(x-v)\).
+
+\begin{theorem}[Binary origin piles]\label{thm:table}
+In dimension \(d\), each nonnegative origin pile has the behaviour indicated below.
+\begin{center}\normalfont
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Directions & Halts & Travelling front & \(M_n\sim C_{N,d}(d/2)^n,\ C_{N,d}>0\)\\
+\midrule
+\(1,2\)   & all \(N\) & --- & ---\\
+\(3\)     & \(0\)--\(7\) & \(8\)--\(11\) & \(N\ge12\)\\
+\(4\)     & \(0\)--\(3\) & \(4\)--\(7\) & \(N\ge8\)\\
+\(d\ge5\) & \(0\)--\(3\) & --- & \(N\ge4\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the travelling column the front is eventually nonempty and satisfies
+\(A_{n+d}=\tau_{\one}A_n\), with \(\one=(1,\ldots,1)\).
+\end{theorem}
+
+\paragraph{Relation to directed chip-firing.}
+Inagaki, Khovanova and Luo study this rule with \(b=d=2\) and \(2^k\)
+chips at the origin. Their intermediate firing configuration records
+the incoming counts, and their Lemma~2.2 proves termination by following
+an extreme occupied site \cite{IKL}. We use that argument in the conservative
+case below. Here an extra outgoing direction lets a binary firing create a chip.
+In the abelian-network framework the local processor has a state modulo \(b\)
+and sends one message on each outgoing edge per \(b\) arrivals. Bond and
+Levine give a least action principle and a spectral criterion for halting
+on all inputs of a finite irreducible network \cite{BL1,BL2}. The thresholds
+in Theorem~\ref{thm:table} concern individual inputs on an infinite lattice.
+
+\clearpage
+\section{Reading one layer at a time}\label{sec:layers}
+For any radix \(b\ge2\), a legal firing spends \(b\) chips at a site and
+adds one at each forward neighbour. A site receiving \(a\ge0\) chips
+fires \(\lfloor a/b\rfloor\) times and keeps the remainder. All its parents
+lie in the preceding layer. Processing layers in order therefore gives
+the firing counts and settled digits without choosing an order within a layer.
+Put \(s_n(x)=A_n(x)\bmod b\). For an origin pile the complete update is
+\begin{equation}\label{eq:layer}
+  A_{n+1}(x)=\sum_{i=1}^d \floor{A_n(x-e_i)/b}.
+\end{equation}
+A zero front persists. The update on zero-extended arrays commutes with translations, preserves
+pointwise inequalities, and is superadditive on nonnegative fronts,
+since \(\lfloor(u+v)/b\rfloor\ge\lfloor u/b\rfloor+\lfloor v/b\rfloor\).
+The same properties hold for its iterates.
+
+\subsection{The three-layer orbit}
+For three directions, direct iteration of \eqref{eq:layer} on seven
+gives masses \(7,9,9,9,3,0\). Monotonicity settles all smaller piles.
+For any seed from eight through eleven, layer one has either four or five
+chips at each \(e_i\). Either amount sends two to each child, so these
+four seeds have identical incoming fronts from layer two onward.
+
+For seed eight, Table~\ref{tab:orbit} gives the entire travelling orbit.
+Each entry specifies the value at \emph{every} coordinate permutation of
+the listed site. For example, at \((2,1,1)\) on layer four, the parent
+\((1,1,1)\) sends three chips and the other two parents each send one.
+The result is five. The last row is the first row translated by \(\one\),
+including its zero entries. Translation invariance now gives
+\(A_{n+3}=\tau_{\one}A_n\) for every \(n\ge3\). Each row totals 27 chips,
+and nine sites keep one chip apiece.
+
+\begin{table}[ht]
+\centering
+\caption{Nonzero incoming orbits for three-axis binary eight. An entry gives
+a representative and the amount at each site of its orbit.}\label{tab:orbit}
+\begin{tabular}{@{}c@{\qquad}lll@{}}
+\toprule
+Layer & \multicolumn{3}{c}{Site \(\mapsto\) incoming chips}\\
+\midrule
+3 & \((3,0,0)\mapsto1\) & \((2,1,0)\mapsto3\) & \((1,1,1)\mapsto6\)\\
+4 & \((3,1,0)\mapsto1\) & \((2,2,0)\mapsto2\) & \((2,1,1)\mapsto5\)\\
+5 & \((3,2,0)\mapsto1\) & \((3,1,1)\mapsto2\) & \((2,2,1)\mapsto5\)\\
+6 & \((4,1,1)\mapsto1\) & \((3,2,1)\mapsto3\) & \((2,2,2)\mapsto6\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth,trim=0bp 61bp 0bp 31bp,clip]{binary_eight.png}
+\caption{Sections perpendicular to \((1,1,1)\). Odd labels leave a one and even labels leave zero. The growing outer triangles mark all possible sites.
+In this projection translation by \((1,1,1)\) leaves a point in the same
+position, so the first and last occupied patterns coincide.}\label{fig:orbit}
+\end{figure}
+
+\clearpage
+\section{A finite test for exponential growth}\label{sec:growth}
+Suppose \(d>b\) and set \(r=b/d\). Write \(D_n=\sum_x s_n(x)\).
+Summing \eqref{eq:layer} gives
+\[
+  rM_{n+1}=M_n-D_n,\qquad
+  0\le D_n\le (b-1)\binom{n+d-1}{d-1}.
+\]
+The upper bound allows the largest stable digit at every site on the
+layer. Weighting future layers geometrically measures how much of the
+current front could still be deposited in stable digits.
+
+\begin{lemma}\label{lem:capacity}
+For an origin pile with \(d>b\), define
+\[
+ K_n=(b-1)\sum_{j\ge0} r^j\binom{n+j+d-1}{d-1}.
+\]
+If \(M_n>K_n\) at one layer, then \(M_t\sim C(d/b)^t\) for a constant \(C>0\).
+For fixed \(b,d\) the bound \(K_n\) is a polynomial in \(n\) of degree \(d-1\).
+\end{lemma}
+\begin{proof}
+The nonnegative sequence \(r^tM_t\) decreases weakly and has a limit \(C\).
+Telescoping from layer \(n\) gives
+\(r^kM_{n+k}=M_n-\sum_{j=0}^{k-1}r^jD_{n+j}\ge M_n-K_n\).
+Thus \(C\ge r^n(M_n-K_n)>0\) under the stated condition.
+Expanding the binomial by Vandermonde's identity and summing
+\(\sum_{j\ge0}\binom{j}{h}r^j=r^h/(1-r)^{h+1}\) gives
+\begin{equation}\label{eq:polynomial}
+ K_n=(b-1)\sum_{h=0}^{d-1}
+ \binom{n+d-1}{d-1-h}\frac{r^h}{(1-r)^{h+1}}. \qedhere
+\end{equation}
+\end{proof}
+
+For \(b=2,d=3\) the polynomial is \(K_n=(3n^2+21n+54)/2\).
+Starting at twelve, the successive masses through layer eleven are
+\[
+12,\ 18,\ 27,\ 36,\ 48,\ 72,\ 90,\ 111,\ 135,\ 198,\ 273,\ 378 .
+\]
+Since \(378>K_{11}=324\), the lemma applies. Monotonicity gives the same
+strict inequality on layer eleven for every larger pile. This proves
+the three-dimensional row of Theorem~\ref{thm:table}, including the growth rate.
+
+\paragraph{Checking the finite calculations.}
+All numbers in the certificates can be obtained using sorted coordinates.
+Start with \(a_0(0,\ldots,0)=N\). For each weakly decreasing tuple
+\(\lambda\) of nonnegative coordinates of sum \(n+1\), take one index
+\(i_u\) for each distinct positive part \(u\), of multiplicity \(m_u\).
+Then
+\[
+ a_{n+1}(\lambda)=\sum_{u>0}m_u
+ \left\lfloor a_n\bigl(\operatorname{sort}(\lambda-e_{i_u})\bigr)/b\right\rfloor .
+\]
+Here the sum is over the distinct positive parts, and sorting is in
+decreasing order. To recover \(M_n\), weight each value by the number
+\(d!/\prod_{u\ge0}m_u!\) of distinct permutations, counting zero parts too.
+This is \eqref{eq:layer} grouped by symmetry.
+
+\clearpage
+\section{Which finite grids can display eight?}\label{sec:digits}
+An integer grid \(g\) of finite support on \(\Z^d\) gives a display of
+one multidimensional number (MDN). Two displays are equivalent if finitely
+many carries or their reverses connect them, allowing signed coefficients
+in these moves. Write \(\delta_x\) for a unit chip at \(x\), and \(N\) for
+\(N\delta_0\) in a carry class. One carry exchanges \(b\delta_x\) with
+\(\sum_i\delta_{x+e_i}\). A grid may thus have many equivalent displays.
+The question is whether any such display uses only legal digits.
+
+As in the least action principle for abelian networks \cite{BL1}, compare
+the legal firing counts with those of any purported stabilization. Here
+the competing counts may have either sign.
+
+\begin{lemma}\label{lem:signed}
+If the legal layer sweep of a finite nonnegative input continues forever,
+every equivalent finite integer grid has a digit at least \(b\).
+\end{lemma}
+\begin{proof}
+Let \(q(x)\) be the sweep's number of firings at \(x\). For a general
+initial grid this is
+\[
+ q(x)=\floor{\bigl(g(x)+\textstyle\sum_i q(x-e_i)\bigr)/b}.
+\]
+All these numbers are finite by induction on \(\sum_i x_i\), starting
+below the support of \(g\). If a target \(t\) is reached by finitely many
+signed carries, their net counts form a finitely supported integer array \(h\),
+and \(bh(x)=g(x)+\sum_i h(x-e_i)-t(x)\).
+Suppose \(t(x)\le b-1\) everywhere. Starting below both supports of \(g,h\),
+we prove \(h(x)\ge q(x)\) by layers. If it holds at all parents and
+\(u=g(x)+\sum_i q(x-e_i)\), then
+\[
+ h(x)\ge\left\lceil (u-b+1)/b\right\rceil=\lfloor u/b\rfloor=q(x).
+\]
+An infinite sweep fires at infinitely many sites, since each individual
+count is finite. This contradicts the finite support of \(h\).
+\end{proof}
+
+\begin{corollary}
+In three-axis binary, an origin pile has a finite \(0,1\) display exactly
+when \(N\le7\). In particular, four has such a display and every finite
+display of its double eight has some digit at least two, even when the
+other digits may be negative.
+\end{corollary}
+\begin{proof}
+The sweep of four leaves ones at the permutations of \((2,0,0)\),
+\((2,1,0)\), \((1,1,1)\) and \((2,1,1)\) and then halts.
+Apply Theorem~\ref{thm:table} and Lemma~\ref{lem:signed} for the equivalence.
+\end{proof}
+
+There is also an exact finite identity for eight. Let \(P\) be the array
+of the 27 settled ones on layers three through five of Table~\ref{tab:orbit}.
+Layers zero through two leave zero digits for this seed, so \(A_3\)
+represents eight. Processing through layer five gives \(P+A_6\), and
+\(A_6=\tau_{\one}A_3\) represents a displaced eight. In carry classes,
+for every \(k\ge1\),
+\begin{equation}\label{eq:block}
+  8=\sum_{j=0}^{k-1}\tau_{j\one}P+8\delta_{k\one}.
+\end{equation}
+The last term keeps the boundary explicit at every cutoff.
+
+\clearpage
+\section{Termination and growth in other dimensions}
+\paragraph{The threshold for universal termination.}
+For \(d<b\) each legal firing reduces total mass by \(b-d\), so every
+finite nonnegative input halts. For \(d=b\) take a layer above the last
+initial chips. The relation \(M_{n+1}=M_n-D_n\) forces eventual constancy.
+If the constant is positive, all sufficiently late digits are zero.
+At such a layer let \(x\) be its lexicographically largest occupied site.
+Its child \(x+e_1\) receives chips only from \(x\) and is the next largest
+occupied site. Along this edge a positive integer must be divided exactly
+by \(b\) at every step, an impossibility. This extends the edge argument
+of \cite[Lemma~2.2]{IKL}. For \(d>b\), Lemma~\ref{lem:capacity} supplies
+a growing seed whenever \(N>K_0=(b-1)(1-b/d)^{-d}\). Thus \(d\le b\)
+is exactly the range in which every finite nonnegative input halts.
+
+\paragraph{The remaining binary thresholds.}
+For the remaining binary cases, seeds through three halt in any dimension.
+In four directions, seed four gives two chips at each \(e_i\) on layer one.
+On layer two, the pure doubles have one and the sites \(e_i+e_j\) with \(i<j\)
+have two. Layer three has one on permutations of \((2,1,0,0)\) and three
+on permutations of \((1,1,1,0)\). Layer four has one on permutations of
+\((2,1,1,0)\) and four at \((1,1,1,1)\). All unlisted entries vanish.
+Layer five is therefore layer one translated by \(\one\). The four fronts
+in one period have masses \(8,16,24,16\) and leave 32 ones in total.
+Seeds four through
+seven agree by layer two, since both two and three send one to each child.
+For seed eight the masses through layer seven are \(8,16,32,64,96,144,240,400\).
+Here \(K_7=352\) by \eqref{eq:polynomial}, so eight and every larger seed grow
+at the stated rate.
+
+Finally suppose \(d\ge5\). From seed four, follow sites with \(k\) ones in
+the first five coordinates and zeros elsewhere. Their common incoming
+amount obeys \(a_0=4\), \(a_k=k\lfloor a_{k-1}/2\rfloor\). For \(k=1,\ldots,5\)
+this gives \(2,2,3,4,10\). At \(v=(1,1,1,1,1,0,\ldots,0)\) the front therefore
+dominates two copies of the seed after five layers. Translation invariance,
+superadditivity and monotonicity give \(A_{5j}(jv)\ge4\cdot2^j\) by induction.
+This eventually exceeds the polynomial \(K_{5j}\), whence
+Lemma~\ref{lem:capacity} gives the full rate \(d/2\), also for larger seeds.
+This completes Theorem~\ref{thm:table}.
+
+The classification leaves a concrete question. At which other pairs
+\(b<d\) does a nonempty interval of origin piles sustain a bounded
+travelling front before exponential growth begins?
+
+\begin{thebibliography}{9}
+\bibitem{IKL} R. Inagaki, T. Khovanova and A. Luo,
+\emph{Chip-firing on the lattice of nonnegative integer points},
+\href{https://arxiv.org/abs/2601.09125v2}{arXiv:2601.09125v2} (2026).
+\bibitem{BL1} B. Bond and L. Levine, \emph{Abelian networks I. Foundations
+and examples}, \href{https://doi.org/10.1137/15M1030984}{SIAM J. Discrete
+Math. \textbf{30} (2016), 856--874}.
+\bibitem{BL2} B. Bond and L. Levine, \emph{Abelian networks II. Halting on all
+inputs}, \href{https://doi.org/10.1007/s00029-015-0192-z}{Selecta Math.
+(N.S.) \textbf{22} (2016), 319--340}.
+\bibitem{Gaden} D. Gaden, \emph{Boundary-sensitive products and periodic
+carry patterns in a two-dimensional radix system}, manuscript (2026),
+sections 1--3.
+\bibitem{Rowland} E. Rowland, \emph{The number of nonzero binomial
+coefficients modulo \(p^\alpha\)}, J. Combinatorics Number Theory
+\textbf{3} (2011), 15--25. \href{https://arxiv.org/abs/1001.1783}{arXiv:1001.1783}.
+\end{thebibliography}
+\clearpage
+\appendix
+\section{Directional fractions in the decimal plane}
+The original two-dimensional decimal rule replaces ten units at unity by
+\(X+Y\), where \(X,Y\) denote one-cell shifts along the coordinate axes.
+For example \(1=-9+X+Y\) gives two displays of unity. We call this freedom
+\emph{polymorphism}. Starting at unity and treating the two forward
+neighbours alike preserves symmetry under exchange of the axes. Selecting
+a primary axis for a fraction (its \emph{fraxis}) splits that symmetry
+into two transposed constructions. In grid coordinates the reflection
+line is \(x=y\), and the layer through unity is \(x+y=0\).
+
+For a directional tenth with \(n\) terms, the two finite grids are
+\[
+ L_n=\sum_{j=0}^{n-1}(-1)^j X^{-j-1}Y^j,\qquad R_n=L_n(Y,X).
+\]
+Here a monomial specifies the position of a chip, and multiplication adds
+its exponents. Along \(L_n\) each new term takes one negative primary step
+and one positive complementary step. Multiplication by \(X+Y=10\) gives
+\(10L_n=1-(-Y/X)^n\), including the far endpoint. In the product \(L_nR_n\),
+exactly \(n\) pairs land at \((-1,-1)\), all with sign \(+1\). The whole
+raw product lies on layer \(-2\), so no lower layer sends a carry into it.
+Its central digit therefore runs through every residue modulo ten as the
+common cutoff advances. This is the deterministic sense in which such a
+mixed product has a \emph{fuzzy} digit \cite{Gaden}.
+
+A different pattern occurs for the single-fraxis entry \(0.333\ldots\).
+At place \(m\ge1\) and row \(i\ge0\), the cell is \((-m-i,i)\). With zero
+incoming carry at the end of a finite decimal prefix and display digits
+\(-4,\ldots,5\), the limiting digit at this cell is nonzero exactly when
+\(\binom{m-1+i}{i}\) is nonzero modulo three, as proved below. By Kummer's carry theorem \cite{Rowland},
+in the \((m-1,i)\) plane this means that adding the coordinates in base three
+requires no carry. At each ternary scale six of the nine subblocks
+survive, giving \(6^k\) occupied cells in the square of side \(3^k\).
+This is a Pascal fractal. For the cubic binary eight, the
+27-digit block returns by \emph{translation} at each cycle.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \foreach \offset/\side in {0/3,3.4/9,6.8/27}{
+    \begin{scope}[xshift=\offset cm]
+      \pgfmathtruncatemacro{\last}{\side-1}
+      \begin{scope}[scale={1.9/\side}]
+        \foreach \i in {0,...,\last}{
+          \foreach \j in {0,...,\last}{
+            \pgfmathtruncatemacro{\occupied}{
+              (mod(\i,3)+mod(\j,3)<3) &&
+              (mod(int(\i/3),3)+mod(int(\j/3),3)<3) &&
+              (int(\i/9)+int(\j/9)<3)}
+            \ifnum\occupied=1
+              \fill[teal!75!black] (\i,\j) rectangle ++(1,1);
+            \fi
+          }
+        }
+        \draw[black!40,line width=.35pt] (0,0) rectangle (\side,\side);
+      \end{scope}
+      \node[anchor=north,font=\small] at (0.95,-0.07) {\(\side\times\side\)};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{Occupied digits of a single-fraxis third. Each square
+starts at place one and row zero, with place increasing rightward and row
+upward. Successive windows contain 6, 36 and 216 nonzero digits.}
+\end{figure}
+
+
+\small
+\paragraph{Why the fractal survives decimal carrying.}
+For a prefix of \(K\) threes, the raw contribution at \((m,i)\) is
+\(3c_{m,i}\), where \(c_{m,i}=(-1)^i\binom{m-1+i}{i}\). Truncate each cascade
+after at least \(i+1\) terms. Only rows \(0,\ldots,i\) can feed this cell.
+Write \(h_{m,i}\) for the integer carry out and \(g_{m,i}\) for the digit left.
+The two feeders are \((m+1,i)\) and \((m+1,i-1)\), with a missing feeder
+contributing zero. Set \(u_{m,i}=c_{m,i}(1-10^{-(K-m+1)})/3\) and
+\(\epsilon_{m,i}=h_{m,i}-u_{m,i}\). Pascal's identity gives
+\(10u_{m,i}=3c_{m,i}+u_{m+1,i}+u_{m+1,i-1}\). Subtracting this from
+the carry equation yields \(g_{m,i}=\epsilon_{m+1,i}+\epsilon_{m+1,i-1}
+-10\epsilon_{m,i}\). Starting with zero at \(K+1\), induction using
+\(-4\le g\le5\) gives \(-5/8\le\epsilon\le1/2\).
+At a fixed cell \(u_{m,i}\to c_{m,i}/3\). The interval
+\(c_{m,i}/3+[-5/8,1/2]\) contains exactly one integer, strictly inside,
+so \(h_{m,i}\) eventually equals it. The limiting residual is consequently
+\(0\) or \(\pm1/3\). If \(3\mid c_{m,i}\), the central residual vanishes
+and the two feeder residuals sum to an integer of absolute value at most
+\(2/3\), hence zero. Otherwise the central term has absolute value \(10/3\),
+too large for its two feeders to cancel. This proves the support criterion.
+
+\end{document}

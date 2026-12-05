@@ -15,8 +15,11 @@ Includes three main components:
 
 ## Documentation
 
-- [Current manuscript and reproduction guide](research/manuscript/README.md) — start here for the precise finite carry algebra, period theorem, retained boundaries, and checks
-- [Manuscript PDF](output/pdf/mdn_carry_dynamics.pdf) — draft for independent proof and novelty review
+- [What happens when you carry eight?](output/pdf/carrying_eight_engineers_guide.pdf) — an illustrated guide that follows the numbers through a three-direction binary carry
+- [Travelling fronts in multidimensional binary carrying](output/pdf/travelling_carry_fronts.pdf) — the paper proves which starting integers settle, repeat after a shift, or grow exponentially
+- [Foundations of higher-dimensional MDN arithmetic](research/FOUNDATIONS.md) — recovering the axes, registering dimensions, reconstructing numbers from their faces, finite and infinite digit displays, and division with certified layers
+- [Manuscripts and reproduction instructions](research/manuscript/README.md) — editable sources, proofs, and commands for reproducing the numerical checks
+- [Boundary-sensitive products and periodic carry patterns](output/pdf/mdn_carry_dynamics.pdf) — the earlier two-dimensional manuscript on fractional products
 - [Overview](gui/help/overview.md) — *What are Multi-Dimensional Numbers?*
 - [Installation Guide](gui/help/install.md) - *How to install the application*
 - [User’s Guide](gui/help/guide.md) — *How to use the application*
@@ -26,6 +29,13 @@ Includes three main components:
 - [Multiplying fuzzy phases](research/phase_products/README.md) — quadrant review, exact 10/100/500 display periods, complete boundary formulas, and backend checks
 - [General products of X and Y tenths](research/general_products/README.md) — a proved algorithm for every matched mixture, growing phase cycles, retained boundaries, and backend checks
 - [Vectors, circles, and a first manuscript](research/vector_circle/README.md) — direction-preserving encodings, exact dot and area tests, boundary-sensitive circle identities, and a draft for specialist review
+- [Fractions display fractals](research/fraction_fractals/README.md) — an exact digit formula for repeating decimals on one fraxis, the Sierpinski pattern of 1/3, growing row periods, proofs, and backend checks
+- [How much of a fraxis display is occupied?](research/fraction_fractals/SUPPORT.md) — a denominator-based counting law for all repeating decimals and an occupied-density bound for almost every decimal stream
+- [A typical stream shows every digit one time in ten](research/fraction_fractals/TYPICAL.md) — in expanding squares of almost every one-fraxis decimal display, each digit pattern occurs with the frequency of independent uniform digits, and the occupied share tends to nine tenths
+- [What the fuzzy number hides, and what it shows](research/depth_state/README.md) — uniform digits and one-digit snapping for `0.1X × 0.1Y`, forbidden digits in longer products, the far-end identity, and why no boundary information can be discarded
+- [Symmetric numbers, transposition and primes](research/symmetric_structure/README.md) — every finite 2DN as two symmetric components, transposition as conjugation, unique factorisation, and the primes attached to each split of ten
+- [Closest prior work](research/manuscript/NOVELTY.md) — first-pass reading list for the fraction and stream results, with what each appears to add; not a literature review
+- [Research taste](research/TASTE.md) — the standing judgement the project works by: grid first, boundaries kept, claims labelled, results checked by attack
 - [Pitfalls](pitfalls/README.md) — superseded work that judged MDNs by ordinary (1DN) magnitudes, including the positivity and infinite-expansion studies
 - [Historical summary](STATE_OF_THE_ART.md) and [subsequent corrections](research/phase_products/REVIEW.md) — an earlier snapshot, not the current statement of every claim
 
@@ -46,8 +56,9 @@ library without Qt. It compares complete finite carry classes, including
 deep decimal inputs, both axes, sign conventions, and boundary terms.
 
 Iterative division, transposition and manual/global carry controls are already
-implemented. Division convergence and the reported directional/alternating
-issues remain open; these corrections do not resolve them.
+implemented. The research update corrects the automatic stopping loop and the
+Y-fraxis column selector. General convergence, alternating updates, and the
+row-based stopping measure remain open. See the [division experiments](research/forward_completion/README.md).
 
 ### MDN 1.1.2
 
