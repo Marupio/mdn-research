@@ -1,0 +1,1200 @@
+{
+  "description": "Digit statistics of carried one-fraxis displays; see TYPICAL.md",
+  "chi_square_yardstick": "independent uniform digits would give about base - 1 for digits, base^2 - 1 for pairs and base^4 - 1 for 2x2 blocks (9, 99 and 9999 in base ten)",
+  "base_ten_digits_minus4_to_5": [
+    {
+      "stream": "random digits, seed 1",
+      "base": 10,
+      "digits": "-4..5",
+      "covered_by_the_theorem": true,
+      "side": 1200,
+      "whole_square": {
+        "from": 0,
+        "cells": 1440000,
+        "occupied_share": 0.899747,
+        "frequencies": {
+          "-4": 0.100213,
+          "-3": 0.099904,
+          "-2": 0.099955,
+          "-1": 0.099708,
+          "0": 0.100253,
+          "1": 0.100298,
+          "2": 0.099762,
+          "3": 0.100074,
+          "4": 0.099973,
+          "5": 0.09986
+        },
+        "digit_chi_square": 5.43,
+        "pair_chi_square": {
+          "same row, next place": 83.7,
+          "same place, next row": 100.8,
+          "feeding cell below": 88.0,
+          "diagonal": 104.2
+        },
+        "block_chi_square": 10165.0
+      },
+      "without_first_40": {
+        "from": 40,
+        "cells": 1345600,
+        "occupied_share": 0.899521,
+        "frequencies": {
+          "-4": 0.100204,
+          "-3": 0.099597,
+          "-2": 0.09999,
+          "-1": 0.09986,
+          "0": 0.100479,
+          "1": 0.100332,
+          "2": 0.099777,
+          "3": 0.09979,
+          "4": 0.100052,
+          "5": 0.099918
+        },
+        "digit_chi_square": 8.97,
+        "pair_chi_square": {
+          "same row, next place": 91.3,
+          "same place, next row": 93.2,
+          "feeding cell below": 93.9,
+          "diagonal": 107.5
+        },
+        "block_chi_square": 9992.0
+      }
+    },
+    {
+      "stream": "random digits, seed 2",
+      "base": 10,
+      "digits": "-4..5",
+      "covered_by_the_theorem": true,
+      "side": 1200,
+      "whole_square": {
+        "from": 0,
+        "cells": 1440000,
+        "occupied_share": 0.899123,
+        "frequencies": {
+          "-4": 0.099997,
+          "-3": 0.099853,
+          "-2": 0.099857,
+          "-1": 0.099973,
+          "0": 0.100877,
+          "1": 0.099574,
+          "2": 0.100157,
+          "3": 0.099884,
+          "4": 0.099711,
+          "5": 0.100117
+        },
+        "digit_chi_square": 16.25,
+        "pair_chi_square": {
+          "same row, next place": 74.3,
+          "same place, next row": 152.5,
+          "feeding cell below": 135.2,
+          "diagonal": 102.5
+        },
+        "block_chi_square": 9977.0
+      },
+      "without_first_40": {
+        "from": 40,
+        "cells": 1345600,
+        "occupied_share": 0.899727,
+        "frequencies": {
+          "-4": 0.100169,
+          "-3": 0.099981,
+          "-2": 0.09985,
+          "-1": 0.099966,
+          "0": 0.100273,
+          "1": 0.099672,
+          "2": 0.100179,
+          "3": 0.099999,
+          "4": 0.099703,
+          "5": 0.10021
+        },
+        "digit_chi_square": 5.37,
+        "pair_chi_square": {
+          "same row, next place": 75.1,
+          "same place, next row": 83.3,
+          "feeding cell below": 121.1,
+          "diagonal": 82.5
+        },
+        "block_chi_square": 9809.0
+      }
+    },
+    {
+      "stream": "random digits, seed 3",
+      "base": 10,
+      "digits": "-4..5",
+      "covered_by_the_theorem": true,
+      "side": 1200,
+      "whole_square": {
+        "from": 0,
+        "cells": 1440000,
+        "occupied_share": 0.900099,
+        "frequencies": {
+          "-4": 0.100393,
+          "-3": 0.099879,
+          "-2": 0.099961,
+          "-1": 0.100315,
+          "0": 0.099901,
+          "1": 0.099689,
+          "2": 0.099937,
+          "3": 0.100209,
+          "4": 0.10011,
+          "5": 0.099606
+        },
+        "digit_chi_square": 8.53,
+        "pair_chi_square": {
+          "same row, next place": 95.7,
+          "same place, next row": 139.2,
+          "feeding cell below": 82.3,
+          "diagonal": 81.9
+        },
+        "block_chi_square": 10208.0
+      },
+      "without_first_40": {
+        "from": 40,
+        "cells": 1345600,
+        "occupied_share": 0.899993,
+        "frequencies": {
+          "-4": 0.100102,
+          "-3": 0.09993,
+          "-2": 0.1001,
+          "-1": 0.100357,
+          "0": 0.100007,
+          "1": 0.099814,
+          "2": 0.100006,
+          "3": 0.100175,
+          "4": 0.099787,
+          "5": 0.099722
+        },
+        "digit_chi_square": 4.58,
+        "pair_chi_square": {
+          "same row, next place": 83.9,
+          "same place, next row": 87.2,
+          "feeding cell below": 67.7,
+          "diagonal": 74.4
+        },
+        "block_chi_square": 9908.0
+      }
+    },
+    {
+      "stream": "sqrt(2) - 1",
+      "base": 10,
+      "digits": "-4..5",
+      "covered_by_the_theorem": true,
+      "side": 1200,
+      "whole_square": {
+        "from": 0,
+        "cells": 1440000,
+        "occupied_share": 0.900628,
+        "frequencies": {
+          "-4": 0.100663,
+          "-3": 0.100197,
+          "-2": 0.099683,
+          "-1": 0.100178,
+          "0": 0.099372,
+          "1": 0.100149,
+          "2": 0.099891,
+          "3": 0.099577,
+          "4": 0.100037,
+          "5": 0.100253
+        },
+        "digit_chi_square": 18.46,
+        "pair_chi_square": {
+          "same row, next place": 108.8,
+          "same place, next row": 136.3,
+          "feeding cell below": 140.5,
+          "diagonal": 119.3
+        },
+        "block_chi_square": 10110.0
+      },
+      "without_first_40": {
+        "from": 40,
+        "cells": 1345600,
+        "occupied_share": 0.900534,
+        "frequencies": {
+          "-4": 0.100349,
+          "-3": 0.100352,
+          "-2": 0.09983,
+          "-1": 0.100206,
+          "0": 0.099466,
+          "1": 0.100271,
+          "2": 0.100029,
+          "3": 0.099607,
+          "4": 0.099812,
+          "5": 0.10008
+        },
+        "digit_chi_square": 11.74,
+        "pair_chi_square": {
+          "same row, next place": 100.6,
+          "same place, next row": 95.3,
+          "feeding cell below": 124.2,
+          "diagonal": 102.9
+        },
+        "block_chi_square": 9972.0
+      }
+    },
+    {
+      "stream": "random digits 0 and 1 only, seed 7",
+      "base": 10,
+      "digits": "-4..5",
+      "covered_by_the_theorem": true,
+      "side": 1200,
+      "whole_square": {
+        "from": 0,
+        "cells": 1440000,
+        "occupied_share": 0.899706,
+        "frequencies": {
+          "-4": 0.099379,
+          "-3": 0.099698,
+          "-2": 0.099899,
+          "-1": 0.100344,
+          "0": 0.100294,
+          "1": 0.100471,
+          "2": 0.100059,
+          "3": 0.100153,
+          "4": 0.100199,
+          "5": 0.099506
+        },
+        "digit_chi_square": 17.62,
+        "pair_chi_square": {
+          "same row, next place": 127.9,
+          "same place, next row": 190.3,
+          "feeding cell below": 97.7,
+          "diagonal": 111.6
+        },
+        "block_chi_square": 10363.0
+      },
+      "without_first_40": {
+        "from": 40,
+        "cells": 1345600,
+        "occupied_share": 0.900172,
+        "frequencies": {
+          "-4": 0.099495,
+          "-3": 0.099857,
+          "-2": 0.099925,
+          "-1": 0.100163,
+          "0": 0.099828,
+          "1": 0.099815,
+          "2": 0.100259,
+          "3": 0.100453,
+          "4": 0.100471,
+          "5": 0.099734
+        },
+        "digit_chi_square": 12.61,
+        "pair_chi_square": {
+          "same row, next place": 98.4,
+          "same place, next row": 123.7,
+          "feeding cell below": 97.8,
+          "diagonal": 121.5
+        },
+        "block_chi_square": 10105.0
+      }
+    }
+  ],
+  "other_bases_and_digit_sets": [
+    {
+      "stream": "random digits, seed 11",
+      "base": 10,
+      "digits": "-2..7",
+      "covered_by_the_theorem": true,
+      "side": 1200,
+      "whole_square": {
+        "from": 0,
+        "cells": 1440000,
+        "occupied_share": 0.900242,
+        "frequencies": {
+          "-2": 0.100115,
+          "-1": 0.100128,
+          "0": 0.099758,
+          "1": 0.100556,
+          "2": 0.099982,
+          "3": 0.09986,
+          "4": 0.100005,
+          "5": 0.100058,
+          "6": 0.099401,
+          "7": 0.100137
+        },
+        "digit_chi_square": 11.47,
+        "pair_chi_square": {
+          "same row, next place": 86.7,
+          "same place, next row": 112.1,
+          "feeding cell below": 79.6,
+          "diagonal": 94.5
+        },
+        "block_chi_square": 10177.0
+      },
+      "without_first_40": {
+        "from": 40,
+        "cells": 1345600,
+        "occupied_share": 0.900233,
+        "frequencies": {
+          "-2": 0.100101,
+          "-1": 0.100298,
+          "0": 0.099767,
+          "1": 0.10043,
+          "2": 0.09986,
+          "3": 0.099973,
+          "4": 0.100085,
+          "5": 0.100148,
+          "6": 0.099456,
+          "7": 0.099882
+        },
+        "digit_chi_square": 9.39,
+        "pair_chi_square": {
+          "same row, next place": 82.2,
+          "same place, next row": 86.1,
+          "feeding cell below": 76.2,
+          "diagonal": 89.6
+        },
+        "block_chi_square": 9968.0
+      }
+    },
+    {
+      "stream": "random digits, seed 11",
+      "base": 10,
+      "digits": "-7..2",
+      "covered_by_the_theorem": true,
+      "side": 1200,
+      "whole_square": {
+        "from": 0,
+        "cells": 1440000,
+        "occupied_share": 0.89996,
+        "frequencies": {
+          "-7": 0.100518,
+          "-6": 0.099879,
+          "-5": 0.099674,
+          "-4": 0.100116,
+          "-3": 0.099735,
+          "-2": 0.099708,
+          "-1": 0.100528,
+          "0": 0.10004,
+          "1": 0.099851,
+          "2": 0.099952
+        },
+        "digit_chi_square": 12.44,
+        "pair_chi_square": {
+          "same row, next place": 132.0,
+          "same place, next row": 127.1,
+          "feeding cell below": 108.3,
+          "diagonal": 91.8
+        },
+        "block_chi_square": 10243.0
+      },
+      "without_first_40": {
+        "from": 40,
+        "cells": 1345600,
+        "occupied_share": 0.899802,
+        "frequencies": {
+          "-7": 0.100368,
+          "-6": 0.099913,
+          "-5": 0.099762,
+          "-4": 0.100271,
+          "-3": 0.099741,
+          "-2": 0.099455,
+          "-1": 0.100466,
+          "0": 0.100198,
+          "1": 0.099918,
+          "2": 0.099907
+        },
+        "digit_chi_square": 12.22,
+        "pair_chi_square": {
+          "same row, next place": 121.4,
+          "same place, next row": 101.6,
+          "feeding cell below": 105.0,
+          "diagonal": 89.3
+        },
+        "block_chi_square": 10063.0
+      }
+    },
+    {
+      "stream": "random digits, seed 11",
+      "base": 7,
+      "digits": "-3..3",
+      "covered_by_the_theorem": true,
+      "side": 1200,
+      "whole_square": {
+        "from": 0,
+        "cells": 1440000,
+        "occupied_share": 0.857938,
+        "frequencies": {
+          "-3": 0.143076,
+          "-2": 0.142547,
+          "-1": 0.14329,
+          "0": 0.142062,
+          "1": 0.142908,
+          "2": 0.142793,
+          "3": 0.143324
+        },
+        "digit_chi_square": 11.98,
+        "pair_chi_square": {
+          "same row, next place": 67.7,
+          "same place, next row": 89.9,
+          "feeding cell below": 56.5,
+          "diagonal": 59.0
+        },
+        "block_chi_square": 2446.0
+      },
+      "without_first_40": {
+        "from": 40,
+        "cells": 1345600,
+        "occupied_share": 0.857713,
+        "frequencies": {
+          "-3": 0.142836,
+          "-2": 0.142646,
+          "-1": 0.143495,
+          "0": 0.142287,
+          "1": 0.142981,
+          "2": 0.142809,
+          "3": 0.142946
+        },
+        "digit_chi_square": 7.56,
+        "pair_chi_square": {
+          "same row, next place": 56.1,
+          "same place, next row": 52.9,
+          "feeding cell below": 49.3,
+          "diagonal": 52.9
+        },
+        "block_chi_square": 2364.0
+      }
+    },
+    {
+      "stream": "random digits, seed 11",
+      "base": 5,
+      "digits": "-2..2",
+      "covered_by_the_theorem": true,
+      "side": 1200,
+      "whole_square": {
+        "from": 0,
+        "cells": 1440000,
+        "occupied_share": 0.800276,
+        "frequencies": {
+          "-2": 0.199326,
+          "-1": 0.200875,
+          "0": 0.199724,
+          "1": 0.199806,
+          "2": 0.200269
+        },
+        "digit_chi_square": 10.12,
+        "pair_chi_square": {
+          "same row, next place": 33.5,
+          "same place, next row": 42.5,
+          "feeding cell below": 26.8,
+          "diagonal": 27.5
+        },
+        "block_chi_square": 621.0
+      },
+      "without_first_40": {
+        "from": 40,
+        "cells": 1345600,
+        "occupied_share": 0.8001,
+        "frequencies": {
+          "-2": 0.199438,
+          "-1": 0.200592,
+          "0": 0.1999,
+          "1": 0.199737,
+          "2": 0.200332
+        },
+        "digit_chi_square": 5.76,
+        "pair_chi_square": {
+          "same row, next place": 27.1,
+          "same place, next row": 33.7,
+          "feeding cell below": 21.7,
+          "diagonal": 21.5
+        },
+        "block_chi_square": 624.0
+      }
+    },
+    {
+      "stream": "random digits, seed 11",
+      "base": 10,
+      "digits": "-1..8",
+      "covered_by_the_theorem": false,
+      "side": 1200,
+      "whole_square": {
+        "from": 0,
+        "cells": 1440000,
+        "occupied_share": 0.900192,
+        "frequencies": {
+          "-1": 0.10009,
+          "0": 0.099808,
+          "1": 0.100592,
+          "2": 0.099984,
+          "3": 0.099967,
+          "4": 0.099928,
+          "5": 0.09981,
+          "6": 0.09932,
+          "7": 0.100393,
+          "8": 0.100108
+        },
+        "digit_chi_square": 15.34,
+        "pair_chi_square": {
+          "same row, next place": 88.1,
+          "same place, next row": 128.5,
+          "feeding cell below": 108.1,
+          "diagonal": 109.7
+        },
+        "block_chi_square": 10147.0
+      },
+      "without_first_40": {
+        "from": 40,
+        "cells": 1345600,
+        "occupied_share": 0.900169,
+        "frequencies": {
+          "-1": 0.10018,
+          "0": 0.099831,
+          "1": 0.100399,
+          "2": 0.099979,
+          "3": 0.100022,
+          "4": 0.100044,
+          "5": 0.0999,
+          "6": 0.099307,
+          "7": 0.100059,
+          "8": 0.100279
+        },
+        "digit_chi_square": 10.68,
+        "pair_chi_square": {
+          "same row, next place": 79.1,
+          "same place, next row": 76.6,
+          "feeding cell below": 108.5,
+          "diagonal": 107.5
+        },
+        "block_chi_square": 9914.0
+      }
+    },
+    {
+      "stream": "random digits, seed 11",
+      "base": 10,
+      "digits": "0..9",
+      "covered_by_the_theorem": false,
+      "side": 1200,
+      "whole_square": {
+        "from": 0,
+        "cells": 1440000,
+        "occupied_share": 0.900478,
+        "frequencies": {
+          "0": 0.099522,
+          "1": 0.100911,
+          "2": 0.099842,
+          "3": 0.099881,
+          "4": 0.099956,
+          "5": 0.099658,
+          "6": 0.099526,
+          "7": 0.100432,
+          "8": 0.100225,
+          "9": 0.100047
+        },
+        "digit_chi_square": 24.2,
+        "pair_chi_square": {
+          "same row, next place": 98.2,
+          "same place, next row": 137.4,
+          "feeding cell below": 115.9,
+          "diagonal": 158.3
+        },
+        "block_chi_square": 10163.0
+      },
+      "without_first_40": {
+        "from": 40,
+        "cells": 1345600,
+        "occupied_share": 0.90041,
+        "frequencies": {
+          "0": 0.09959,
+          "1": 0.100666,
+          "2": 0.099823,
+          "3": 0.100008,
+          "4": 0.100069,
+          "5": 0.099732,
+          "6": 0.099385,
+          "7": 0.100199,
+          "8": 0.10047,
+          "9": 0.100058
+        },
+        "digit_chi_square": 18.32,
+        "pair_chi_square": {
+          "same row, next place": 88.3,
+          "same place, next row": 97.3,
+          "feeding cell below": 118.5,
+          "diagonal": 157.5
+        },
+        "block_chi_square": 9975.0
+      }
+    }
+  ],
+  "growth_on_nested_squares": [
+    {
+      "stream": "random digits, seed 1",
+      "base": 10,
+      "digits": "-4..5",
+      "squares": [
+        {
+          "side": 150,
+          "cells": 12100,
+          "occupied_share": 0.896529,
+          "digit_chi_square": 11.75,
+          "largest_pair_chi_square": 129.2,
+          "block_chi_square": 9877.0
+        },
+        {
+          "side": 300,
+          "cells": 67600,
+          "occupied_share": 0.897929,
+          "digit_chi_square": 12.42,
+          "largest_pair_chi_square": 136.7,
+          "block_chi_square": 10051.0
+        },
+        {
+          "side": 600,
+          "cells": 313600,
+          "occupied_share": 0.898929,
+          "digit_chi_square": 17.85,
+          "largest_pair_chi_square": 134.0,
+          "block_chi_square": 10142.0
+        },
+        {
+          "side": 1200,
+          "cells": 1345600,
+          "occupied_share": 0.899521,
+          "digit_chi_square": 8.97,
+          "largest_pair_chi_square": 107.5,
+          "block_chi_square": 9992.0
+        }
+      ]
+    },
+    {
+      "stream": "random digits, seed 2",
+      "base": 10,
+      "digits": "-4..5",
+      "squares": [
+        {
+          "side": 150,
+          "cells": 12100,
+          "occupied_share": 0.902397,
+          "digit_chi_square": 9.63,
+          "largest_pair_chi_square": 126.0,
+          "block_chi_square": 10268.0
+        },
+        {
+          "side": 300,
+          "cells": 67600,
+          "occupied_share": 0.901109,
+          "digit_chi_square": 13.72,
+          "largest_pair_chi_square": 135.8,
+          "block_chi_square": 10079.0
+        },
+        {
+          "side": 600,
+          "cells": 313600,
+          "occupied_share": 0.900574,
+          "digit_chi_square": 5.67,
+          "largest_pair_chi_square": 131.4,
+          "block_chi_square": 10003.0
+        },
+        {
+          "side": 1200,
+          "cells": 1345600,
+          "occupied_share": 0.899727,
+          "digit_chi_square": 5.37,
+          "largest_pair_chi_square": 121.1,
+          "block_chi_square": 9809.0
+        }
+      ]
+    },
+    {
+      "stream": "random digits, seed 3",
+      "base": 10,
+      "digits": "-4..5",
+      "squares": [
+        {
+          "side": 150,
+          "cells": 12100,
+          "occupied_share": 0.899421,
+          "digit_chi_square": 5.61,
+          "largest_pair_chi_square": 102.4,
+          "block_chi_square": 9995.0
+        },
+        {
+          "side": 300,
+          "cells": 67600,
+          "occupied_share": 0.901583,
+          "digit_chi_square": 5.71,
+          "largest_pair_chi_square": 98.8,
+          "block_chi_square": 9849.0
+        },
+        {
+          "side": 600,
+          "cells": 313600,
+          "occupied_share": 0.900775,
+          "digit_chi_square": 13.73,
+          "largest_pair_chi_square": 111.4,
+          "block_chi_square": 10131.0
+        },
+        {
+          "side": 1200,
+          "cells": 1345600,
+          "occupied_share": 0.899993,
+          "digit_chi_square": 4.58,
+          "largest_pair_chi_square": 87.2,
+          "block_chi_square": 9908.0
+        }
+      ]
+    },
+    {
+      "stream": "sqrt(2) - 1",
+      "base": 10,
+      "digits": "-4..5",
+      "squares": [
+        {
+          "side": 150,
+          "cells": 12100,
+          "occupied_share": 0.898347,
+          "digit_chi_square": 3.23,
+          "largest_pair_chi_square": 108.8,
+          "block_chi_square": 10064.0
+        },
+        {
+          "side": 300,
+          "cells": 67600,
+          "occupied_share": 0.899216,
+          "digit_chi_square": 5.07,
+          "largest_pair_chi_square": 105.4,
+          "block_chi_square": 9896.0
+        },
+        {
+          "side": 600,
+          "cells": 313600,
+          "occupied_share": 0.900784,
+          "digit_chi_square": 8.32,
+          "largest_pair_chi_square": 102.4,
+          "block_chi_square": 9761.0
+        },
+        {
+          "side": 1200,
+          "cells": 1345600,
+          "occupied_share": 0.900534,
+          "digit_chi_square": 11.74,
+          "largest_pair_chi_square": 124.2,
+          "block_chi_square": 9972.0
+        }
+      ]
+    },
+    {
+      "stream": "random digits 0 and 1 only, seed 7",
+      "base": 10,
+      "digits": "-4..5",
+      "squares": [
+        {
+          "side": 150,
+          "cells": 12100,
+          "occupied_share": 0.902066,
+          "digit_chi_square": 4.86,
+          "largest_pair_chi_square": 103.4,
+          "block_chi_square": 10052.0
+        },
+        {
+          "side": 300,
+          "cells": 67600,
+          "occupied_share": 0.902101,
+          "digit_chi_square": 8.68,
+          "largest_pair_chi_square": 102.4,
+          "block_chi_square": 10031.0
+        },
+        {
+          "side": 600,
+          "cells": 313600,
+          "occupied_share": 0.900603,
+          "digit_chi_square": 10.66,
+          "largest_pair_chi_square": 117.3,
+          "block_chi_square": 9970.0
+        },
+        {
+          "side": 1200,
+          "cells": 1345600,
+          "occupied_share": 0.900172,
+          "digit_chi_square": 12.61,
+          "largest_pair_chi_square": 123.7,
+          "block_chi_square": 10105.0
+        }
+      ]
+    },
+    {
+      "stream": "random digits, seed 11",
+      "base": 10,
+      "digits": "-2..7",
+      "squares": [
+        {
+          "side": 150,
+          "cells": 12100,
+          "occupied_share": 0.899669,
+          "digit_chi_square": 8.98,
+          "largest_pair_chi_square": 114.9,
+          "block_chi_square": 10086.0
+        },
+        {
+          "side": 300,
+          "cells": 67600,
+          "occupied_share": 0.900104,
+          "digit_chi_square": 1.4,
+          "largest_pair_chi_square": 92.1,
+          "block_chi_square": 9894.0
+        },
+        {
+          "side": 600,
+          "cells": 313600,
+          "occupied_share": 0.900743,
+          "digit_chi_square": 6.89,
+          "largest_pair_chi_square": 91.7,
+          "block_chi_square": 10035.0
+        },
+        {
+          "side": 1200,
+          "cells": 1345600,
+          "occupied_share": 0.900233,
+          "digit_chi_square": 9.39,
+          "largest_pair_chi_square": 89.6,
+          "block_chi_square": 9968.0
+        }
+      ]
+    },
+    {
+      "stream": "random digits, seed 11",
+      "base": 10,
+      "digits": "-7..2",
+      "squares": [
+        {
+          "side": 150,
+          "cells": 12100,
+          "occupied_share": 0.901818,
+          "digit_chi_square": 10.3,
+          "largest_pair_chi_square": 147.4,
+          "block_chi_square": 10192.0
+        },
+        {
+          "side": 300,
+          "cells": 67600,
+          "occupied_share": 0.898151,
+          "digit_chi_square": 8.95,
+          "largest_pair_chi_square": 117.6,
+          "block_chi_square": 10420.0
+        },
+        {
+          "side": 600,
+          "cells": 313600,
+          "occupied_share": 0.898909,
+          "digit_chi_square": 8.52,
+          "largest_pair_chi_square": 103.1,
+          "block_chi_square": 10259.0
+        },
+        {
+          "side": 1200,
+          "cells": 1345600,
+          "occupied_share": 0.899802,
+          "digit_chi_square": 12.22,
+          "largest_pair_chi_square": 121.4,
+          "block_chi_square": 10063.0
+        }
+      ]
+    },
+    {
+      "stream": "random digits, seed 11",
+      "base": 7,
+      "digits": "-3..3",
+      "squares": [
+        {
+          "side": 150,
+          "cells": 12100,
+          "occupied_share": 0.854793,
+          "digit_chi_square": 2.9,
+          "largest_pair_chi_square": 54.0,
+          "block_chi_square": 2345.0
+        },
+        {
+          "side": 300,
+          "cells": 67600,
+          "occupied_share": 0.856598,
+          "digit_chi_square": 4.26,
+          "largest_pair_chi_square": 46.8,
+          "block_chi_square": 2308.0
+        },
+        {
+          "side": 600,
+          "cells": 313600,
+          "occupied_share": 0.856993,
+          "digit_chi_square": 2.74,
+          "largest_pair_chi_square": 44.9,
+          "block_chi_square": 2392.0
+        },
+        {
+          "side": 1200,
+          "cells": 1345600,
+          "occupied_share": 0.857713,
+          "digit_chi_square": 7.56,
+          "largest_pair_chi_square": 56.1,
+          "block_chi_square": 2364.0
+        }
+      ]
+    },
+    {
+      "stream": "random digits, seed 11",
+      "base": 5,
+      "digits": "-2..2",
+      "squares": [
+        {
+          "side": 150,
+          "cells": 12100,
+          "occupied_share": 0.797025,
+          "digit_chi_square": 1.14,
+          "largest_pair_chi_square": 19.4,
+          "block_chi_square": 610.0
+        },
+        {
+          "side": 300,
+          "cells": 67600,
+          "occupied_share": 0.797204,
+          "digit_chi_square": 11.7,
+          "largest_pair_chi_square": 45.7,
+          "block_chi_square": 650.0
+        },
+        {
+          "side": 600,
+          "cells": 313600,
+          "occupied_share": 0.800561,
+          "digit_chi_square": 9.9,
+          "largest_pair_chi_square": 41.0,
+          "block_chi_square": 660.0
+        },
+        {
+          "side": 1200,
+          "cells": 1345600,
+          "occupied_share": 0.8001,
+          "digit_chi_square": 5.76,
+          "largest_pair_chi_square": 33.7,
+          "block_chi_square": 624.0
+        }
+      ]
+    },
+    {
+      "stream": "random digits, seed 11",
+      "base": 10,
+      "digits": "-1..8",
+      "squares": [
+        {
+          "side": 150,
+          "cells": 12100,
+          "occupied_share": 0.900413,
+          "digit_chi_square": 10.99,
+          "largest_pair_chi_square": 114.8,
+          "block_chi_square": 9948.0
+        },
+        {
+          "side": 300,
+          "cells": 67600,
+          "occupied_share": 0.900858,
+          "digit_chi_square": 3.41,
+          "largest_pair_chi_square": 103.9,
+          "block_chi_square": 9938.0
+        },
+        {
+          "side": 600,
+          "cells": 313600,
+          "occupied_share": 0.900953,
+          "digit_chi_square": 12.63,
+          "largest_pair_chi_square": 107.2,
+          "block_chi_square": 10110.0
+        },
+        {
+          "side": 1200,
+          "cells": 1345600,
+          "occupied_share": 0.900169,
+          "digit_chi_square": 10.68,
+          "largest_pair_chi_square": 108.5,
+          "block_chi_square": 9914.0
+        }
+      ]
+    },
+    {
+      "stream": "random digits, seed 11",
+      "base": 10,
+      "digits": "0..9",
+      "squares": [
+        {
+          "side": 150,
+          "cells": 12100,
+          "occupied_share": 0.902397,
+          "digit_chi_square": 10.56,
+          "largest_pair_chi_square": 135.3,
+          "block_chi_square": 10030.0
+        },
+        {
+          "side": 300,
+          "cells": 67600,
+          "occupied_share": 0.900444,
+          "digit_chi_square": 16.11,
+          "largest_pair_chi_square": 141.6,
+          "block_chi_square": 10182.0
+        },
+        {
+          "side": 600,
+          "cells": 313600,
+          "occupied_share": 0.901342,
+          "digit_chi_square": 17.78,
+          "largest_pair_chi_square": 157.3,
+          "block_chi_square": 10319.0
+        },
+        {
+          "side": 1200,
+          "cells": 1345600,
+          "occupied_share": 0.90041,
+          "digit_chi_square": 18.32,
+          "largest_pair_chi_square": 157.5,
+          "block_chi_square": 9975.0
+        }
+      ]
+    }
+  ],
+  "occupied_share_by_side": {
+    "fractions": {
+      "1/3": {
+        "10": 0.55,
+        "20": 0.435,
+        "30": 0.366667,
+        "50": 0.3328,
+        "81": 0.197531,
+        "100": 0.2592,
+        "150": 0.221867,
+        "243": 0.131687,
+        "300": 0.1728,
+        "343": 0.173499,
+        "500": 0.136224,
+        "729": 0.087791,
+        "1000": 0.113995,
+        "1200": 0.1076
+      },
+      "1/7": {
+        "10": 0.77,
+        "20": 0.625,
+        "30": 0.606667,
+        "50": 0.374,
+        "81": 0.43408,
+        "100": 0.3638,
+        "150": 0.362222,
+        "243": 0.30412,
+        "300": 0.240411,
+        "343": 0.196041,
+        "500": 0.257788,
+        "729": 0.215968,
+        "1000": 0.204572,
+        "1200": 0.222892
+      },
+      "1/9": {
+        "10": 0.84,
+        "20": 0.7575,
+        "30": 0.653333,
+        "50": 0.624,
+        "81": 0.44856,
+        "100": 0.5166,
+        "150": 0.472933,
+        "243": 0.332097,
+        "300": 0.388922,
+        "343": 0.392906,
+        "500": 0.329896,
+        "729": 0.24363,
+        "1000": 0.286853,
+        "1200": 0.277297
+      },
+      "1/21": {
+        "10": 0.78,
+        "20": 0.7425,
+        "30": 0.704444,
+        "50": 0.532,
+        "81": 0.513641,
+        "100": 0.5157,
+        "150": 0.493067,
+        "243": 0.374892,
+        "300": 0.358867,
+        "343": 0.322646,
+        "500": 0.350592,
+        "729": 0.276655,
+        "1000": 0.2878,
+        "1200": 0.30097
+      }
+    },
+    "typical": {
+      "random digits, seed 1": {
+        "10": 0.91,
+        "20": 0.89,
+        "30": 0.895556,
+        "50": 0.9008,
+        "81": 0.902149,
+        "100": 0.8987,
+        "150": 0.8984,
+        "243": 0.89844,
+        "300": 0.898267,
+        "343": 0.898911,
+        "500": 0.899624,
+        "729": 0.899567,
+        "1000": 0.899821,
+        "1200": 0.899747
+      },
+      "random digits, seed 2": {
+        "10": 0.82,
+        "20": 0.85,
+        "30": 0.88,
+        "50": 0.8808,
+        "81": 0.889194,
+        "100": 0.8921,
+        "150": 0.895422,
+        "243": 0.897255,
+        "300": 0.897933,
+        "343": 0.898648,
+        "500": 0.898772,
+        "729": 0.899025,
+        "1000": 0.898845,
+        "1200": 0.899123
+      },
+      "random digits, seed 3": {
+        "10": 0.91,
+        "20": 0.915,
+        "30": 0.91,
+        "50": 0.9052,
+        "81": 0.90413,
+        "100": 0.8995,
+        "150": 0.900178,
+        "243": 0.901895,
+        "300": 0.9016,
+        "343": 0.901929,
+        "500": 0.90144,
+        "729": 0.901052,
+        "1000": 0.900548,
+        "1200": 0.900099
+      },
+      "sqrt(2) - 1": {
+        "10": 0.92,
+        "20": 0.895,
+        "30": 0.896667,
+        "50": 0.898,
+        "81": 0.895138,
+        "100": 0.8954,
+        "150": 0.897911,
+        "243": 0.897983,
+        "300": 0.899433,
+        "343": 0.899787,
+        "500": 0.900716,
+        "729": 0.901022,
+        "1000": 0.900918,
+        "1200": 0.900628
+      },
+      "random digits 0 and 1 only, seed 7": {
+        "10": 0.64,
+        "20": 0.775,
+        "30": 0.833333,
+        "50": 0.8684,
+        "81": 0.89148,
+        "100": 0.891,
+        "150": 0.895289,
+        "243": 0.898017,
+        "300": 0.899267,
+        "343": 0.899889,
+        "500": 0.899104,
+        "729": 0.899402,
+        "1000": 0.899742,
+        "1200": 0.899706
+      }
+    }
+  }
+}
