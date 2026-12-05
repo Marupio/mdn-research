@@ -1031,7 +1031,7 @@ bool mdn::Mdn2dBase::locked_getColMagMax(Coord& xy, long double& val) const {
         Log_N_Debug3_T("No non-zeroes available, returning false (failed)");
         return false;
     }
-    auto last = m_xIndex.rbegin();
+    auto last = m_yIndex.rbegin();
     int row = last->first;
     const CoordSet& nonZeroes = last->second;
     long double pVal = -1.0;

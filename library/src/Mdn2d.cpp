@@ -413,7 +413,8 @@ mdn::CoordSet mdn::Mdn2d::locked_divide(const Mdn2d& rhs, Mdn2d& ans, Fraxis fra
     long double lastRemMag = constants::ldoubleGreat;
     long double remMag;
     locked_divideIterate(100, rhs, ans, rem, remMag, fraxis);
-    while (remMag < lastRemMag && remMag >= 0.0) {
+    while (!rem.m_index.empty() && remMag < lastRemMag && remMag >= 0.0) {
+        lastRemMag = remMag;
         locked_divideIterate(100, rhs, ans, rem, remMag, fraxis);
     }
     if (remMag < 0) {

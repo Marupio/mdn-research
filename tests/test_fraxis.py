@@ -140,6 +140,16 @@ class FraxisTests(unittest.TestCase):
                              (value, base, depth, sign, direction, mode, origin))
         return cells
 
+    def test_automatic_division_stops_on_exact_remainder(self):
+        for direction in ("X", "Y"):
+            cells = self.probe("6", sign=2, direction=direction, mode="divide-three")
+            self.assertEqual(carry_residual(cells, [(0, 0, 2)], 10), {})
+
+    def test_division_starts_on_the_selected_fraxis(self):
+        for direction, position in (("X", (-1, 0)), ("Y", (0, -1))):
+            cells = self.probe("1", sign=2, direction=direction, mode="divide-by-base-once")
+            self.assertEqual(carry_residual(cells, [(*position, 1)], 10), {})
+
     def test_fractional_places_and_depths(self):
         for direction in ("X", "Y"):
             for value in ("0.1", "0.01", "0.001", "0.000001", "12.345", "-0.0123"):

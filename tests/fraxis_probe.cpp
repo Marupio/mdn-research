@@ -58,6 +58,17 @@ int main(int argc, char** argv) {
         if (mode == "square") {
             number.multiply(number, answer);
             result = &answer;
+        } else if (mode == "divide-three") {
+            mdn::Mdn2d divisor(config);
+            divisor.add(mdn::Coord(0, 0), 3);
+            number.divide(divisor, answer, direction);
+            result = &answer;
+        } else if (mode == "divide-by-base-once") {
+            mdn::Mdn2d divisor(config), remainder(number);
+            divisor.add(mdn::Coord(0, 0), base);
+            long double measure = 0.0;
+            number.divideIterate(1, divisor, answer, remainder, measure, direction);
+            result = &answer;
         } else if (mode == "times-base") {
             mdn::Mdn2d multiplier(config);
             multiplier.add(mdn::Coord(0, 0), base);

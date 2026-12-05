@@ -3,8 +3,9 @@
 The source after release 1.1.2 corrects two problems: decimal places below
 tenths used the wrong fractional-cascade coefficients, and sign-cleanup
 carries could lose incoming increments. The tests build the same numerical
-sources as the application, without requiring Qt. They do not test or repair
-the iterative division algorithms.
+sources as the application, without requiring Qt. The automatic division
+regression checks that an exact quotient returns when its remainder is empty.
+A directional regression checks the first backward step for a reciprocal of the base.
 
 ## Build and run on Linux
 
@@ -22,7 +23,8 @@ For an assertion-enabled build, repeat with `build/fraxis-debug` and
 `-DCMAKE_BUILD_TYPE=Debug`. The suite is standalone: running CTest in the
 ordinary GUI build directory does not run these tests.
 
-The 11 test methods cover both fraxes, decimal places down to millionths,
+The 13 test methods cover automatic exact division, directional division,
+both fraxes, decimal places down to millionths,
 multiple bases, sign conventions, shifted inputs, input methods, large
 binomial coefficients, transposition, precision windows and carry conservation.
 The primary comparison keeps every finite coefficient and proves carry
