@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does one dot hide? · The MDN circle</title>
+<style>
+:root {--ink:#142f39;--soft:#45606a;--green:#006759;--pale:#e1f2eb;--paper:#f8f7f1;--card:#fffefa;--line:#ccd9d3;--amber:#ae3d17;--peach:#ffebdc}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Lato,Arial,sans-serif}
+main {max-width:1112px;margin:auto;padding:28px 30px 44px}
+h1,h2,h3,p,figure {margin:0}
+h1,h2,h3 {font-family:Georgia,"Liberation Serif",serif;font-weight:400;line-height:1.08}
+h1 {font-size:clamp(37px,5.5vw,60px);letter-spacing:-.045em;margin:25px 0 14px}
+h2 {font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;margin:8px 0 12px}
+h3 {font-size:24px;margin-bottom:12px}
+p+p {margin-top:10px}
+a,summary {color:var(--green)}
+header,footer,.bar,.grids,.options,.camera,.step {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer,.bar,.camera {justify-content:space-between}
+header,footer {font-size:14px;border-color:var(--ink);padding-bottom:13px}
+header {border-bottom:1px solid}
+footer {border-top:1px solid var(--line);padding:18px 0 0;color:var(--soft)}
+.label {font-size:12px;letter-spacing:.14em;color:var(--green);text-transform:uppercase;font-weight:800}
+.lead {font-size:19px;max-width:920px}
+.equation {font:italic 1.1em Georgia,serif;white-space:nowrap}
+.note,figcaption,.camera {font-size:15px;color:var(--soft)}
+section {margin:26px 0 36px}
+.paper {background:var(--card);border:1px solid var(--line);padding:24px;border-radius:13px;min-width:0}
+.spread {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+button,select {cursor:pointer;background:var(--card);color:var(--ink);font:bold 15px Lato,Arial,sans-serif;border:1px solid #b4c8c3;border-radius:7px;min-height:40px;padding:8px 14px}
+button:hover {background:#eaf7f2;border-color:var(--green)}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible {outline:3px solid #d17c2b;outline-offset:3px}
+button[aria-pressed=true] {background:var(--ink);border-color:var(--ink);color:white}
+code,.mono {font:500 1em "DejaVu Sans Mono",monospace}
+b {font-weight:800}
+.grids {justify-content:center;gap:clamp(16px,4vw,60px);margin:22px 0 17px}
+.gridtitle {text-align:center;margin-bottom:9px;font:italic 23px Georgia,serif}
+.grid {display:grid;grid-template-columns:repeat(3,1fr);gap:4px;--s:clamp(34px,4.2vw,51px)}
+.cell {width:var(--s);aspect-ratio:1;display:grid;place-items:center;border-radius:6px;background:#edf0ec;color:var(--soft);font:500 21px monospace;position:relative}
+.cell.empty {visibility:hidden}
+.cell.lit {background:var(--green);color:white}
+.cell.focus {color:var(--amber);background:#fff8ed;border:1.5px solid #d9805d}
+.cell.focus.lit {background:var(--amber);color:white;border-color:var(--amber)}
+.tag {position:absolute;top:1px;left:4px;font:bold 12px Georgia,serif}
+#choose {gap:7px;margin:15px 0 12px}
+#choose button {font:600 17px monospace;letter-spacing:.07em;flex:1;padding:7px 4px}
+#choose button[aria-pressed=true] {background:var(--amber);border-color:var(--amber)}
+#pattern {color:var(--amber)}
+.try {padding:12px 14px;background:var(--peach);color:#6b3318;border-radius:6px;margin:14px 0 0;font-size:16px}
+.view {display:flex;flex-direction:column}
+svg {display:block;width:100%;overflow:visible}
+#solid {height:clamp(265px,30vw,336px);touch-action:none;cursor:grab;user-select:none}
+#solid:active {cursor:grabbing}
+.vertex {cursor:pointer}
+.vertex:hover .pin {stroke:var(--ink);stroke-width:2}
+.camera {padding-top:12px;border-top:1px solid var(--line);gap:8px}
+input[type=range] {min-width:80px;flex:1;accent-color:var(--green)}
+.camera button {font-size:14px;min-height:34px;padding:6px 10px}
+#cubeHint {font-size:15px;margin:8px 0 0;min-height:2.8em}
+details {margin-top:16px;max-width:920px}
+summary {cursor:pointer;font-weight:bold}
+details p {margin-top:10px}
+#zoom {margin-top:17px;gap:8px}
+#zoom button {padding:8px 14px}
+#clouds {display:flex;gap:12px;margin:18px 0 13px}
+.parent {flex:1;min-width:0;border-radius:9px;background:#f0f3ee;padding:12px 10px;text-align:center}
+.parent .title {color:var(--soft);font-size:15px;margin-bottom:10px}
+.split {display:flex;gap:10px}
+.centre {flex:1;min-width:0;border:1px solid #bacfc7;border-radius:8px;padding:10px 5px;background:var(--card)}
+.centre.chosen {background:#fff4e8;border-color:#d78a66}
+.markers {display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-items:center;min-height:64px}
+.mini {display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#d9e9e1;padding:6px;border-radius:6px}
+.dot {display:block;background:var(--green);width:14px;height:14px;border-radius:50%}
+.dot.active,.mini.active .dot {background:var(--amber)}
+.mini.active {background:var(--peach)}
+.mini .dot {width:8px;height:8px}
+#total {color:var(--green);font-weight:800;margin-left:auto}
+#meaning {min-height:3em}
+.panel {padding:16px 18px;background:var(--pale);border-left:4px solid var(--green);border-radius:0 7px 7px 0}
+.edge {display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:13px 0}
+#marks {color:var(--green);font-size:20px;margin:3px 0 9px}
+#marks span {padding:4px 7px;border-radius:4px;background:#ebefe9;margin:0 2px}
+#marks .hit {background:var(--green);color:white}
+#ruler {display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:15px 0}
+#ruler>div {background:#eef4ef;border-radius:8px;padding:15px}
+#ruler p {font-size:16px}
+#ruler h3 {font-size:21px}
+#pairDistance {font-size:21px}
+@media(max-width:870px){
+main{padding:19px 16px}.paper{padding:18px}.spread{gap:10px}.grids{gap:22px}.cell{font-size:18px}
+#clouds{flex-direction:column}#total{margin-left:0}.camera{font-size:13px}.tag{font-size:10px;left:2px}
+}
+@media(max-width:720px){
+.spread,#ruler{grid-template-columns:1fr}.grid{--s:clamp(34px,10vw,45px)}.grids{gap:32px}
+body{font-size:16px}.lead{font-size:17px}#zoom button{flex:1;padding:6px 4px;font-size:14px}
+.label{font-size:11px}#total{width:100%}.parent{padding:8px}.centre{padding:9px 4px}
+.split{gap:6px}.markers{gap:5px}.mini{padding:4px;gap:2px}.mini .dot{width:8px;height:8px}
+#meaning{min-height:0}.tag{font-size:11px}.paper{padding:15px}.edge{gap:6px}
+select{padding:5px 9px}#solid{height:263px}.note,figcaption{font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="label">MDN &nbsp; / &nbsp; The binary unit circle</span><a href="circle.html">More experiments</a></header>
+<h1>What does one dot hide?</h1>
+<p class="lead">On an ordinary circle, a point like (0.6, 0.8) has two numbers for its coordinates. Here <b>each coordinate is a whole grid</b>. The two grids together give one point. We keep the same test, <span class="equation">A² + B² = 1</span>.</p>
+<p>Imagine a camera that sees only a few digits of each grid. If two points look identical to the camera, it shows a single dot. Let’s turn up the resolution.</p>
+<section>
+<div class="spread">
+<div class="paper">
+<div class="label">01 &nbsp; / &nbsp; One part of the circle</div>
+<h2>Start at (1, 0)</h2>
+<p>Both grids start at the bottom left and continue beyond what you see. Cover the three orange cells in B. All four choices below then look like (1, 0).</p>
+<div class="grids">
+<figure><div class="gridtitle">A</div><div id="A" class="grid" aria-label="Grid A"></div></figure>
+<figure><div class="gridtitle">B</div><div id="B" class="grid" aria-label="Grid B"></div></figure>
+</div>
+<p>Read the orange cells in order <b>a, b, c</b>. Only four patterns can belong to a point on the circle.</p>
+<div id="choose" class="options" aria-label="Select three digits of B"></div>
+<div class="try" id="try" aria-live="polite"></div>
+</div>
+<figure class="paper view">
+<div class="label">02 &nbsp; / &nbsp; The same four choices</div>
+<h2>Give each digit an axis</h2>
+<p>On a cube, <b>a, b, c</b> tell us whether to step right, up and forward. The four allowed corners form a triangular pyramid with six equal edges, a regular tetrahedron.</p>
+<svg id="solid" viewBox="0 0 420 320" role="img" aria-label="Four alternating corners of a wireframe cube, joined to form a tetrahedron. Select corners with the four pattern buttons."></svg>
+<div class="camera">
+<label for="angle">Turn the picture</label><input type="range" id="angle" min="-180" max="180" step="1" value="55">
+<button id="reset">Reset view</button>
+</div>
+<figcaption id="cubeHint">Drag the cube or use the slider. Every coloured dot represents a family of possible points. Hollow corners fail the circle test.</figcaption>
+</figure>
+</div>
+<details>
+<summary>Why can’t I choose just one orange digit?</summary>
+<p>Try 100. B has a single 1 two steps to the right. Squaring B puts a lone error four steps to the right. To cancel it, we can try adding digits to A beyond the visible area.</p>
+<p>But A starts with 1. When we square it, each new digit first contributes twice itself. In binary, that sends one copy right and another up. We can toggle pairs on the error layer. We can’t remove a single error that way.</p>
+<p>The same odd-count obstruction rules out 010, 001 and 111. All four even patterns really do work. For 110, the next layer in A starts 1100. The earlier <a href="circle.html">blanks and zeros experiment</a> lets you try that repair.</p>
+</details>
+</section>
+<section class="paper">
+<div class="label">03 &nbsp; / &nbsp; The whole circle</div>
+<h2>Pull back. Then look closer.</h2>
+<p>A layer is one diagonal of digits. The first is just the bottom-left digit. The next has two digits. The orange cells above belong to the third. Choose how many layers the camera sees in <b>each</b> grid.</p>
+<div id="zoom" class="options">
+<button data-depth="1">1 layer</button><button data-depth="2">2 layers</button><button data-depth="3">3 layers</button><button data-depth="4">4 layers</button>
+<span id="total" aria-live="polite"></span>
+</div>
+<div id="clouds"></div>
+<p class="panel" id="meaning" aria-live="polite"></p>
+<p class="note">Boxes keep dots together if they looked alike at a lower resolution. Orange tracks your selection above. Positions inside the boxes are just for counting. Each dot has infinitely many possible continuations.</p>
+</section>
+<section class="paper">
+<div class="label">04 &nbsp; / &nbsp; A test of the picture</div>
+<h2>Are the six edges really equal?</h2>
+<p>On the cube, any two coloured corners differ in exactly two digits. Now measure between the corresponding circle points by squaring the change in A, squaring the change in B and adding them, using MDN arithmetic.</p>
+<div class="edge">
+<label for="from">From</label> <select class="mono" id="from"></select> <label for="to">to</label> <select class="mono" id="to"></select><button id="another">Next edge</button>
+</div>
+<div id="ruler" aria-live="polite">
+<div><h3>Squared length on the cube</h3><div id="pairDistance" class="mono"></div><p>Two unit steps along different axes always give the same squared length.</p></div>
+<div><h3>Squared length on the MDN circle</h3><div id="marks" class="mono"></div><p>The first nonzero diagonal has five cells. This strip starts at its bottom-right end. Later digits depend on which points we pick.</p></div>
+</div>
+<p><b>Try “Next edge”.</b> The 2 stays put. The pair of ones moves. The tetrahedron captures which digits change. It loses information about the distances measured on the circle.</p>
+<details><summary>Where do the five digits come from?</summary>
+<p>The first difference is in the orange layer of B. A changes later. In a square, each 1 gives a 1 at twice its displacement. The cross terms come in pairs and carry into the next layer. So the changed digits 110 give 10100. The changed digits 011 give 00101.</p>
+<p>The two squared lengths are already different before we see any further digits. In fact, on this entire binary circle no three distinct points have all three MDN squared lengths equal. See <a href="shape.md">the short proof</a>.</p>
+</details>
+</section>
+<footer><span>Binary forward windows · Both grid directions carry</span><a href="shape.md">How to read the picture and check it</a></footer>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const corners = Array.from({length:8}, (_,i) => i.toString(2).padStart(3,'0'));
+const allowed = ['000','110','101','011'];
+// Walk the six edges so consecutive measurements always share a corner.
+const edges = [[0,1],[0,2],[0,3],[1,3],[2,3],[1,2]].map(pair=>pair.map(i=>allowed[i]));
+let current='000',depth=3;
+function paintGrid(id,words) {
+  let result='';
+  for(let y=2;y>=0;y--) for(let x=0;x<=2;x++) {
+    const layer=x+y;
+    if(layer>2) {result+='<span class="cell empty"></span>'; continue}
+    const value=words[layer][y];
+    const tag=layer===2 && id==='B' ? 'abc'[y] : '';
+    result+='<span class="cell'+(value==='1'?' lit':'')+(tag?' focus':'')+'" title="'
+      +id+' at ('+x+', '+y+')">'+(tag?'<span class="tag">'+tag+'</span>':'')+value+'</span>';
+  }
+  byId(id).innerHTML=result;
+}
+function select(word) {
+  current=word;
+  paintGrid('B',['0','00',word]);
+  for(const button of byId('choose').children)
+    button.setAttribute('aria-pressed',button.textContent===word);
+  const active=[...'abc'].filter((_,i)=>word[i]==='1');
+  byId('try').innerHTML=word==='000'?
+    '<b>Press 110.</b> Look for the two digits that switch on and the dot that turns orange.':
+    '<b>'+word+'</b> switches on '+active.join(' and ')+'. A still looks like 1. It changes on the next diagonal, just outside this view.';
+  drawCube();
+  showAll();
+}
+function project(word) {
+  const [x,y,z]=[...word].map(c=>Number(c)*2-1);
+  const a=Number(byId('angle').value)*Math.PI/180, b=21*Math.PI/180;
+  const u=x*Math.cos(a)+z*Math.sin(a), v=z*Math.cos(a)-x*Math.sin(a);
+  return {x:210+u*80,y:160-(y*Math.cos(b)-v*Math.sin(b))*80,z:y*Math.sin(b)+v*Math.cos(b),word};
+}
+function line(p,q,style) {
+  return '<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" '+style+'/>';
+}
+function drawCube() {
+  const dots=Object.fromEntries(corners.map(w=>[w,project(w)]));
+  let svg='';
+  for(let i=0;i<8;i++) for(const step of [1,2,4]) if(!(i&step))
+    svg+=line(dots[corners[i]],dots[corners[i+step]],'stroke="#9daea8" stroke-width="1.4" stroke-dasharray="4 4"');
+  for(const w of corners.filter(c=>!allowed.includes(c))) {
+    const p=dots[w];
+    svg+='<circle cx="'+p.x+'" cy="'+p.y+'" r="5" fill="#fffefa" stroke="#9daea8" stroke-width="1.7"><title>'+w+' is unavailable</title></circle>';
+  }
+  for(const w of allowed) {
+    const face=allowed.filter(v=>v!==w).map(v=>dots[v]);
+    svg+='<polygon points="'+face.map(p=>p.x+','+p.y).join(' ')+'" fill="#068573" opacity="0.07"/>';
+  }
+  for(const [u,v] of edges) svg+=line(dots[u],dots[v],'stroke="#147564" stroke-width="2.1"');
+  for(const w of allowed.slice().sort((u,v)=>dots[u].z-dots[v].z)) {
+    const p=dots[w],color=w===current?'#ae3d17':'#006759',sx=p.x<210?-1:1;
+    svg+='<g class="vertex" data-word="'+w+'" transform="translate('+p.x+' '+p.y+')">'
+      +'<circle r="17" fill="transparent"/><circle class="pin" r="'+(w===current?10:7)+'" fill="'+color+'" stroke="white" stroke-width="2"/>'
+      +'<rect x="'+(34*sx-21)+'" y="-13" width="42" height="26" rx="5" fill="'+(w===current?color:'#fffefa')+'"/>'
+      +'<text x="'+34*sx+'" y="6" fill="'+(w===current?'white':color)+'" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700">'+w+'</text></g>';
+  }
+  byId('solid').innerHTML=svg;
+}
+const cube=byId('solid');
+let drag=null;
+cube.onpointerdown=e=>{
+  const vertex=e.target.closest('.vertex');
+  drag={x:e.clientX,angle:Number(byId('angle').value),word:vertex?.dataset.word};
+  cube.setPointerCapture(e.pointerId);
+};
+cube.onpointermove=e=>{
+  if(!drag) return;
+  const dx=e.clientX-drag.x;
+  if(Math.abs(dx)<3) return;
+  drag.word=null;
+  const angle=Math.round(drag.angle+dx*0.65);
+  byId('angle').value=((angle+180)%360+360)%360-180;
+  drawCube();
+};
+cube.onpointerup=()=>{if(drag?.word) select(drag.word);drag=null};
+cube.onpointercancel=()=>{drag=null};
+byId('angle').oninput=drawCube;
+byId('reset').onclick=()=>{byId('angle').value=55;drawCube()};
+
+function marker(active) {
+  return '<span class="dot'+(active?' active':'')+'"></span>';
+}
+function showAll() {
+  const groups=[['(1, 0)','(−1, 0)'],['(0, 1)','(0, −1)']];
+  const notes=[
+    'One digit per grid. Even +1 and −1 look the same because they are both odd. The camera sees only which coordinate has the 1.',
+    'The second layer separates the signs. Each box now has two dots, one for each end of a diameter.',
+    'Every compass point splits into the same four choices we saw on the cube. Four groups of four make 16 visible dots.',
+    'Each of the 16 dots splits into eight. The next layer has four digits and an even number of ones, so it allows eight patterns. That makes 128 dots.'
+  ];
+  let html='';
+  groups.forEach((pair,k)=>{
+    html+='<div class="parent"><div class="title">First digits &nbsp; '+(k?'A = 0, B = 1':'A = 1, B = 0')+'</div>';
+    if(depth===1) html+='<div class="markers">'+marker(k===0)+'</div>';
+    else {
+      html+='<div class="split">';
+      pair.forEach((label,i)=>{
+        const east=k===0 && i===0;
+        html+='<div class="centre'+(east?' chosen':'')+'">'+label+'<div class="markers">';
+        if(depth===2) html+=marker(east);
+        else for(const word of allowed) {
+          const active=east && word===current;
+          html+=depth===3?marker(active):'<div class="mini'+(active?' active':'')+'">'+marker(false).repeat(8)+'</div>';
+        }
+        html+='</div></div>';
+      });
+      html+='</div>';
+    }
+    html+='</div>';
+  });
+  byId('clouds').innerHTML=html;
+  const count=byId('clouds').querySelectorAll('.dot').length;
+  byId('total').textContent=count+' visible dots';
+  byId('meaning').textContent=notes[depth-1];
+  for(const button of document.querySelectorAll('[data-depth]'))
+    button.setAttribute('aria-pressed',Number(button.dataset.depth)===depth);
+}
+function measure() {
+  const from=byId('from').value,to=byId('to').value;
+  const differences=[...from].map((c,i)=>Number(c)-Number(to[i]));
+  const squared=Array(5).fill(0);
+  for(let i=0;i<3;i++) for(let j=0;j<3;j++) squared[i+j]+=differences[i]*differences[j];
+  byId('marks').innerHTML=squared.map(v=>Math.abs(v)%2?'<span class="hit">1</span>':'<span>0</span>').join('');
+  const numbers=differences.map(Math.abs);
+  byId('pairDistance').textContent=numbers.join('² + ')+'² = '+numbers.reduce((s,x)=>s+x*x,0);
+}
+for(const w of allowed) {
+  const button=document.createElement('button');
+  button.textContent=w;button.onclick=()=>select(w);
+  byId('choose').append(button);
+  for(const id of ['from','to']) byId(id).add(new Option(w,w));
+}
+for(const button of document.querySelectorAll('[data-depth]'))
+  button.onclick=()=>{depth=Number(button.dataset.depth);showAll()};
+for(const id of ['from','to']) byId(id).onchange=()=>{
+  if(byId('from').value===byId('to').value)
+    byId(id==='from'?'to':'from').value=allowed[(byId(id).selectedIndex+1)%4];
+  measure();
+};
+byId('another').onclick=()=>{
+  const i=edges.findIndex(pair=>pair.includes(byId('from').value)&&pair.includes(byId('to').value));
+  const [x,y]=edges[(i+1)%edges.length];
+  byId('from').value=x;byId('to').value=y;measure();
+};
+paintGrid('A',['1','00','000']);
+select('000');
+byId('to').value='110';
+measure();
+</script>
+</body>
+</html>

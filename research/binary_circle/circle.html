@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The binary unit circle · MDN field notes</title>
+<style>
+:root{--ink:#142f39;--muted:#536970;--paper:#f8f7f1;--card:#fffefa;--line:#d9dfda;--green:#096c5e;--pale:#e1f2eb;--brick:#a53a26;--rust:#ffeade;--blue:#265586;--sky:#e3effc}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 Lato,Arial,sans-serif}
+main{max-width:1110px;margin:auto;padding:26px 28px 42px}
+header,nav,.bar,.controls,.figure-head,.key,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.bar,.figure-head{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding-bottom:12px}
+.small,header,footer,.legend,figcaption{font-size:13px;color:var(--muted)}
+.brand,.label{font:bold 12px/1.3 Lato,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,.math{font-family:Georgia,"Liberation Serif",serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(36px,5.8vw,61px);letter-spacing:-.045em;margin:21px 0 10px}
+h2{font-size:clamp(26px,4vw,35px);letter-spacing:-.025em;margin:0 0 9px}
+h3{font-size:23px}
+.intro{max-width:835px;color:var(--muted)}
+nav{margin:24px 0;gap:26px;border-bottom:1px solid #bcc9c5}
+button,select{font:inherit;font-size:14px;font-weight:700;color:var(--ink);border:1px solid #bdcbc6;border-radius:6px;background:var(--card);cursor:pointer;min-height:38px;padding:6px 13px}
+button:hover,select:hover{border-color:var(--green);color:var(--green);background:#eff9f5}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cc7618;outline-offset:3px}
+button[aria-pressed=true],.action{background:var(--ink);color:white;border-color:var(--ink)}
+.action:hover{background:var(--green);color:white}
+nav button,nav button[aria-pressed=true]{padding:0 0 12px;background:none;border:none;border-radius:0;font-size:16px;color:var(--muted)}
+nav button[aria-pressed=true]{color:var(--green);box-shadow:inset 0 -3px var(--green)}
+nav i{font:normal 13px monospace;margin-right:6px}
+.bar{margin:18px 0 15px}
+.controls{gap:7px}
+label{font-size:14px}
+select{margin-left:5px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+figure,.box{border:1px solid var(--line);background:var(--card);border-radius:11px;min-width:0;padding:16px 19px}
+figure{display:flex;flex-direction:column}
+.figure-head{gap:5px;align-items:baseline}
+.figure-head .small{font-size:13px}
+.diagram{width:min(100%,275px);margin:10px auto;min-width:0;flex:1;display:flex;align-items:center;justify-content:center}
+.lattice{width:100%;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);aspect-ratio:1;gap:2px}
+.cell,.axis{font:500 clamp(12px,1.35vw,17px)/1 monospace;display:grid;place-items:center;min-height:0;padding:0;min-width:0;position:relative}
+.axis{font:12px monospace;color:var(--muted)}
+.cell{border-radius:4px;background:#eef1ed;color:#667774;border:1px solid transparent}
+.cell.one,.swatch.one{background:var(--green);color:white}
+.cell.open,.swatch.open{background:transparent;border:1px dashed #a1b4b1}
+.cell.calculated,.swatch.calculated{background:var(--sky);color:var(--blue)}
+.cell.calculated.one{color:white;background:var(--blue)}
+.cell.bad.one,.swatch.bad{background:var(--brick);color:white}
+.cell.edit{border:1.5px solid var(--green);cursor:pointer}
+.cell.edit:hover{outline:2px solid var(--green);outline-offset:0;z-index:2}
+.cell.edit.one:hover{background:#004f44}
+.key{gap:15px;margin:11px 0 18px}
+.key span{display:flex;gap:6px;align-items:center}
+.swatch{width:15px;height:15px;border-radius:3px}
+.callout{color:#104c42;padding:18px 22px;background:var(--pale);border-left:4px solid var(--green);border-radius:0 8px 8px 0}
+.callout.fail{background:var(--rust);color:#782b20;border-color:var(--brick)}
+.callout b{display:block;font-size:18px;margin-bottom:3px}
+details{margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:bold;color:var(--green)}
+details p{max-width:830px;margin:8px 0}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+a{color:var(--green)}
+.math{font-style:italic;font-size:1.13em}
+.halves{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}
+.box p{margin-top:10px}
+.value{font:34px/1.2 Georgia,serif;color:var(--green);margin:12px 0}
+.box:first-of-type .value{color:var(--brick)}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500;font-size:14px}
+td:first-child,th:first-child{text-align:left}
+tr.focus{background:var(--pale)}
+[hidden]{display:none!important}
+@media(max-width:760px){
+main{padding:16px}nav{gap:16px;margin:18px 0}nav button,nav button[aria-pressed=true]{font-size:14px}nav i{display:none}
+.strip{grid-template-columns:1fr 1fr;gap:8px}
+figure{padding:12px}figure:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+figure:nth-child(3) .diagram{grid-column:1;grid-row:1/3;margin:0}
+figure:nth-child(3) .figure-head,figure:nth-child(3) figcaption{grid-column:2}
+figure:nth-child(3) .figure-head{align-self:end}figure:nth-child(3) figcaption{align-self:start}
+.lattice{gap:1px}.cell,.axis{font-size:clamp(10px,2.8vw,15px);border-radius:2px}
+.figure-head{display:block}.figure-head small{display:block}
+.halves{grid-template-columns:1fr}.callout{padding:14px}.key{gap:10px}
+h3{font-size:21px}td,th{font-size:13px;padding:6px 4px}
+#builder .strip{grid-template-columns:1fr}#builder figure:nth-child(3){display:flex}
+#builder .cell{font-size:16px}#builder .diagram{max-width:280px;width:100%}
+}
+@media(max-width:420px){
+header span:last-child{display:none}nav{gap:12px}nav button,nav button[aria-pressed=true]{font-size:13px}
+figure{padding:9px}.key{font-size:12px}button,select{padding:6px 9px}
+}
+.chart{margin-bottom:16px}
+.chart .bar{margin:0 0 8px;gap:4px}
+#layers button{display:grid;grid-template-columns:25px auto 25px;width:100%;border:0;align-items:center;color:var(--muted);font:13px monospace;min-height:0;padding:2px 5px}
+#layers button[aria-pressed=true]{background:#d7ece6;color:var(--ink);box-shadow:inset 3px 0 var(--green)}
+.rowbits{display:flex;justify-content:center;gap:clamp(1px,.25vw,3px)}
+.entry{display:grid;place-items:center;background:#eef1ed;color:#768683;border-radius:3px;width:clamp(11px,3.65vw,28px);height:clamp(15px,3.65vw,22px);font-size:clamp(10px,2.4vw,14px)}
+.entry.on{background:var(--green);color:white}
+button:disabled{opacity:.4;cursor:default}
+@media(max-width:600px){
+.chart{padding:9px 5px}.chart .bar{font-size:11px}#layers button{grid-template-columns:20px auto 20px;padding:3px 0}
+}
+.matches{display:flex;gap:3px;margin:10px 0 6px}
+.matches i{font:15px/1 monospace;display:grid;place-items:center;border-radius:3px;width:min(20px,4vw);height:24px;background:currentColor}
+.matches i:last-child{background:none;border:1px solid currentColor}
+input[type=range]{accent-color:var(--green)}
+output{min-width:2ch;font-size:17px}
+@media(max-width:850px){nav{gap:10px}}
+@media(max-width:700px){nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}nav button,nav button[aria-pressed=true]{padding-bottom:6px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">MDN &nbsp; / &nbsp; Field notes</span><span>17 December 2026 &nbsp; · &nbsp; Forward binary windows</span></header>
+<h1>The binary unit circle</h1>
+<p class="intro">One point has two coordinates, A and B. Each is an entire grid. We want <span class="math">A² + B² = 1</span>. Two at one cell carry a 1 to the right and a 1 upward. To multiply, add the positions of each pair of digits. A layer collects cells with the same <i>x + y</i>.</p>
+<p style="margin-top:10px"><a href="shape.html">Start here to see how two grids make one point, and what a dot on the circle hides →</a></p>
+<nav aria-label="Experiments">
+<button data-view="rescue" aria-pressed="true"><i>01</i> Blanks and zeros</button>
+<button data-view="builder" aria-pressed="false"><i>02</i> Build a point</button>
+<button data-view="halving" aria-pressed="false"><i>03</i> Half an angle</button>
+<button data-view="motion" aria-pressed="false"><i>04</i> Doubling</button>
+<button data-view="limits" aria-pressed="false"><i>05</i> Opposite limits</button>
+</nav>
+<section id="rescue">
+<h2>Can the blanks rescue this point?</h2>
+<p id="challenge"></p>
+<div class="bar">
+<div class="controls"><button id="pair">Add a neighbour</button>
+<label>Layer<select id="level" aria-label="First occupied layer of B"><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+<div class="controls"><button data-mode="blank" aria-pressed="true">Leave blank</button><button data-mode="zero" aria-pressed="false">Write zeros</button><button data-mode="solve" aria-pressed="false">Find a repair</button></div>
+</div>
+<div class="strip" id="first"></div>
+<div class="key legend"><span><i class="swatch one"></i> Given 1</span><span><i class="swatch open"></i> Blank</span><span><i class="swatch calculated"></i> Filled by the rule</span><span><i class="swatch bad"></i> Error of 1</span></div>
+<div id="verdict" aria-live="polite"></div>
+<details><summary>Why can neighbours change the answer?</summary>
+<p>At the default layer 2, a lone X² in B squares to X⁴. Any repair starting on layer 3 of A can only toggle adjacent pairs on layer 4 of the error. A single 1 cannot disappear that way. No later digit of B can help.</p>
+<p>With a neighbour, B = X² + XY. Now layer 4 has two errors, at X⁴ and X²Y². Adding X³ and X²Y to A toggles both ends once and the middle twice. The same rule keeps working at every subsequent layer. The finite display shows just the selected window.</p>
+</details>
+</section>
+<section id="builder" hidden>
+<h2>Write B and watch A answer</h2>
+<p>Click any outlined digit in B. The leftmost cell of its layer adjusts to keep an even number of ones. Choose the branch near +1 or −1. Those choices determine every digit of A in view.</p>
+<div class="bar"><div class="controls"><button id="plus" aria-pressed="true">Near +1</button><button id="minus" aria-pressed="false">Near −1</button></div><div class="controls"><button id="empty">Clear B</button><button id="inside">Interior pair</button><button id="seed">Example</button></div></div>
+<div id="second" class="strip"></div>
+<div class="key legend"><span><i class="swatch one"></i> Chosen 1</span><span><i class="swatch calculated"></i> Deduced digits</span><span>Right is X &nbsp; · &nbsp; Up is Y</span></div>
+<div id="point" aria-live="polite"></div>
+<details><summary>What is actually calculated?</summary>
+<p>Starting with the two branch layers of A, the program squares both finite grids and carries the result. To choose layer j of A it reads the discrepancy on layer j + 1, then undoes the neighbouring pairs from one end. It repeats this through layer 7 and checks the error through layer 8. The displayed digits of B can be continued by zeros or any sequence of even layers.</p>
+<p>The last visible layer of A may appear unchanged after you click. A digit of B can only affect A on a later layer. Try clearing B and setting just one outlined bit on layer 3, counting the origin as layer 0.</p>
+</details>
+</section>
+<section id="halving" hidden>
+<h2>Every reading has a half. The grid has none.</h2>
+<p>Write a turn as <span class="math">A = (1 − t²)/(1 + t²)</span> and <span class="math">B = 2t/(1 + t²)</span>. A half is a rotation that gives this one when applied twice. Start with the single cell <span class="math">t = XY</span>.</p>
+<div class="bar">
+<label>Number of factors<select id="factors"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>Reading setting <i>a</i><select id="setting"></select></label>
+</div>
+<div class="halves">
+<div class="box"><div class="label">Whole grid</div><div class="value">0 halvings</div><p id="whole"></p></div>
+<div class="box"><div class="label">One direction</div><div class="value" id="halfCount"></div><p id="single"></p></div>
+</div>
+<div id="comparison" aria-live="polite"></div>
+<details open><summary>How can the individual halves disagree?</summary>
+<p id="guide"></p>
+<table><thead><tr><th>Setting</th><th>Parameter reading</th><th id="halfTitle"></th></tr></thead><tbody id="sample"></tbody></table>
+<p id="contradiction"></p>
+</details>
+<details><summary>Where do those factors of two go?</summary><p>Doubling a turn sends its parameter u to 2u/(1 − u²). A half needs the original parameter to be twice a grid that starts with zero. In one binary direction this uses one factor of 2 to start with zero and one factor per halving. With two directions a layer with odd parity rules out division by 2 itself.</p></details>
+</section>
+<section id="motion" hidden>
+<h2>Double the turn. Where does it go?</h2>
+<p>Start with the turn made from <span class="math">t = XY</span>. Each time we double it, B’s first occupied layer moves one step farther out. Each line below shows just that layer, read from the X end to the Y end. Select any row.</p>
+<div class="bar">
+<div class="controls"><button id="restart">Restart</button><button id="back">Previous</button><button class="action" id="next">Double the turn</button></div>
+<b id="times"></b>
+</div>
+<div class="box chart">
+<div class="bar small"><span>Doublings</span><span>First occupied layer of B</span><span>Layer</span></div>
+<div id="layers"></div>
+</div>
+<div id="moving" aria-live="polite"></div>
+<details><summary>Why Pascal’s triangle?</summary>
+<p>Doubling a rotation sends (A, B) to (A² − B², 2AB). On B’s new leading layer only A’s origin can contribute. Multiplication by 2 sends each old 1 to both neighbours. When two arrivals coincide they carry farther, leaving zero. This is Pascal addition modulo two.</p>
+<p>The turn has infinite order. Any fixed window eventually sees the identity if you keep doubling. In this 19-layer window the next doubling after the last row would leave no visible change from the identity.</p></details>
+</section>
+<section id="limits" hidden>
+<h2>Two ends of one diameter</h2>
+<p>Take an ordinary rational point with parameter 2<sup>n</sup>. The very same fractions move toward (−1, 0) in real distance and toward (1, 0) in binary windows. Increase n, then try adding the interior digit XY.</p>
+<div class="bar"><div class="controls"><button id="plain" aria-pressed="true">Ordinary fractions</button><button id="mixed" aria-pressed="false">With XY</button></div>
+<label class="controls">n <input id="index" type="range" min="1" max="14" value="3"><output id="count" for="index"></output></label>
+<label id="channel" hidden>Reading setting <i>a</i><select id="instrument"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+</div>
+<div class="halves">
+<div class="box"><div class="label">Ordinary real readings</div>
+<svg viewBox="0 0 350 250" style="width:100%;max-height:265px" role="img" aria-label="Ordinary circle with the readings of the current fractions">
+<path d="M20 125 H330 M175 7 V243" stroke="#c1cecc"/>
+<circle cx="175" cy="125" r="106" stroke="#4a6969" stroke-width="1.3" fill="none"/>
+<g font-size="13" fill="#536970"><text x="22" y="116">−1</text><text x="315" y="116">+1</text></g>
+<g id="plot"></g></svg>
+<div class="small" id="numbers"></div></div>
+<div class="box"><div class="label">Binary digit agreement</div>
+<div id="depths"></div><p class="small">Each square represents a whole layer of both grids. Filled squares match the limiting rotation. An × marks the first difference. Further layers are left out.</p>
+</div></div>
+<div id="ends" aria-live="polite"></div>
+<details><summary>Which quantities have limits?</summary>
+<p>Each finite expression uses a fraction with odd denominator, so it has a binary expansion advancing out from the origin. For its ordinary reading we keep the finite numerator and denominator and divide in the reals. The circle drawing uses rounded coordinates. The layer counts are exact.</p>
+<p>With XY, the red and green parameters are XY + 2ⁿ and XY/(1 + 2ⁿ). Send X to a copies of the one-direction step and Y to 1 − a copies, so XY reads as 4a(1 − a). Keep a fixed while n grows. The first real parameter increases without bound, the second goes to zero. On the full grid both corrections retreat forever.</p>
+</details>
+</section>
+<footer><span>Exact digit windows · Real plots use rounded coordinates</span><a href="README.md">Field notes and proofs ↗</a></footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+function blank(n) {
+  return Array.from({length:n}, (_, j) => Array(j+1).fill(0));
+}
+function discrepancy(a,b,n) {
+  const f=blank(n);
+  f[0][0]=-1;
+  for(const g of [a,b]) for(let j=0;j<g.length;j++) for(let x=0;x<=j;x++) {
+    if(!g[j][x]) continue;
+    for(let k=0;k<g.length && k+j<n;k++) for(let u=0;u<=k;u++)
+      f[k+j][u+x]+=g[k][u];
+  }
+  return carry(f);
+}
+function repair(b,negative=false) {
+  const a=blank(b.length);
+  a[0][0]=1;
+  if(negative) a[1]=[1,1];
+  for(let j=2;j<b.length;j++){
+    const row=discrepancy(a,b,j+2)[j+1];
+    let bit=0;
+    for(let x=0;x<=j;x++) a[j][x]=(bit^=row[x]);
+    if(bit!==row[j+1]) return null;
+  }
+  return a;
+}
+function first(g) {return g.findIndex(row=>row.some(Boolean))}
+function message(id,title,copy,failed=false) {
+  el(id).innerHTML='<div class="callout'+(failed?' fail':'')+'"><b>'+title+'</b>'+copy+'</div>';
+}
+function figure(title,note,grid,caption,style) {
+  const n=grid.length;
+  let s='<figure><div class="figure-head"><h3>'+title+'</h3><span class="small">'+note+'</span></div>'
+    +'<div class="diagram"><div class="lattice" style="--n:'+(n+1)+'" role="group" aria-label="'+title+'">';
+  for(let y=n-1;y>=-1;y--) for(let x=-1;x<n;x++) {
+    if(y<0||x<0) {
+      const axis=x<0&&y<0?'':x<0?(y===n-1?'Y↑':y):(x===n-1?'X→':x);
+      s+='<span class="axis">'+axis+'</span>';
+    } else if(x+y>=n) {
+      s+='<span></span>';
+    } else {
+      const bit=grid[x+y][x], kind=style(x+y,x);
+      const label=title+' ('+x+', '+y+'), layer '+(x+y)+', '+(kind==='open'?'blank':bit);
+      const cls='cell '+kind+(bit?' one':'');
+      const attr=' class="'+cls+'" title="'+label+'" aria-label="'+label+'"';
+      if(kind==='edit') s+='<button'+attr+' data-j="'+(x+y)+'" data-x="'+x+'">'+bit+'</button>';
+      else s+='<span'+attr+'>'+(kind==='open'?'':bit)+'</span>';
+    }
+  }
+  return s+'</div></div><figcaption>'+caption+'</figcaption></figure>';
+}
+function selectButton(query,button) {
+  for(const candidate of document.querySelectorAll(query)) candidate.setAttribute('aria-pressed',candidate===button);
+}
+for(const button of document.querySelectorAll('[data-view]')) button.onclick=()=>{
+  for(const section of document.querySelectorAll('section')) section.hidden=section.id!==button.dataset.view;
+  selectButton('[data-view]',button);
+};
+let pair=false,mode='blank';
+function showRescue() {
+  const k=Number(el('level').value), n=2*k+1;
+  const b=blank(n);
+  b[k][k]=1;
+  if(pair) b[k][k-1]=1;
+  const candidate=mode==='solve'?repair(b):null;
+  const a=candidate||blank(n);
+  a[0][0]=1;
+  const f=discrepancy(a,b,n), bad=first(f);
+  const open=mode==='blank';
+  el('challenge').innerHTML='We know A through layer '+k+'. The rest is open. B is fixed. '
+    +'Both choices for B pass through layer '+(2*k-1)+'. Try the next layer.';
+  el('pair').textContent=pair?'Remove neighbour':'Add a neighbour';
+  const fixed=mode==='zero'?'Zeros committed':candidate?'Repaired':'Trial zeros';
+  el('first').innerHTML=
+    figure('A',open?'Open outside':fixed,a,open?'Dashed cells can still be filled.':
+      candidate?'Blue digits continue the original A.':'All visible blanks were filled with zero.',
+      j=>j<=k?'':open?'open':candidate?'calculated':'')
+    +figure('B',pair?'Two neighbours':'Single digit',b,'All later B digits are set to zero for this trial.',()=>'')
+    +figure('A² + B² − 1',bad<0?'Clear in view':'Layer '+bad,f,
+      open?'Trial result with every blank temporarily read as zero.':'The actual error through layer '+(n-1)+'.',()=>'bad');
+  if(open) message('verdict',pair?'Two errors appear if we write zeros.':'One error appears if we write zeros.',
+    'A change on layer '+(2*k-1)+' of A toggles two adjacent cells on layer '+(2*k)+' of the error. Try “Find a repair”.');
+  else if(candidate) message('verdict','The two errors cancel. This point can continue forever.',
+    'A first changes on layer '+(2*k-1)+'. The same pair rule determines every later layer of A, even with the rest of B fixed at zero.');
+  else if(mode==='zero') message('verdict','A written zero closes the choice.',
+    'The error on layer '+bad+' is now fixed. '+(pair?'Try “Find a repair” to reopen the blanks.':'Try adding the neighbour and finding a repair.'),true);
+  else message('verdict','No repair exists. Layer '+bad+' has odd parity.',
+    'This trial keeps the zeros. Earlier changes would spoil a layer already clear, and toggling pairs cannot remove one error. Add the neighbour to B.',true);
+}
+el('pair').onclick=()=>{pair=!pair;showRescue()};
+el('level').onchange=showRescue;
+for(const button of document.querySelectorAll('[data-mode]')) button.onclick=()=>{
+  mode=button.dataset.mode;
+  selectButton('[data-mode]',button);
+  showRescue();
+};
+const size=8;
+let chosen=blank(size),negative=false;
+function showBuilder() {
+  for(let j=2;j<size;j++) chosen[j][0]=chosen[j].slice(1).reduce((u,v)=>u^v,0);
+  const a=repair(chosen,negative), f=discrepancy(a,chosen,size+1);
+  const near=negative?'−1':'+1';
+  el('second').innerHTML=
+    figure('B','Choose digits',chosen,'Outlined cells are yours. Blue keeps each layer even.',(j,x)=>j<2?'':x?'edit':'calculated')
+    +figure('A','Near '+near,a,'Every visible digit is forced by the branch and B.',()=>'calculated')
+    +figure('A² + B² − 1','Extra layer checked',f,'The last error layer is included because it cannot be changed by unseen digits.',()=>'bad');
+  const r=first(chosen);
+  const lead=r<0?'No change from the compass point in view.':'B first moves on layer '+r+'. A answers on layer '+(2*r-1)+'.';
+  message('point',lead,first(f)<0?'The error vanishes through layer 8. This prefix has an infinite continuation.':'The check failed.',first(f)>=0);
+  for(const cell of document.querySelectorAll('.edit')) cell.onclick=()=>{
+    const {j,x}=cell.dataset;
+    chosen[j][x]^=1;
+    showBuilder();
+    document.querySelector('[data-j="'+j+'"][data-x="'+x+'"]').focus({preventScroll:true});
+  };
+}
+function seed() {
+  chosen=blank(size);
+  for(const [j,x] of [[2,2],[2,1],[4,3],[5,2],[5,4],[6,3],[7,1],[7,6]]) chosen[j][x]=1;
+  showBuilder();
+}
+el('empty').onclick=()=>{chosen=blank(size);showBuilder()};
+el('inside').onclick=()=>{chosen=blank(size);chosen[3][1]=chosen[3][2]=1;showBuilder()};
+el('seed').onclick=seed;
+for(const id of ['plus','minus']) el(id).onclick=()=>{
+  negative=id==='minus';selectButton('#plus,#minus',el(id));showBuilder();
+};
+function v2(n) {
+  if(!n) return Infinity;
+  let power=0;
+  while(n%2===0){n/=2;power++}
+  return power;
+}
+function reading(a,k) {
+  let t=2*a;
+  for(let j=1;j<k;j++) t*=2*(j-a);
+  return t;
+}
+function display(n){return n.toLocaleString('en-US').replace('-','−')}
+for(let j=-2;j<=12;j++) el('setting').add(new Option(j,j));
+el('setting').value='2';
+function showHalf() {
+  const k=Number(el('factors').value),a=Number(el('setting').value);
+  const value=reading(a,k), guaranteed=v2(reading(k,k))-1;
+  const modulus=2**(guaranteed+1);
+  el('whole').innerHTML='The parameter is <span class="math">'+(k===2?'XY':'XY · ∏<sub>j=2</sub><sup>'+(k-1)+'</sup> (2j − X)')+'</span>. Its first occupied layer has one 1, so it cannot be twice any grid.';
+  el('halfCount').textContent=value?v2(value)-1+' halvings':'Unlimited halvings';
+  el('single').textContent='Send X to '+a+' copies of a step and Y to '+(1-a)+'. One step represents 2 in this reading. The parameter reads '+display(value)+'.';
+  message('comparison','Every integer setting allows at least '+guaranteed+' halvings.',
+    'Setting '+k+' attains that bound. '+(k===2?'The reading is 4a(1 − a), divisible by 8 because one of the consecutive factors is even.':'Every reading contains '+k+' factors of two times a product of '+k+' consecutive integers.'));
+  el('guide').textContent='Look at settings 0 through '+k+'. For the parameter of any single grid, the '+(k===2?'second':k+'th')+' difference of those readings must be divisible by '+display(modulus)+'.';
+  el('halfTitle').textContent='Half parameter mod '+display(modulus);
+  let rows='';
+  for(let j=0;j<=k;j++){
+    const t=reading(j,k);
+    const half=t===0?0:modulus/2;
+    rows+='<tr class="'+(j===a?'focus':'')+'"><td>'+j+'</td><td>'+display(t)+'</td><td>'+display(half)+'</td></tr>';
+  }
+  el('sample').innerHTML=rows;
+  el('contradiction').textContent=(k===2?'For the halves, 4 − 2 × 0 + 0 = 4. ':'Only the last entry is nonzero, so the difference for the halves is '+display(modulus/2)+'. ')
+    +'That fails the divisibility test. Each half works alone, but the answers cannot belong to one grid.';
+}
+el('factors').onchange=()=>{el('setting').value=el('factors').value;showHalf()};
+el('setting').onchange=showHalf;
+showRescue();seed();showHalf();
+// Compute both grids, retaining precisely the requested forward layers at each step.
+function carry(g) {
+  for(let j=0;j<g.length;j++) for(let x=0;x<=j;x++) {
+    const q=Math.floor(g[j][x]/2);
+    g[j][x]-=2*q;
+    if(j+1<g.length){g[j+1][x]+=q;g[j+1][x+1]+=q}
+  }
+  return g;
+}
+function doubleTurn(a,b) {
+  const n=a.length, nextA=blank(n),nextB=blank(n);
+  for(let j=0;j<n;j++) for(let x=0;x<=j;x++) {
+    if(!a[j][x]&&!b[j][x]) continue;
+    for(let k=0;j+k<n;k++) for(let u=0;u<=k;u++) {
+      nextA[j+k][x+u]+=a[j][x]*a[k][u]-b[j][x]*b[k][u];
+      nextB[j+k][x+u]+=2*a[j][x]*b[k][u];
+    }
+  }
+  return [carry(nextA),carry(nextB)];
+}
+function orbit(n) {
+  // z(XY) has B = 2XY - 2(XY)^3 + 2(XY)^5 - ... and A = 1 - XY B.
+  let a=blank(n),b=blank(n);
+  a[0][0]=1;
+  for(let k=1;2*k<n;k+=2) {
+    b[2*k][k]=k%4===1?2:-2;
+    if(2*k+2<n) a[2*k+2][k+1]=-b[2*k][k];
+  }
+  carry(a);carry(b);
+  const values=[];
+  for(let j=0;j<16;j++){
+    if(first(discrepancy(a,b,n))!==-1) throw Error('A rotation left the circle');
+    values.push({a,b,layer:first(b)});
+    [a,b]=doubleTurn(a,b);
+  }
+  return values;
+}
+const powers=orbit(19);
+let step=6;
+function showTurn() {
+  const {b,layer}=powers[step];
+  const row=b[layer];
+  const ones=row.filter(Boolean).length;
+  const factor=2**step;
+  el('back').disabled=step===0;
+  el('next').disabled=step===15;
+  el('times').textContent=step+' doublings · '+display(factor)+' application'+(factor===1?'':'s');
+  el('layers').innerHTML=powers.map(({b,layer},j)=>{
+    const cells=b[layer].slice().reverse().map(c=>'<span class="entry '+(c?'on':'')+'">'+c+'</span>').join('');
+    return '<button aria-pressed="'+(step===j)+'" data-step="'+j+'" aria-label="After '+j+' doublings, layer '+layer+'"><span>'+j+'</span><span class="rowbits">'+cells+'</span><span>'+layer+'</span></button>';
+  }).join('');
+  for(const btn of el('layers').querySelectorAll('button')) btn.onclick=()=>{
+    step=Number(btn.dataset.step);
+    showTurn();
+    document.querySelector('[data-step="'+step+'"]').focus({preventScroll:true});
+  };
+  const preset=ones===2?'Only two ones remain. Their shared interior has cancelled.':ones===row.length-2?
+    'Every interior digit is occupied. Double once more to see what survives.':'Only cells reached an odd number of times keep a 1.';
+  message('moving','Layer '+layer+' has '+ones+' ones.',preset+' Each row comes from both complete 19-layer coordinate windows. The circle equation was checked again after every squaring.');
+}
+el('back').onclick=()=>{step--;showTurn()};
+el('next').onclick=()=>{step++;showTurn()};
+el('restart').onclick=()=>{step=0;showTurn()};
+showTurn();
+let mixed=false;
+function showLimits() {
+  const n=Number(el('index').value),m=2**n;
+  const a=Number(el('instrument').value),r=mixed?4*a*(1-a):0;
+  const parameters=mixed?[r+m,r/(1+m)]:[m];
+  const labels=mixed?['XY + 2ⁿ','XY / (1 + 2ⁿ)']:['2ⁿ'];
+  const colours=['#a53a26','#096c5e'];
+  el('count').textContent=n;
+  el('channel').hidden=!mixed;
+  let plot='',coords='',depths='';
+  parameters.forEach((v,i)=>{
+    const x=(1-v*v)/(1+v*v),y=2*v/(1+v*v);
+    const px=175+106*x,py=125-106*y;
+    const c=colours[i];
+    plot+='<line x1="175" y1="125" x2="'+px+'" y2="'+py+'" stroke="'+c+'" stroke-width="2"/><circle cx="'+px+'" cy="'+py+'" r="6" fill="'+c+'" stroke="white" stroke-width="1.5"/>';
+    const pair=mixed?x.toFixed(5)+', '+y.toFixed(5):(1-m*m)+' / '+(1+m*m)+', '+(2*m)+' / '+(1+m*m);
+    coords+='<div style="color:'+c+'">● &nbsp; t = '+labels[i]+' &nbsp; ('+pair+')</div>';
+    const depth=n+1+2*i;
+    depths+='<p style="color:'+c+'"><b>t = '+labels[i]+'</b></p><div class="matches" style="color:'+c+'">'+'<i></i>'.repeat(depth)+'<i>×</i></div>'+depth+' layers agree with '+(mixed?'the XY turn.':'(1, 0).');
+  });
+  el('plot').innerHTML=plot;
+  el('numbers').innerHTML=coords;
+  el('depths').innerHTML=depths;
+  if(mixed) message('ends','Same binary limit. Opposite real limits.',
+    'For any fixed setting, red heads to the left end and green to the right as n grows. Both sets of grids converge to the turn made from XY.');
+  else message('ends','The red point heads left. The digits settle at the right endpoint.',
+    'Its real distance from (−1, 0) is '+(2/Math.sqrt(1+m*m)).toPrecision(4)+'. Its first difference from (1, 0) occurs on binary layer '+(n+1)+'.');
+}
+for(const id of ['plain','mixed']) el(id).onclick=()=>{
+  mixed=id==='mixed';
+  selectButton('#plain,#mixed',el(id));
+  showLimits();
+};
+el('index').oninput=showLimits;
+el('instrument').onchange=showLimits;
+showLimits();
+</script>
+</body>
+</html>
