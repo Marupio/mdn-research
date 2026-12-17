@@ -47,3 +47,7 @@ When David asks for a **gentle breeze** exploration, use
 [brainstorming/gentle-breeze.md](brainstorming/gentle-breeze.md). Any hint
 in the request supplies the optional input. An empty breeze is intentional.
 Specific requests and constraints in the current conversation still apply.
+
+For **“Continue the MDN circle”**, start with
+[the short handoff](research/binary_circle/NEXT.md). Follow the links you
+need for the chosen question. The earlier chat is optional.
