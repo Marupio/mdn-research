@@ -2,6 +2,20 @@
 
 [Start with the picture of the circle](shape.html) · [Read the illustrated explanation](shape.md)
 
+[Try MDN time and the three spirals](time.html) · [Why counting the lights tells the time](time.md)
+
+[What an XY step predicts and how to test it](interior.md)
+
+[Give the rows different rates and watch time climb](velocity.html) · [Why two MDN rates suffice](velocity.md)
+
+[Watch the distance coordinates and the edge turns](rows.html) · [Angles and the row rule](rows.md)
+
+[Two starting points, the grey dots and the full squared distance](chords.md)
+
+[Draw the A, B plane and follow the 110 turn](orbit.html) · [Why the four stops form a tetrahedron](orbit.md)
+
+[Motion · How many fixed turns can visit every dot?](motion.md)
+
 On an ordinary unit circle the point $(0.6,0.8)$ has two coordinates. Here
 each coordinate is an entire MDN. We keep $A^2+B^2=1$. If applying a turn
 twice gives the original rotation, we have found a half. Does every rotation

@@ -1,6 +1,36 @@
 # Continue the MDN circle
 
-## Prompt for a fresh chat
+## The XY step
+
+Start with [one interior step](interior.md). At a fixed rate, hold out
+the point at time XY. Predict it from the turns at X and X² using
+$X^2+XY=2X$. Then check the prediction from Y and Y². With 110,
+the squared distance from the one-tick point first changes on layer 7
+from `01100000` to `00011000` when time moves from zero to XY.
+
+The [checks and cutoffs](interior_checks.md) separate the measured
+digits from the proposed general results. For a new question, the
+[numbered prompts](../../brainstorming/prompts.md) cover both open
+exploration and testing a specific prediction.
+
+## Where the motion walk landed
+
+[Start with two presses and one extra layer](motion.md). Any minimum set
+of fixed turns covering $n$ layers, for $n\ge3$, misses exactly half of
+every old dot's children at the next layer. One new button suffices.
+The fixed-turn question below is now answered for binary forward windows.
+
+## A possible next walk
+
+Keep the same plain buttons Q, L, R, then one adjacent pair per new layer.
+Start at home. Take one forward button press per step, choosing freely.
+Can a single walk visit every dot **once before repeating**, simultaneously
+for every camera? The first four positions would have to exhaust the compass,
+the first sixteen the three-layer picture, and the first 128 the next one.
+Count the start as the first position. First ask about those initial blocks.
+Requiring the same of every consecutive block would be a stronger question.
+
+## Previous prompt, now answered
 
 Please pick up our exploration of what an MDN circle looks like. Read the
 project AGENTS.md. Give me the big picture and a small example before the
@@ -30,17 +60,18 @@ Try the quarter-turn (A, B) → (−B, A) at two layers, then at three.
 Distinguish returning to the same visible dot from returning to the exact
 point. Before generalizing, try a different turn. The
 [rotation law and period result](rotations.md#addition-of-angles) give a
-head start. The question about multiple buttons is a suggestion for the next
-walk, not a result we established.
+head start. For the fixed-button counts see [motion](motion.md).
+For controls driven by symmetric time grids see [the XY button](interior_buttons.md).
 
 We chose **binary forward windows**. Two units carry to one on each forward
 neighbour. Keep all finite remainders and use [the continuation rule](windows.md)
 when deciding which visible points are possible. Other conventions for
 infinite digits need separate justification.
 
-The study and its checks are in commit `dd43668`. From the checkout root,
+See [the original circle study](README.md) for the earlier results and
+the XY section above for the later work. From the checkout root,
 run `python3 research/binary_circle/shape.py` for the picture checks.
 [Reproduction notes](README.md#reproduce) cover the other experiments
-and optional C++ probe. The proofs await independent review. Historical
+and optional C++ probe. The proofs await external review. Historical
 priority remains open. Check the current Git status before editing and
 preserve unrelated work.

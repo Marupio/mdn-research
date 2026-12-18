@@ -43,6 +43,10 @@ including when an older note suggests otherwise.
 
 ## Open exploration
 
+For **“MDN prompt 1”** or **“MDN prompt 2”**, use the corresponding
+entry in [the numbered prompts](brainstorming/prompts.md). Follow any
+question, time limit or other constraints David gives in the message.
+
 When David asks for a **gentle breeze** exploration, use
 [brainstorming/gentle-breeze.md](brainstorming/gentle-breeze.md). Any hint
 in the request supplies the optional input. An empty breeze is intentional.

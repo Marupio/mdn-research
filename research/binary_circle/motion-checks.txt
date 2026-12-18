@@ -1,0 +1,14 @@
+Depth 1   direct [2]   mixed [2]
+Depth 2   direct [4]   mixed [4]
+Depth 3   direct [4, 8, 16]   mixed [4, 8, 16]
+Depth 4   direct [4, 16, 64, 128]   mixed [4, 16, 64, 128]
+Depth 5   direct [4, 32, 256, 1024, 2048]   mixed [8, 64, 256, 1024, 2048]
+Depth 6   direct [4, 64, 1024]   mixed [16, 256, 2048]
+3 layers, up to 1 buttons   12 reachable sets   maximum 4
+3 layers, up to 2 buttons   25 reachable sets   maximum 8
+4 layers, up to 1 buttons   72 reachable sets   maximum 4
+4 layers, up to 2 buttons   415 reachable sets   maximum 16
+4 layers, up to 3 buttons   620 reachable sets   maximum 64
+All 8 sets covering the old view give 0000 0101 1010 1111
+252 return patterns tested for new layers 3 through 8.
+28 doubled pairs agree with C++ including both complete finite tails.
