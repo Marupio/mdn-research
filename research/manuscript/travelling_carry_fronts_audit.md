@@ -1,6 +1,6 @@
 # Audit of *Travelling fronts in multidimensional binary carrying*
 
-**5 December 2026.** Claude Fable 5.2 read the [manuscript](travelling_carry_fronts.tex) independently from its earlier review of the research notes. The first pass covered the entire paper. Fable received the TeX and worked by hand. The local computations and inspection of the rendered figures were separate checks.
+**5 December 2026.** Claude Fable 5.2 read the [original manuscript](https://github.com/Marupio/mdn-research/blob/639caea06920bd929c0a738a3d1f1f5138ad1036/research/manuscript/travelling_carry_fronts.tex) independently from its earlier review of the research notes. The first pass covered the entire paper. Fable received the TeX and worked by hand. The local computations and inspection of the rendered figures were separate checks.
 
 ## First reading
 

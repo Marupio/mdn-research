@@ -1,0 +1,193 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.99in,bottom=0.95in,left=0.95in,right=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,booktabs,fancyhdr,xcolor,enumitem,needspace}
+\usepackage[scale=.91]{tgheros}
+\definecolor{ink}{HTML}{192C3A}
+\definecolor{sea}{HTML}{006761}
+\definecolor{muted}{HTML}{3D5263}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Period sets of finite multidirectional products},pdfauthor={David Gaden}]{hyperref}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{13pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.6em}
+\setlist{nosep,leftmargin=1.55em}
+\newcommand{\tightlist}{}
+\setcounter{secnumdepth}{0}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}PERIOD SETS\enspace / \enspace DECIMAL PRODUCTS}
+\fancyhead[R]{\small\sffamily\bfseries\color{sea}Discussion draft}
+\fancyfoot[L]{\small\sffamily\color{muted}David Gaden \enspace / \enspace 18 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.35pt}\renewcommand{\footrulewidth}{.35pt}
+\newcommand{\parthead}[1]{\par\Needspace{6\baselineskip}\addvspace{8pt}%
+{\large\sffamily\bfseries\color{sea}#1\par}\nobreak}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+{\fontsize{21}{25}\selectfont\bfseries Period sets of finite multidirectional products\par}
+In the decimal grid, ten units in one cell can be exchanged for one in
+each forward neighbour. What changes when we lengthen all the inputs to a product
+by one term? Keep each finite grid intact and read one specified part of it as a
+letter. The position in the word is the number of terms in \emph{each} input.
+A length-\(N\) window therefore compares \(N\) successive calculations.
+
+Following \href{https://arxiv.org/abs/2612.19321v1}{Rampersad and Shallit}, record every
+\(1\le p<N\) for which a window agrees with its shift by \(p\) throughout the overlap.
+Equivalently its first and last \(b=N-p\) letters agree, giving a border of length
+\(b\). We count the distinct period sets, including the empty one if it occurs.
+
+\textbf{Results.} For one decimal tenth along each of three axes, the centre-digit
+word has \(\Theta(N)\) period sets. Four axes give \(F_{k+3}-1\) sets at \(N=10\cdot5^k\).
+A different experiment in two axes uses ten factors. Reading 45 cells there
+gives just one or two period sets at every length. These are statements about the
+specified observations. No equality of whole products follows from matching letters.
+
+\parthead{1. A digit at a fixed position}
+First read the centre digit. For three axes its position is \((-1,-1,-1)\). Advance the term count \(n\) from 1 to 2 on every axis. The empty choice contributes 1. Each of the three pairs can exchange one step, giving another 3. The two directed triangles have three minus signs each, giving \(-2\). The raw centre is \(1+3-2=2\). The square of 2 ends in 4. This is the first exception to a rule that holds at a set of positions of density one.
+
+The sequence begins \(1,2,9,2,5,6\) in residues 0 to 9. Changing to signed digits \(-4,\ldots,5\) is a bijective relabelling and preserves all tests. The 2 at \(n=4\) comes from \(-8\). The finite grids remain different objects when their centre letters happen to match.
+
+Write \(f_d(N)\) for the count in \(d\) axes. Let \(X_i\) denote a positional shift, \(S=\sum_i X_i\), \(u_i=-\sum_{j\ne i}X_j/X_i\). One decimal carry at a cell removes 10 and sends one to each forward neighbour, so the carry relation is \(10=S\). We take one finite factor per axis \[H_i(n)=X_i^{-1}\sum_{a=0}^{n-1} u_i^a,\quad SH_i(n)=1-u_i^n.\] The endpoint is retained. Multiply by finite convolution. The whole raw product is on total-degree layer \(-d\) for \(d\) axes. Nothing enters from below, so the canonical digit at \((-1,\ldots,-1)\) is its coefficient \(C_d(n)\) modulo ten. We need only this first layer, with no assumption about termination at arbitrarily high dimension. No scalar value has been assigned to a shift.
+
+After the initial backward steps, let \(A(\mathbf a)\) count signed returns with \(a_i\) letters sent from each axis to other axes. The number received at each axis must equal its number sent. Every letter has sign \(-1\). Then \(C_d(n)=\sum_{0\le a_i<n}A(\mathbf a)\) and \(W_d(m)=A(m,\ldots,m)\). To count by lengths set \[D(\mathbf z)=\prod_i(1-z_i)\left(1+\sum_i z_i/(1-z_i)\right).\] The series for \(A\) is \(1/D\). Indeed, forbid self-addressed letters by inclusion-exclusion. Leaving \(t_i\) slots free in block \(i\) gives \(\prod_i\binom{a_i}{t_i}\) choices and the multinomial count of arrangements with multiplicities \(t_i\). The combined sign is \((-1)^{\sum t_i}\). Summing over the \(a_i\) uses \(\sum_{a\ge t}\binom at z^a=z^t/(1-z)^{t+1}\). Grouping by total free slots gives a geometric series and the displayed denominator.
+
+Modulo a prime \(p\), \(1/D=D^{p-1}/D(\mathbf z^p)\). The numerator has individual degrees below \(p\), so \(A(p\mathbf a+\mathbf r)=A(\mathbf a)A(\mathbf r)\) modulo \(p\) for digit vectors \(\mathbf r\). In the box \(n=pm+r\), split each coordinate into full low-digit sides of length \(p\) and the final side of length \(r\). Summing one full side in \(D^{p-1}\) sets that variable to 1, leaving \(\prod_{j\ne i}(1-z_j)^{p-1}\) with all coefficients 1 modulo \(p\). Two full sides therefore give zero. The blocks with exactly one full side have low sum \(r^{d-1}\). Their high weights sum to \(1-W_d(m)\) by taking the coefficient of the monomial with exponent vector \((m,\ldots,m)\) in \[(1+\sum_i z_i/(1-z_i))/D=1/\prod_i(1-z_i).\] The all-partial corner gives \(W_d(m) C_d(r)\). Thus for \(d\ge2\), \[C_d(pm+r)\equiv r^{d-1}+(C_d(r)-r^{d-1})W_d(m)\pmod p.\] Take \(C_d(0)=0\). For \(p=2\) this is just parity of \(n\). For \(p=5\), \(W_d\) is the product of the entries \(w_r\) at the base-five digits of \(m\). The small counts below follow by the finite sum above, with \(w_r=W_d(r)\) modulo 5.
+
+\begin{center}\small
+\begin{tabular}{@{}cccc@{}}\toprule
+\(d\) & \(C_d(0),\ldots,C_d(4)\) & \(w_0,\ldots,w_4\) & \(C_d(r)-r^{d-1}\pmod5\)\\\midrule
+3 & \(0,1,2,9,-8\) & \(1,3,0,4,1\) & \(0,0,3,0,1\)\\
+4 & \(0,1,8,117,4672\) & \(1,4,2,3,1\) & \(0,0,0,0,3\)\\\bottomrule
+\end{tabular}\end{center}
+
+These entries can be obtained by the small inclusion-exclusion sum or the explicit convolution in the checks.
+
+\parthead{2. Three axes and sparse departures from squares}
+
+The digit at \(n\) differs from \(n^2\bmod10\) exactly when its last base-five digit is 2 or 4 and none of its higher digits is 2. There are \(2\cdot4^k\) such counts through \(5^{k+1}\), with natural density zero by comparison to the next power. There are infinitely many errors, so this word is not ultimately periodic. Unbounded period-set complexity now follows from \href{https://arxiv.org/html/2612.19321v1\#S3}{Rampersad--Shallit Theorem 1}. Linear growth needs more.
+
+\textbf{Lower bound by sliding a window.} For \(N\ge20\) let \(h\) be the largest power of 5 at most \(N/4\), so \(h\ge5\) and \(N<20h\). Take any power of five \(H>N\). Throughout \([2H,3H)\) the leading 2 is a higher digit. Throughout \([3H+2h,3H+3h)\) the digit at place \(h\) is a higher 2. Both are clean, meaning all digits agree with the squares there. Put \(J=3H+2h\). The digits of \(J-1\) are 3, zero or more zeros, 1, then one or more 4s. This is an error. The lower restriction \(h\ge5\) matters.
+
+For \(1\le t\le h\) take the \(N\)-letter window \([J+t-N,J+t)\). Its first \(h\) positions are in the first clean interval, since \(N<H\) and \(N\ge4h\). Test overlaps \(1\le b\le h\) with \(b\equiv N\bmod10\). The shift is \(p=N-b\), so the two square predictions agree. If \(b\le t\) the suffix is clean. If \(b>t\) it contains \(J-1\), which faces a correct square. Thus the successful lengths in this class are \textbf{exactly} those up to \(t\). Taking \(t\) in the same class gives at least \(\lfloor h/10\rfloor\) different sets. Other shifts cannot merge them. This proves the lower bound, including \(f_3(N)>N/200-1\).
+
+\textbf{Upper bound and exact computation.} For \(N\ge1\) let \(B\) be the least power of five at least \(\max(5,N)\). In an aligned block \(mB,\ldots,(m+1)B-1\), the weight at offset \(t\) is \(W_d(m)W_d(\lfloor t/5\rfloor)\) in the correction. Adjacent high weights \((a,b)\) have children \[(a w_0,a w_1),\ (a w_1,a w_2),\ (a w_2,a w_3),\ (a w_3,a w_4),\ (a w_4,b w_0).\] This is a finite closure starting at \((1,w_1)\). Appending a base-five digit visits precisely the child for that digit, so no unobserved pair is omitted. There are 17 pairs for three axes and 12 for four, each realized at some positive \(m\) (verified in \href{https://github.com/Marupio/mdn-research/blob/codex/mdn-papers/research/period_sets/mdn.py}{mdn.py}). Moving from \(m=0\) to a positive representative therefore does not add or lose any period set. Dropping \(mB\) in parity flips all parities together when odd, preserving equality. Every window lies within two consecutive blocks. Enumerate each pair and each of the \(B\) starts, and take the distinct sets. This is an exact finite answer for every input length, using \(O(N^2)\) time with the prefix function and at most quadratic storage for explicit sets. In particular \(f_3(N)\le17 B\le85N\). The ordinary factor bound costs at most one further parity bit. Thus \[\boxed{f_3(N)=\Theta(N).}\] The automatic sparse theorem in \href{https://github.com/Marupio/mdn-research/blob/codex/mdn-papers/output/pdf/sparse_period_sets.pdf}{the companion paper} gives a second proof. The same digit rule can be implemented by remembering the product before the last base-five digit, that last digit, and parity as digits arrive. Consequently \href{https://arxiv.org/html/2612.19321v1\#S4}{Rampersad--Shallit Theorem 10} gives 5-regularity of the counts. The program enumerates the sets directly.
+
+\textbf{What the 100-letter windows show.} With \(H=125,h=25\), \(J=425\) the exceptional position 424 is \(3144_5\). The first window below ends there (\(t=0\)), and the next two expose 10 and 20 clean suffix letters. The restricted argument controls only the tested shifts. Direct comparison of \textbf{all} 99 shifts, using independently computed coefficients, gives
+
+\begin{center}
+\begin{tabular}{@{}cc@{}}\toprule
+Common term counts & Period set\\\midrule
+325--424 & \(\varnothing\)\\
+335--434 & \(\{90\}\)\\
+345--444 & \(\{80,90\}\)\\\bottomrule
+\end{tabular}\end{center}
+
+The other three sets at this length over the entire infinite word are \(\{98\}\), \(\{90,98\}\) and \(\{10,20,\ldots,90\}\). The shift 98 illustrates why counting just multiples of ten is a lower-bound device. The \href{https://github.com/Marupio/mdn-research/blob/codex/mdn-papers/research/period_sets/mdn.py}{enumerator} gives witnesses for each set.
+\parthead{3. Four axes and a Fibonacci count}
+At 250 term counts per window the four-axis centre word gives exactly \[\varnothing,\quad\{200\},\quad\{240\},\quad\{200,240\}.\] The only possible matching ends at this length have lengths 50 and 10. Both can occur together. At length 1250 we can also have a match of length 250. Any two of the three can occur together. All three together are impossible.
+
+\textbf{Theorem.} For four decimal axes, at \(N=10\cdot5^k\), \(k\ge0\), all possible periods are \[N-10\cdot5^v,\qquad 0\le v<k.\] A subset of these periods occurs precisely when the selected exponents in increasing order have no consecutive pair except possibly the \textbf{first two selected}. With Fibonacci numbers \(F_0=0,F_1=1\), \[\boxed{f_4(10\cdot5^k)=F_{k+3}-1.}\] The order on this subsequence is \(N^{\log_5((1+\sqrt5)/2)}\). In particular the all-length linear lower bound for three axes fails for four. This is a subsequence theorem, with no assertion that it gives an upper envelope.
+
+\newpage\parthead{Turn a window into a row of weights}
+
+By the centre rule in Section 1, the letter at term count \(n\) has parity \(n\). Its residue modulo 5 is \(n^3\) except at \(n=5m+4\), where it is \(4+3W(m)\) with \[W(5u+a)=W(u)w_a,\quad W(0)=1,\quad w=(1,4,2,3,1)\pmod 5.\] Every weight is nonzero. Every successful shift must be even, since parity alternates. If it is not divisible by 5, comparison at two ordinary positions fails, since cubing permutes the five residues. In any five comparisons at most two involve an exceptional position. At our even lengths the only shorter overlaps to examine are 2 and 4. For an overlap of four there are at most two exceptional comparisons, so at least two ordinary comparisons remain. At 2, since \(N\equiv0\bmod5\), the two prefix residues and two suffix residues are four distinct residues, so only one can be exceptional. Hence every period is a multiple of 10.
+
+The window contains \(Q=2\cdot5^k\) consecutive exceptional slots starting at some weight index \(s\ge0\). Every such \(s\) is realized, for example by starting at \(5s+4\). A shift \(5h\) with positive even \(h<Q\) works exactly when \[ W(s+i)=W(s+h+i),\qquad 0\le i<Q-h. \tag{1}\] The ordinary positions match automatically.
+
+\parthead{Which overlaps survive?}
+
+Write \(v=\nu_5(h)<k\), \(h=5^v H\). Matching weights at this shift cancels the common low \(v\) digits, since they contribute the same nonzero multiplier. Thus every coarse index \(\lfloor(s+i)/5^v\rfloor\) touched by (1) must match at shift \(H\).
+
+To bound a run of such matches, inspect ratios \(E(u)=W(u+1)/W(u)\) in arithmetic modulo 5. They read \[E(5u+a)=(4,3,4,2,E(u))_a,\] including the carry at digit 4. Two consecutive equalities of weights at distance \(H\) require equality of the corresponding ratios. Here is the complete list of low starting digits where the two ratios could agree, leaving the last entry of the ratio row unrestricted.
+
+\begin{center}\small
+\begin{tabular}{@{}ccc@{}}\toprule
+\(H\bmod5\) & Possible starting digits & Maximum consecutive matches\\\midrule
+1 & 3,4 & 2\\
+2 & 0,2,4 & 2\\
+3 & 1,2,4 & 2\\
+4 & 0,4 & 2\\\bottomrule
+\end{tabular}\end{center}
+
+For row 2 the wrapping run is 4,0. Therefore at most \textbf{three} consecutive coarse weights match. The number \((Q-h)/5^v\) is positive and even and is a lower bound on the number touched. It must be 2. The corresponding digit overlap is \(10\cdot 5^v\), as claimed, and \(H=2\cdot5^{k-v}-2\equiv3\bmod5\).
+
+Write \(s=(5u+a)5^v+z\) with \(0\le z<5^v\), and put \(D=2\cdot5^{k-v-1}\). The coarse comparison starts at \(5u+a\) and shifts by \(5D-2\). It touches two weights if \(z=0\), three otherwise. The third row of the table shows that \(a\in\{1,2,4\}\) is necessary, with only \(a=1\) possible when \(z>0\).
+
+If \(a=1\), comparing the first two weights requires \[W(u+D-1)=4W(u),\qquad W(u+D)=2W(u). \tag{2}\] The third equality then follows since \(4\cdot2=3\bmod5\). In particular \(E(u+D-1)=3\). If \(v+1\) were selected too, it would have a nonzero lower part and so its digit would be 1. But then \(u\equiv1\bmod5\), \(5\mid D\), and \(E(u+D-1)=4\). This rules out a following selection. Thus any adjacent selected pair starts at a digit 2 or 4 with all lower digits zero. It can occur only at the very bottom of the selected list.
+
+\parthead{Realizing every allowed set}
+
+Build \(s<5^k\) by choosing its \(k\) base-five digits, least significant indexed by 0.
+
+\begin{itemize}
+\tightlist
+\item
+  Write 1 at each selected position, except that if the first two selected positions are adjacent, write 2 at the first of that pair.
+\item
+  Put 2 immediately \textbf{above} each selected 1 if the position exists. These positions are unselected.
+\item
+  Put zeros below the first selection. Fill every other unused position with 3. For the empty set one can take all digits 3, or \(s=0\).
+\end{itemize}
+
+No unselected digit can work. The extra 2's have a nonzero lower part. For each selected position, \(u<5^{k-v-1}\), so \(W(u+D)=2W(u)\) by prepending a 2. At a selected 1, either \(v=k-1\) and \(E(u+D-1)=E(1)=3\), or the digit above it is 2, giving the same ratio. This proves (2). At a selected 2 the lower part is zero and only two weights are compared. Their equalities are \(2W(u)=W(u+D)\) and \(3W(u)=4W(u+D)\), both true. This proves sufficiency.
+
+Finally, subsets without any adjacent pair number \(F_{k+2}\) by splitting on the last position. If the initial pair starts at \(i\), \(0\le i\le k-2\), the subset above it must skip \(i+2\) and is otherwise free of adjacency. This contributes \(F_{k-i-1}\) (including the end case). Summing adds \(F_{k+1}-1\). \hfill\(\square\)
+
+The finite computations in \href{https://github.com/Marupio/mdn-research/blob/codex/mdn-papers/research/period_sets/check.py}{check.py} enumerate actual factors for \(k=0,1,2\) at digit level and through \(k=4\) at weight level, including \textbf{all} even shifts in (1). The code also tests the construction directly. A Fibonacci count for Thue--Morse along powers of two in \href{https://arxiv.org/html/2612.19321v1\#S4}{Rampersad--Shallit Theorem 11} is a useful comparison. The word, scale and formula here differ.
+\parthead{4. A 45-cell observation in two dimensions}
+Now take two copies of the first directional tenth and eight of the second. Compare two readings. One uses a whole limiting canonical array along a residue class of term counts. The other uses only 45 digits of each finite product. The letters are read in order of the positive common term count \(n\). No cells are traversed as time advances. A window length \(N\) counts letters, and \(p\) is a shift between letters.
+
+To see how the count works, try a toy cycle of eight labels \(0,\ldots,7\). Identify 0 with 4 and 2 with 6, leaving the odd labels alone. At window length five a shift of four compares one pair. It passes on even starts and fails on odd starts. At length six it compares two pairs and always hits an odd start. This is exactly the mechanism for the large cycle.
+
+\textbf{Counting the sets.}
+
+Write \(T=250\,000\,000\), \(S=T/2\). The existing \href{https://github.com/Marupio/mdn-research/blob/codex/mdn-papers/research/general_products/PHASE_COLLISIONS.md}{collision proof} gives equality at shift \(p\) precisely if \(T\mid p\), or \(p\equiv S\bmod T\) and the initial term count is even. The latter condition cannot hold on two consecutive positions. Therefore every period set at length \(N\) consists of the positive multiples of \(T\) below \(N\), plus \textbf{only} the optional shift \(N-1\) when \(N-1\equiv S\bmod T\) and the starting count is even. Both parities occur. Hence the count is: \[f(N)=1+\mathbf 1_{\{N\equiv125\,000\,001\bmod250\,000\,000\}},\qquad N\ge1.\] The word has \(T/2+T/4=187\,500\,000\) letters in its alphabet. If one uses distinct residue labels as letters, the answer would be identically one. If one uses complete finite carry classes, distinct counts never agree and the sole period set is empty.
+
+\parthead{A finite reading and a certificate}
+
+Use term-count subscripts as in \href{https://github.com/Marupio/mdn-research/blob/codex/mdn-papers/output/pdf/mdn_carry_dynamics.pdf}{the carry manuscript}. The two entries are \[L_n=X^{-1}\sum_{i=0}^{n-1}(-Y/X)^i,\qquad R_n=Y^{-1}\sum_{i=0}^{n-1}(-X/Y)^i.\] These are formal shifts of digits. A carry subtracts ten at one site and adds one at each forward neighbour. With \(E=(-Y/X)^n\) the complete finite product \(G_n=L_n^2R_n^8\) satisfies \(10^{10}G_n=(1-E)^2(1-E^{-1})^8\). The highest power of the formal ratio \(-Y/X\) is \(2n\) with nonzero coefficient, so these certificates differ. The ratio is transcendental in the finite carry algebra, as seen by eliminating \(Y\) via \(Y=10-X\) in the rational function field. No value is assigned to either shift.
+
+For a finite input, read just \[\boxed{(x,y)=(k-2,-k-8+j),\qquad 0\le j\le8,\quad j-8\le k\le0.}\] These 45 cells form the complete ancestry triangle through eight steps ending at \((-2,0)\). Use digits \(-4,\ldots,5\), i.e.~carry \(h(v)=\lfloor(v+4)/10\rfloor\) at incoming coefficient \(v\) and leave \(v-10h(v)\). Zero cells count. The raw layer \(j=0\) is the only occupied layer before carrying.
+
+At every \(-8\le k\le0\) the raw coefficient is \((-1)^k I(n,k)\) with \[I(n,k)=\binom{2n+k+7}{9}-10\binom{n+k+7}{9}.\] Indeed reverse the two X indices in the unsigned convolution and take coefficient \(2n+k-2\) in \((1+z+\cdots+z^{n-1})^{10}\). In expanding \((1-z^n)^{10}/(1-z)^{10}\) all terms beyond the first two vanish. The displayed binomial tops are nonnegative even at \(n=1\) on this triangle, so the polynomial is valid \textbf{from the first input}. At general fixed \(k\) it holds eventually with an extra \(n\)-independent term \(45\binom{k+7}{9}\) for \(k\ge2\). That term cancels in comparisons.
+
+Put \(D(k)=I(n+p,k)-I(n,k)\). The incoming difference at layer \(j\), conditional on agreement at lower ancestors, is \[(-1)^k\nabla^j D(k)/10^j,\qquad \nabla D(k)=D(k)-D(k-1).\] This follows by adding the outgoing carries from indices \(k\) and \(k-1\). Thus agreement of the 45 readings is exactly divisibility by \(10^{j+1}\) of \(\nabla^j D(k)\) there. At layer \(j\) this polynomial in \(k\) has degree at most \(8-j\). Its \(9-j\) consecutive tests suffice at \textbf{all} integer \(k\) by the binomial finite-difference expansion with integer coefficients. At layer 9 the comparison vanishes. Every fixed cell has finite ancestry, so the same divisibilities are necessary and sufficient for agreement of the limiting arrays once their labels are defined. The triangle is therefore faithful, with no minimality claim.
+
+\newpage\parthead{Verifying the cycle}The following integer calculations can be repeated with \href{https://github.com/Marupio/mdn-research/blob/codex/mdn-papers/research/period_sets/check.py}{check.py}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The eighth difference equals \(-8p\), forcing \(S\mid p\).
+\item
+  At shifts \(T\) for all \(n\) and \(S\) for even \(n\), compute each backward difference by differencing the raw row. Test the indicated layer indices for \(n=1,\ldots,9-j\) or \(n=2,4,\ldots,2(9-j)\) respectively. This rectangular calculation uses \(\sum_{i=1}^9 i^2=285\) tests per shift. The comparison polynomial has degree at most \(8-j\) separately in the count parameter and in \(k\). Newton expansion in both variables extends these divisibilities to all integers, using \(n=2u\) for the even case. In particular \(T\) gives existence of each cellwise limit along a residue by eventual equality of successive samples.
+\item
+  At \(j=6,k=0,p=S\) the backward difference is \[\frac S3(4-3n^2-3Sn-S^2).\] For odd \(n\) this has exactly six factors of 2, below the required seven. This identity also follows by interpolation at three counts since the degree in \(n\) is at most two.
+\end{enumerate}
+
+This proves the equality rule, including shifts beyond a cycle, and the precise finite scope. The \href{https://github.com/Marupio/mdn-research/blob/codex/mdn-papers/research/general_products/PROOFS.md}{general product proof} supplies the framework. The same ancestry argument works for any mixed counts \(a,c\) by taking the bottom row \(1-c\le k\le a-1\) and removing the leftmost index per layer through layer \(a+c-2\). Its \(a+c-1\) bottom indices give nonnegative binomial tops and no cutoff-independent extra term for every \(n\ge1\). This observation does not impose the collision rule of \((2,8)\) on other products. Independent cutoffs or a different display convention require separate analysis.
+
+\parthead{Sources, checks and contributions}
+{\small
+The period-set function and the comparison with periodic segments come from
+N.~Rampersad and J.~Shallit, \href{https://arxiv.org/abs/2612.19321v1}{\emph{Period set complexity
+and a Morse--Hedlund-like theorem}}, especially Theorems 1, 9 and 10.
+For the arithmetic see \href{https://github.com/Marupio/mdn-research/blob/codex/mdn-papers/output/pdf/writing_one_third.pdf}{\emph{The Rest of the Number}}.
+The equal-block enumeration is related to the Franel numbers in
+R.~Vidunas, \href{https://arxiv.org/abs/1401.5400}{\emph{Counting derangements and Nash equilibria}}, Eq.~(21).
+
+The \href{https://github.com/Marupio/mdn-research/blob/codex/mdn-papers/research/period_sets/check.py}{finite checks} include 570 divisibility tests in the plane, exact comparisons at three length-100 windows and the four-axis witnesses through \(k=4\). See the \href{https://github.com/Marupio/mdn-research/blob/codex/mdn-papers/research/manuscript/README.md}{reproduction guide}.
+Gaden developed the multidirectional arithmetic, implemented the original numerical
+engines and directed the investigation. AI tools contributed the mathematical arguments,
+drafted this paper and wrote verification code. The results await independent review.
+No historical priority is claimed.\par}
+\end{document}

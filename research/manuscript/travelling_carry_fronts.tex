@@ -1,11 +1,11 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,titling,tikz}
+\usepackage{lmodern,microtype,titling}
 \setlength{\droptitle}{-3.8em}
 \posttitle{\par\end{center}\vspace{-0.6em}}
 \postauthor{\end{tabular}\par\end{center}\vspace{-0.6em}}
 \postdate{\par\end{center}\vspace{-0.8em}}
-\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage[letterpaper,hmargin=1.03in,top=.92in,bottom=.90in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,caption}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Travelling fronts in multidimensional binary carrying},pdfauthor={David Gaden}}
@@ -23,22 +23,25 @@
 \raggedbottom
 \title{Travelling fronts in multidimensional binary carrying}
 \author{David Gaden}
-\date{5 December 2026}
+\date{Discussion draft, 18 December 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-A site of the nonnegative cubic lattice fires by spending two chips and
-sending one to each of its three forward neighbours. For a pile of \(N\)
-chips at the origin we classify the entire evolution. Piles of at most
-seven halt. For eight through eleven, from layer three onward the incoming
-configuration repeats every three layers, translated by \((1,1,1)\), and deposits nine permanent
-ones per layer. For every \(N\ge12\) the incoming mass on layer \(n\)
-is asymptotic to \(C_N(3/2)^n\) with \(C_N>0\). The travelling regime
-also obstructs digit representations. Eight has no finite equivalent
-display with every digit at most one, even on the full integer lattice.
-We give finite certificates for both transitions and determine the binary
-thresholds in every dimension.
+A firing spends two units at a lattice site and sends one to each forward
+neighbour. In three dimensions a single pile of at most seven halts;
+eight through eleven give a front of mass 27 which repeats after three
+layers up to translation. Every larger pile grows exponentially. Among
+all finite travelling fronts the least possible peak mass is 15, attained
+by a unique cycle up to translation, symmetry of the axes and phase.
+For a pile of twelve, the limiting arrival directions are exactly those
+with entropy at least \(\log 2\). The bulk has Gaussian fluctuations.
+For every exponentially growing finite nonnegative seed, the minimum
+occupied height above a coordinate face on layer \(n\) is of order
+\(\log\log n\). We prove two-sided bounds and compare them with the
+critical branching-walk minimum. The origin thresholds in all binary
+dimensions and an obstruction to finite digit displays follow from
+finite carry certificates.
 \end{abstract}
 
 \section{A pile of eight}
@@ -48,8 +51,8 @@ directions? Four still settles. Its sum with itself leaves a block of 27
 ones. The entire incoming pattern then recurs one step farther along every axis. The same
 block then reappears indefinitely. Adding four more chips at the outset
 changes the asymptotic behaviour altogether. The question arose from a
-positional arithmetic in which one number admits several grid displays.
-Its two-dimensional fractional examples appear in the appendix.
+positional arithmetic with several displays of one number \cite{GadenOverview}.
+Here we study what survives and where its carries go.
 
 Write \(e_i\) for the \(i\)th coordinate vector. Layer \(n\) of
 \(\N^d\) consists of the sites \(x\) with \(\sum_i x_i=n\). Let \(A_n(x)\)
@@ -88,7 +91,6 @@ Levine give a least action principle and a spectral criterion for halting
 on all inputs of a finite irreducible network \cite{BL1,BL2}. The thresholds
 in Theorem~\ref{thm:table} concern individual inputs on an infinite lattice.
 
-\clearpage
 \section{Reading one layer at a time}\label{sec:layers}
 For any radix \(b\ge2\), a legal firing spends \(b\) chips at a site and
 adds one at each forward neighbour. A site receiving \(a\ge0\) chips
@@ -144,7 +146,6 @@ In this projection translation by \((1,1,1)\) leaves a point in the same
 position, so the first and last occupied patterns coincide.}\label{fig:orbit}
 \end{figure}
 
-\clearpage
 \section{A finite test for exponential growth}\label{sec:growth}
 Suppose \(d>b\) and set \(r=b/d\). Write \(D_n=\sum_x s_n(x)\).
 Summing \eqref{eq:layer} gives
@@ -186,6 +187,16 @@ Since \(378>K_{11}=324\), the lemma applies. Monotonicity gives the same
 strict inequality on layer eleven for every larger pile. This proves
 the three-dimensional row of Theorem~\ref{thm:table}, including the growth rate.
 
+\paragraph{A cellwise criterion in three dimensions.}
+A finite nonnegative input grows exponentially if and only if some cell
+eventually receives at least 12. Sufficiency follows by domination of
+the shifted seed 12 and the per-layer mass upper bound \(M_{n+1}\le3M_n/2\)
+after the last injection. Indeed \((2/3)^nM_n\) then has a positive
+limit. Conversely, a finite union of forward cones occupies only
+\(O(n^2)\) sites per layer. If every cell receives at most 11, the mass
+is at most quadratic. Whether an input of this kind can have unbounded
+mass is open.
+
 \paragraph{Checking the finite calculations.}
 All numbers in the certificates can be obtained using sorted coordinates.
 Start with \(a_0(0,\ldots,0)=N\). For each weakly decreasing tuple
@@ -201,7 +212,6 @@ decreasing order. To recover \(M_n\), weight each value by the number
 \(d!/\prod_{u\ge0}m_u!\) of distinct permutations, counting zero parts too.
 This is \eqref{eq:layer} grouped by symmetry.
 
-\clearpage
 \section{Which finite grids can display eight?}\label{sec:digits}
 An integer grid \(g\) of finite support on \(\Z^d\) gives a display of
 one multidimensional number (MDN). Two displays are equivalent if finitely
@@ -262,7 +272,6 @@ for every \(k\ge1\),
 \end{equation}
 The last term keeps the boundary explicit at every cutoff.
 
-\clearpage
 \section{Termination and growth in other dimensions}
 \paragraph{The threshold for universal termination.}
 For \(d<b\) each legal firing reduces total mass by \(b-d\), so every
@@ -302,11 +311,350 @@ This eventually exceeds the polynomial \(K_{5j}\), whence
 Lemma~\ref{lem:capacity} gives the full rate \(d/2\), also for larger seeds.
 This completes Theorem~\ref{thm:table}.
 
-The classification leaves a concrete question. At which other pairs
-\(b<d\) does a nonempty interval of origin piles sustain a bounded
-travelling front before exponential growth begins?
 
+\section{The smallest travelling front}\label{sec:minimum}
+
+Let \(T\) be the layer map~\eqref{eq:layer} in three-axis binary. We call a
+nonempty finite front \(A\) a traveller if \(T^p A=\tau_v A\) for some
+\(p\ge1\) and lattice vector \(v\). Its \emph{peak} is the largest incoming
+mass during a period. This definition permits pulsing fronts, arbitrary
+periods and all directions of travel.
+
+\begin{theorem}\label{thm:min}
+The minimum peak is 15. Up to translation, permutation of axes and phase,
+there is a unique minimizer. It has primitive period three, displacement
+\((1,1,1)\), and five permanent ones per layer.
+\end{theorem}
+
+\begin{proof}
+Write \(q(x)=\floor{A(x)/2}\) for the firing count and \(Q=\sum_x q(x)\).
+The next incoming mass is \(3Q\). Its firing count at a child is half the
+sum of its parents' firing counts, rounded down. If every site fires at
+most once, this remains true on every later layer. A new firing needs
+two active parents. Beyond the current maximum of any coordinate, a
+child can have at most one active parent. Thus all three maxima of the
+active sites are bounded above. Eventually the layer number exceeds
+their sum and the firings cease.
+
+In particular \(Q\le3\) forces extinction, since no child can receive
+four. If \(Q=4\), all four firings must send to the same child \(c\) to
+sustain a double firing. At least two lie at one parent \(u\). Those two
+supply one new firing at each of its three children. If the remaining
+two are co-located, the next total is six. If they are distinct, they
+share only the child \(c\), adding one new firing there. The resulting
+four firings occupy all three children of \(u\). These have no common
+child: reaching a descendant common to all three requires at least three
+steps from \(u\). Hence on the next step every site fires at most once.
+A surviving cycle bounded by five firings must therefore have exactly
+five at every step.
+
+Take two of the five firings at a site \(u\). There must be such a site
+by the first paragraph. The remaining three are distinct, since two
+co-located pairs of firings would give at least six new firings. These
+three singles must create exactly two further firings in addition to
+the three already supplied by \(u\). They must meet in two different
+pairs at distinct sites. The two pairs share a parent \(w\), and both
+meetings lie among its children. Exactly one meeting lies among the
+children of \(u\). With zero overlaps the new firings are all single;
+with two overlaps the next grid has two doubled sites and then at least
+six firings. In particular \(w\ne u\).
+
+Translate and permute so \(u=0,\ w=e_1-e_2\). Their shared child is \(e_1\).
+The second meeting is either \(2e_1-e_2\) or \(e_1-e_2+e_3\). In the first
+case only \(e_2,e_3\) among the next three singles can meet, so the
+five-firing condition fails. In the second case the doubled site is
+\(e_1\), with singles at \(e_2,e_3,e_1-e_2+e_3\).
+Table~\ref{tab:min} gives its entire return. The successive steps of
+the unique doubled site have three different directions, so a smaller
+translational period is impossible. Each firing grid uniquely determines
+the next incoming grid. This proves uniqueness on cycles for incoming
+fronts as well. The deposited mass on every layer is \(15-2\cdot5=5\).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Full firing counts of the minimizer. A site in the middle column
+fires twice; the three sites at right fire once each. Adding a common
+offset of \((0,1,0)\) puts the whole certificate in the nonnegative lattice.}
+\label{tab:min}
+\begin{tabular}{@{}ccl@{}}\toprule
+Step & Doubled site & Single sites\\\midrule
+0 & \((1,0,0)\) & \((0,0,1),\ (0,1,0),\ (1,-1,1)\)\\
+1 & \((1,0,1)\) & \((0,1,1),\ (1,1,0),\ (2,0,0)\)\\
+2 & \((1,1,1)\) & \((1,0,2),\ (2,0,1),\ (2,1,0)\)\\
+3 & \((2,1,1)\) & \((1,1,2),\ (1,2,1),\ (2,0,2)\)\\\bottomrule
+\end{tabular}
+\end{table}
+
+The least initial mass for sustained activity on a single layer is eight. A front of mass at most
+seven has at most three firings and must halt by the first part of the
+proof. A seed of mass eight can start a traveller of peak 27, while
+15 is the smallest recurring peak.
+
+\section{Where the growing front goes}\label{sec:shape}
+
+There are two different spatial questions. In which directions does any
+activity survive? How far from the centre does a typical arriving unit lie? We treat the first question here and the second in Section~\ref{sec:bulk}, both for the origin pile 12. A site is occupied if its
+\emph{incoming} amount is positive. Its permanent binary digit is the
+parity of that amount.
+
+\begin{theorem}\label{thm:angle}
+On layer \(n\), divide each occupied position by \(n\). The resulting
+sets converge in Hausdorff distance to the part of the probability
+simplex given by
+\[
+ H(p)=-\sum_{i=1}^3p_i\log p_i\ \geq\ \log 2,\qquad 0\log0=0 .
+\]
+\end{theorem}
+\begin{proof}
+Allow every parent to send exactly half its amount to each child.
+This dominates integer carrying, and one unit at the origin contributes
+\[
+ G_t(u)=2^{-t}\binom{t}{u_1,u_2,u_3}
+\]
+at a reachable site \(u\) after \(t\) steps. Write \(p=u/t\).
+The probability of these counts in \(t\) trials with probabilities
+\(p_i\) is at most one, so \(G_t(u)\leq\exp(t(H(p)-\log2))\).
+On a closed set separated from the stated region, \(12G_t\) is
+eventually less than one uniformly. Integer arrivals there vanish.
+
+Conversely, take rational \(p\) with \(H(p)>\log2\). For \(s\) through
+multiples of its denominators, Stirling's formula gives
+\(s^{-1}\log G_s(sp)\to H(p)-\log2\). Fix \(s\) with \(G_s(sp)>2\).
+For this fixed block the maximum per-site shortfall from divisible
+carrying is at most \(C_s=\sum_{i=1}^s(3/2)^i\): each update multiplies
+the previous discrepancy by at most \(3/2\) and adds at most \(3/2\)
+from integer rounding. An integer pile \(B\) large enough that
+\(BG_s(sp)-C_s\geq2B\) thus delivers at least \(2B\) at displacement \(sp\).
+
+Such piles occur in the run of 12. The following finite certificate is
+confined to the cube \([0,3]^3\), which receives no inputs from outside.
+Within each layer, list the weakly decreasing coordinate triples in
+lexicographically increasing order. Symmetry fills the entire cube.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ n & \text{incoming values} & n & \text{incoming values}\\\hline
+ 0 & 12      & 5 & 10,6,3\\
+ 1 & 6       & 6 & 15,9,2\\
+ 2 & 6,3     & 7 & 15,9\\
+ 3 & 9,4,1   & 8 & 18\\
+ 4 & 8,4,2   & 9 & 27
+\end{array}
+\]
+For instance, the three parents of \((3,3,3)\) each receive 18 and
+send nine. Since \(27\ge2\cdot12\), monotonicity and superadditivity give
+\(12\cdot2^j\) as a lower bound at \((3j,3j,3j)\) for every \(j\).
+Start the \(s\)-step
+block at one such pile and repeat. At all intermediate layers at least
+one descendant is occupied within \(s\) steps of the block start, because
+its endpoint is occupied. The normalized positions approach \(p\) on
+all sufficiently late layers. Rational interior points are dense in the
+claimed closed region, by mixing boundary points with the uniform
+interior point and approximating by rationals. Taking a finite net of
+such points gives the lower Hausdorff inclusion.
+\end{proof}
+
+In particular the largest occupied \(x/n\) tends to \(0.7729078\ldots\),
+the larger solution \(a\) of \(H(a,(1-a)/2,(1-a)/2)=\log2\).
+Equalizing the other two coordinates maximizes entropy at fixed \(a\).
+The midpoint \((1/2,1/2,0)\) of a face is a limiting direction, although
+every fixed strip adjacent to that face eventually empties
+(Section~\ref{sec:retreat}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.90\linewidth]{twelve_layer_90.png}
+\caption{The growing front of 12. At the centre of layer 90,
+\(245\,175\,961\,367\,136\) arrivals leave the permanent digit zero.
+The dashed curve bounds the limiting incoming directions. The angular
+support of the permanent ones is a separate question.}
+\label{fig:geometry}
+\end{figure}
+
+
+\clearpage
+\section{Retreat from a coordinate face}\label{sec:retreat}
+
+\begin{theorem}\label{thm:face}
+For any exponentially growing finite nonnegative input in three-axis
+binary, let \(h(n)\) be the least \(z\) receiving a positive arrival on
+layer \(n\). For all sufficiently large \(n\),
+\[
+ \log_2(\log n)-O(1)\le h(n)\le 2\log_2(\log n)+O(1).
+\]
+The constants may depend on the input. The same bounds hold for either
+other coordinate. Unsubscripted logarithms are natural.
+\end{theorem}
+
+\begin{proof}
+First take an origin pile of size \(N>0\). Write \(T_k\) for the last
+layer with an arrival anywhere in \(z\le k\), and \(B_k\) for the total
+entering plane \(k\) from below over its entire history, with \(B_0=N\).
+We establish finiteness inductively. Within a plane each firing spends
+two units and sends two to children in that plane, while also sending
+one upstairs. Thus its active in-plane mass never exceeds its input
+budget \(B_k\).
+
+After the last injection into a plane with budget \(B\ge1\), put
+\(\ell=\lceil\log_2(B+1)\rceil\). Every block of \(\ell\) steps in which
+the plane remains active must deposit at least one unit. Otherwise every
+arrival throughout the block is even. The rightmost occupied site in
+the \(x\)-direction then has a positive \(x\)-child fed by it alone in
+the plane. Following this edge halves the amount each time. The initial
+amount would be divisible by \(2^\ell>B\). Thus the plane empties within
+\(B\ell\) steps. In particular \(T_0\) is finite.
+
+Plane \(k\) sends at most \((T_k+1)B_k\) units upstairs, the last by
+layer \(T_k+1\). Consequently
+\[
+ B_{k+1}\le (T_k+1)B_k,\qquad
+ T_{k+1}\le T_k+1+B_{k+1}\lceil\log_2(B_{k+1}+1)\rceil .
+\]
+A plane receiving no input adds no lifetime. For
+\(S_k=\max(2,B_k,T_k+1)\) we get
+\(S_{k+1}\le C S_k^2\log(2S_k)\).
+With \(u_k=\log S_k\) this first gives \(u_{k+1}\le3u_k+C_1\),
+so \(u_k=O(3^k)\). Substitution in the sharper inequality gives
+\(u_{k+1}\le2u_k+O(k+1)\). Dividing by \(2^{k+1}\) and summing yields
+\begin{equation}\label{eq:lifemax}
+ T_k+1\le\exp(C_N2^k).
+\end{equation}
+
+For the opposite estimate, place \(B\) at a single site and take its
+height as zero. Over \(t\ge4\) steps, the divisible arrival two planes
+up at \(x=\lfloor(t-2)/2\rfloor,\ y=t-2-x\), relative to the seed, is
+\[
+ B\,\frac{\binom{t}{2}}4
+      \frac{\binom{t-2}{x}}{2^{t-2}}\ \geq\ cBt^{3/2}.
+\]
+The two upward steps may occur anywhere. The remaining steps reach
+the centre of a binomial distribution, giving the factor of order
+\(t^{-1/2}\). Let \(E_i(t)\) be the maximum per-cell shortfall from the
+divisible rule on relative plane \(i\). From \(E_i(0)=0\) and integer
+rounding at each parent,
+\[
+ E_0(t+1)\le E_0(t)+1,\quad
+ E_i(t+1)\le E_i(t)+\tfrac12 E_{i-1}(t)+\tfrac32
+ \quad(i=1,2).
+\]
+Successive summation gives \(E_i(t)=O((t+1)^{i+1})\) for \(i=0,1,2\),
+uniformly in \(B\). At \(t=\lfloor\epsilon B^{2/3}\rfloor\), the divisible
+arrival is at least a constant times \(\epsilon^{3/2}B^2\), and the
+shortfall at most a constant times \(\epsilon^3 B^2\), once \(B\) is
+sufficiently large. Choose \(\epsilon>0\) small and fixed. A single site
+two planes higher then receives at least \(aB^2\) for an absolute \(a>0\).
+
+In the run of 12 choose \(m\) so that \(b_0=12\cdot2^m\) exceeds the
+block threshold and \(ab_0>1\). Section~\ref{sec:shape} supplies at
+least this pile at \((3m,3m,3m)\). Fix \(z_0=3m\) from this point on. Iterating the two-plane construction using
+monotonicity gives a pile \(b_j\) at height \(z_0+2j\) with
+\(a b_j\ge (a b_0)^{2^j}\). Its last block alone takes
+\(\lfloor\epsilon b_{j-1}^{2/3}\rfloor\) steps. Absorbing fixed offsets
+and using monotonicity of \(T_k\) between consecutive such heights gives
+\(T_k\ge\exp(c_1 2^{k/2})\) for all large \(k\).
+An empty slab cannot receive again from above. Thus \(n\le T_{h(n)}\)
+and \(n>T_{h(n)-1}\) once \(h(n)\ge1\). Applying the lifetime upper bound
+to the first inequality and the lifetime lower bound to the second proves
+the theorem for 12.
+
+Finally, after the last external input any finite seed evolves from a
+single-layer front. Exponential growth supplies a cell of at least 12
+by the criterion in Section~\ref{sec:growth}. The shifted seed-12 front
+then gives the upper bound on its minimum height. In the other direction
+let \(K\) be its largest amount and \(r_0\) its layer distance above the
+componentwise lower corner of its support. The single pile \(2^{r_0}K\)
+at that corner dominates the front after \(r_0\) steps: every division
+through those steps is exact, and each reachable site receives at least
+\(K\). Estimate~\eqref{eq:lifemax} for that pile gives the lower bound
+on minimum height. Fixed spatial and temporal translations change the
+bounds by at most additive constants. Permuting axes finishes the proof.
+\end{proof}
+
+For 12 at unity, the exact \(T_k\) for \(k=0,1,2,3,4,5\) are
+\(7,14,29,84,505,11472\). At the last of these layers the entire slab
+contains two ones, at \((5733,5734,5)\) and its \(x,y\) reflection.
+The calculation can discard all sites above \(k\), since they cannot
+send a carry back into the slab.
+
+\section{The central mass and the permanent digits}\label{sec:bulk}
+Take \(r=2/3\) and \(L=\lim_n r^nM_n>0\). Giving every forward step
+weight \(r\) preserves the weighted reading across a carry since \(3r=2\).
+The exact finite balance and the capacity bound give
+\[
+ 12=\sum_{j<n}r^jD_j+r^nM_n,\qquad
+ r^n(M_n-K_n)\le L\le r^nM_n .
+\]
+At \(n=90\) these bounds give \(3.516275139377<L<3.516275139380\).
+Under this symmetric real evaluation, the settled digits sum to \(12-L\).
+Each finite grid together with its boundary still represents 12 in the
+carry arithmetic.
+
+Let \(P_n=r^n G_n\) be the probability kernel of the walk choosing each
+axis with probability \(1/3\), and extend it by zero off its reachable
+sites. Unrolling \(A_{j+1}=G_1*(A_j-s_j)\), where \(*\) denotes spatial
+convolution, gives
+\begin{equation}\label{eq:kernel}
+ r^n A_n(x)=12P_n(x)-\sum_{j<n}r^j\sum_y s_j(y)P_{n-j}(x-y).
+\end{equation}
+For \(3\mid n\) and \(c=(n/3,n/3,n/3)\), one has
+\[
+ \frac{A_n(c)}{G_n(c)}\longrightarrow L,\qquad
+ \frac{A_n(c)}{M_n}\sim\frac{3\sqrt3}{2\pi n}.
+\]
+Indeed \(P_{n-j}(c-y)/P_n(c)\to1\) for fixed \(j,y\) by cancellation
+of factorials. The largest coefficient on each layer has balanced
+coordinates, since transferring one count from a coordinate to another
+at least two smaller increases the multinomial coefficient.
+Stirling's formula gives \(\max P_m=O(1/(m+1))\) and
+\(P_n(c)\sim3\sqrt3/(2\pi n)\). The ratio is thus bounded by a constant
+times \((n+1)/(n-j+1)\le j+1\). Since \(D_j\le\binom{j+2}{2}\),
+the weighted bound \(\sum_j(j+1)r^jD_j\) converges. Divide
+\eqref{eq:kernel} by \(P_n(c)\) and pass to the limit to obtain
+\(12-\sum_jr^jD_j=L\).
+
+Sampling a site in proportion to its incoming amount gives the same
+Gaussian limit as the walk after centring at \(n\one/3\) and scaling by
+\(\sqrt n\), with covariance \(\operatorname{diag}(p)-pp^\mathsf{T}\)
+for \(p=\one/3\). For a bounded continuous test function, each fixed
+translated kernel in~\eqref{eq:kernel} has this limit by the multinomial
+central limit theorem. The terms \(j>J\) are bounded in absolute value
+by the function's supremum norm times \(\sum_{j>J}r^jD_j\), uniformly
+in \(n\). The limiting coefficient is \(L\), which cancels on division
+by \(r^nM_n\). Thus the bulk spreads over order \(\sqrt n\) while the
+angular footprint spreads over order \(n\).
+
+\clearpage
+\section{Open questions}
+In Bramson's critical random branching walk with steps zero and one, the
+minimum displacement is asymptotic to \(\log\log n/\log 2\) under the
+hypotheses of~\cite{Bramson}; see also~\cite{DH}. In the divisible
+comparison for the cubic carry the mass gain per step is \(3/2\) and
+the fraction remaining in the same coordinate plane is \(2/3\). Their
+product is one. The integer dynamics pair arrivals at shared sites.
+Does \(h(n)/\log\log n\) converge for seed twelve, and if so does its
+limit attain the lower endpoint \(1/\log 2\) of Theorem~\ref{thm:face}?
+
+The origin classification leaves a different growth question for general
+finite inputs. Can the incoming mass grow without bound while every cell
+stays at most 11? For instance, copies of the period-three minimizer placed sufficiently
+far apart travel independently: their three phases have disjoint supports
+and the same displacement. This gives arbitrarily large bounded totals
+as the seed varies. Unbounded growth requires a single fixed seed. For other radices \(b<d\), which origin piles sustain a bounded
+traveller before exponential growth begins?
+
+\paragraph{Origin and methods.}
+The multidirectional arithmetic and its original implementations are David
+Gaden's. AI systems helped develop the classification, spatial arguments
+and proofs, draft the manuscript, and generate computational checks and figures.
+The overview and its notes also give the threshold table, the cycle of eight
+and the capacity estimate for twelve. The proofs here are self-contained.
+This draft awaits independent review.
+
+\begingroup\small
 \begin{thebibliography}{9}
+\bibitem{GadenOverview} D. Gaden,
+\href{https://github.com/Marupio/mdn-research/blob/codex/mdn-papers/output/pdf/writing_one_third.pdf}{\emph{The Rest of the Number}},
+with \href{https://github.com/Marupio/mdn-research/blob/codex/mdn-papers/output/pdf/writing_one_third_notes.pdf}{mathematical notes}, draft (2026).
 \bibitem{IKL} R. Inagaki, T. Khovanova and A. Luo,
 \emph{Chip-firing on the lattice of nonnegative integer points},
 \href{https://arxiv.org/abs/2601.09125v2}{arXiv:2601.09125v2} (2026).
@@ -316,99 +664,13 @@ Math. \textbf{30} (2016), 856--874}.
 \bibitem{BL2} B. Bond and L. Levine, \emph{Abelian networks II. Halting on all
 inputs}, \href{https://doi.org/10.1007/s00029-015-0192-z}{Selecta Math.
 (N.S.) \textbf{22} (2016), 319--340}.
-\bibitem{Gaden} D. Gaden, \emph{Boundary-sensitive products and periodic
-carry patterns in a two-dimensional radix system}, manuscript (2026),
-sections 1--3.
-\bibitem{Rowland} E. Rowland, \emph{The number of nonzero binomial
-coefficients modulo \(p^\alpha\)}, J. Combinatorics Number Theory
-\textbf{3} (2011), 15--25. \href{https://arxiv.org/abs/1001.1783}{arXiv:1001.1783}.
+\bibitem{Bramson} M. D. Bramson, \emph{Minimal displacement of branching random walk},
+\href{https://doi.org/10.1007/BF00715186}{Z. Wahrscheinlichkeitstheorie verw. Gebiete
+\textbf{45} (1978), 89--108}.
+\bibitem{DH} F. M. Dekking and B. Host, \emph{Limit distributions for minimal
+displacement of branching random walks},
+\href{https://doi.org/10.1007/BF01193752}{Probab. Theory Relat. Fields
+\textbf{90} (1991), 403--426}.
 \end{thebibliography}
-\clearpage
-\appendix
-\section{Directional fractions in the decimal plane}
-The original two-dimensional decimal rule replaces ten units at unity by
-\(X+Y\), where \(X,Y\) denote one-cell shifts along the coordinate axes.
-For example \(1=-9+X+Y\) gives two displays of unity. We call this freedom
-\emph{polymorphism}. Starting at unity and treating the two forward
-neighbours alike preserves symmetry under exchange of the axes. Selecting
-a primary axis for a fraction (its \emph{fraxis}) splits that symmetry
-into two transposed constructions. In grid coordinates the reflection
-line is \(x=y\), and the layer through unity is \(x+y=0\).
-
-For a directional tenth with \(n\) terms, the two finite grids are
-\[
- L_n=\sum_{j=0}^{n-1}(-1)^j X^{-j-1}Y^j,\qquad R_n=L_n(Y,X).
-\]
-Here a monomial specifies the position of a chip, and multiplication adds
-its exponents. Along \(L_n\) each new term takes one negative primary step
-and one positive complementary step. Multiplication by \(X+Y=10\) gives
-\(10L_n=1-(-Y/X)^n\), including the far endpoint. In the product \(L_nR_n\),
-exactly \(n\) pairs land at \((-1,-1)\), all with sign \(+1\). The whole
-raw product lies on layer \(-2\), so no lower layer sends a carry into it.
-Its central digit therefore runs through every residue modulo ten as the
-common cutoff advances. This is the deterministic sense in which such a
-mixed product has a \emph{fuzzy} digit \cite{Gaden}.
-
-A different pattern occurs for the single-fraxis entry \(0.333\ldots\).
-At place \(m\ge1\) and row \(i\ge0\), the cell is \((-m-i,i)\). With zero
-incoming carry at the end of a finite decimal prefix and display digits
-\(-4,\ldots,5\), the limiting digit at this cell is nonzero exactly when
-\(\binom{m-1+i}{i}\) is nonzero modulo three, as proved below. By Kummer's carry theorem \cite{Rowland},
-in the \((m-1,i)\) plane this means that adding the coordinates in base three
-requires no carry. At each ternary scale six of the nine subblocks
-survive, giving \(6^k\) occupied cells in the square of side \(3^k\).
-This is a Pascal fractal. For the cubic binary eight, the
-27-digit block returns by \emph{translation} at each cycle.
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-  \foreach \offset/\side in {0/3,3.4/9,6.8/27}{
-    \begin{scope}[xshift=\offset cm]
-      \pgfmathtruncatemacro{\last}{\side-1}
-      \begin{scope}[scale={1.9/\side}]
-        \foreach \i in {0,...,\last}{
-          \foreach \j in {0,...,\last}{
-            \pgfmathtruncatemacro{\occupied}{
-              (mod(\i,3)+mod(\j,3)<3) &&
-              (mod(int(\i/3),3)+mod(int(\j/3),3)<3) &&
-              (int(\i/9)+int(\j/9)<3)}
-            \ifnum\occupied=1
-              \fill[teal!75!black] (\i,\j) rectangle ++(1,1);
-            \fi
-          }
-        }
-        \draw[black!40,line width=.35pt] (0,0) rectangle (\side,\side);
-      \end{scope}
-      \node[anchor=north,font=\small] at (0.95,-0.07) {\(\side\times\side\)};
-    \end{scope}
-  }
-\end{tikzpicture}
-\caption{Occupied digits of a single-fraxis third. Each square
-starts at place one and row zero, with place increasing rightward and row
-upward. Successive windows contain 6, 36 and 216 nonzero digits.}
-\end{figure}
-
-
-\small
-\paragraph{Why the fractal survives decimal carrying.}
-For a prefix of \(K\) threes, the raw contribution at \((m,i)\) is
-\(3c_{m,i}\), where \(c_{m,i}=(-1)^i\binom{m-1+i}{i}\). Truncate each cascade
-after at least \(i+1\) terms. Only rows \(0,\ldots,i\) can feed this cell.
-Write \(h_{m,i}\) for the integer carry out and \(g_{m,i}\) for the digit left.
-The two feeders are \((m+1,i)\) and \((m+1,i-1)\), with a missing feeder
-contributing zero. Set \(u_{m,i}=c_{m,i}(1-10^{-(K-m+1)})/3\) and
-\(\epsilon_{m,i}=h_{m,i}-u_{m,i}\). Pascal's identity gives
-\(10u_{m,i}=3c_{m,i}+u_{m+1,i}+u_{m+1,i-1}\). Subtracting this from
-the carry equation yields \(g_{m,i}=\epsilon_{m+1,i}+\epsilon_{m+1,i-1}
--10\epsilon_{m,i}\). Starting with zero at \(K+1\), induction using
-\(-4\le g\le5\) gives \(-5/8\le\epsilon\le1/2\).
-At a fixed cell \(u_{m,i}\to c_{m,i}/3\). The interval
-\(c_{m,i}/3+[-5/8,1/2]\) contains exactly one integer, strictly inside,
-so \(h_{m,i}\) eventually equals it. The limiting residual is consequently
-\(0\) or \(\pm1/3\). If \(3\mid c_{m,i}\), the central residual vanishes
-and the two feeder residuals sum to an integer of absolute value at most
-\(2/3\), hence zero. Otherwise the central term has absolute value \(10/3\),
-too large for its two feeders to cancel. This proves the support criterion.
-
+\endgroup
 \end{document}

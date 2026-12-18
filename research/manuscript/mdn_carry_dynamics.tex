@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=26mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
-\hypersetup{pdftitle={Boundary-sensitive products and periodic carry patterns in a two-dimensional radix system},pdfauthor={David Gaden}}
+\hypersetup{hidelinks,pdftitle={Boundary-sensitive products and periodic carry patterns in a two-dimensional radix system},pdfauthor={David Gaden}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -13,7 +13,7 @@
 \newcommand{\D}{\mathcal D}
 \title{Boundary-sensitive products and periodic carry patterns\\in a two-dimensional radix system}
 \author{David Gaden}
-\date{12 October 2026}
+\date{Discussion draft, 18 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -430,7 +430,7 @@ Both studies use the corrected C++ library. The
 \href{https://github.com/Marupio/mdn-research}{repository} includes the
 backend corrections, regression tests, research scripts and compact result
 records. Reproduction commands are collected in
-\texttt{research/manuscript/README.md}; full generated carry certificates
+\href{https://github.com/Marupio/mdn-research/blob/codex/mdn-papers/research/manuscript/README.md}{\texttt{research/manuscript/README.md}}. Full carry certificates
 can be regenerated. A permanent archival release and identifier remain
 necessary before submission.
 
@@ -444,10 +444,10 @@ required before a submission claim is made.
 
 \paragraph{Development and assistance.}
 The original construction, C++ application and motivating observations
-predate modern large language models. Recent AI assistance helped translate
-the author's computational descriptions and conjectures into mathematical
-definitions, proof drafts and reproducible checks. This assistance does not
-constitute independent specialist review.
+predate modern large language models. The author developed the
+arithmetic and wrote two generations of its numerical engine. AI tools helped
+formulate the definitions, derive and write proofs, draft this text and
+implement reproducible checks. Independent review is still needed.
 
 \begin{thebibliography}{9}
 \bibitem{digits} K. Scheicher, P. Surer, J. M. Thuswaldner and

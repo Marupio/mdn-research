@@ -1,5 +1,13 @@
 # mdn-research
 
+**[Read the illustrated introduction](output/pdf/writing_one_third.pdf)** · [Companion notes](output/pdf/writing_one_third_notes.pdf) · [All eight drafts, contributions and checks](research/manuscript/README.md)
+
+On graph paper, add one to nine. What happens when a carry can go both right and up? *The Rest of the Number* begins with a theory binder and ends with the pattern hidden in a calculation of one third.
+
+For the question in [Rampersad and Shallit, Remark 6](https://arxiv.org/html/2612.19321v1#S3.SS1), see [Period-set complexity and return times](output/pdf/period_set_complexity.pdf). The [finite products paper](output/pdf/periods_of_products.pdf) explains how the arithmetic led to the question. A [separate paper](output/pdf/sparse_period_sets.pdf) studies sparse changes to periodic words.
+
+These are AI-assisted discussion drafts awaiting independent review.
+
 A research project into **Multi-Dimensional Numbers**, developed by David Gaden
 around 2000 and first explored with a C++ numerical application in that era.
 The current implementation began in 2025. A whole spreadsheet-like grid is

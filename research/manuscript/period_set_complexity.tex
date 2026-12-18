@@ -1,0 +1,219 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.96in,bottom=0.96in,left=0.95in,right=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scale=.91]{tgheros}
+\usepackage{microtype,xcolor,booktabs}
+\definecolor{ink}{HTML}{192C3A}
+\definecolor{sea}{HTML}{006761}
+\definecolor{muted}{HTML}{3D5263}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={Period-set complexity and return times}]{hyperref}
+\usepackage{fancyhdr}
+\hypersetup{pdfauthor={David Gaden}}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{13pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}REMARK 6\enspace / \enspace RAMPERSAD AND SHALLIT}
+\fancyhead[R]{\small\sffamily\bfseries\color{sea}\ifcase\value{page}\or Counterexample\or Linear recurrence\or Automatic words\fi}
+\fancyfoot[L]{\small\sffamily\color{muted}David Gaden \enspace / \enspace Draft for discussion \enspace / \enspace 18 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{muted}\thepage\enspace / \enspace 3}
+\renewcommand{\headrulewidth}{.35pt}\renewcommand{\footrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\heading}[1]{{\fontsize{21}{24}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\subhead}[1]{\par\addvspace{9pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\lead}[1]{{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\smallnote}[1]{\par\vfill{\color{sea}\hrule height .55pt}\vspace{4pt}{\small\color{muted}#1\par}}
+\newcommand{\papers}{\href{https://arxiv.org/abs/2612.19321v1}{arXiv:2612.19321v1}}
+\newcommand{\ps}{\rho^{\mathrm{ps}}}
+\newcommand{\qedmark}{\hfill\(\square\)}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\heading{Period-set complexity and return times}
+The word \(01201\) has period \(3\) because its first and last two letters agree. Call \(2\) a
+\emph{border length}. In a length-\(N\) word the correspondence \(b=N-p\) pairs all periods
+\(1\le p<N\) with the nonempty proper borders. Write \(f_x(N)=\ps_x(N)\) for the
+number of distinct border sets among all length-\(N\) factors of an infinite word \(x\).
+
+In \href{https://arxiv.org/html/2612.19321v1\#S3.SS1}{Remark 6} of \emph{Period set complexity and a Morse--Hedlund-like theorem}
+(\papers), Rampersad and Shallit ask whether every aperiodic \(x\) admits \(c>0\)
+with \(f_x(N)>N^c\) infinitely often. All words here are one-sided over a finite alphabet. Aperiodic means that no tail is periodic.
+The following example gives a negative answer. Pages 2 and 3 give positive answers
+for linearly recurrent words and for automatic words, respectively.
+
+\subhead{1\quad A uniformly recurrent example with \(f_x(N)=O(\log N)\)}
+Let \(\nu_q(i)\) be the exponent of \(q\) in \(i\). For \(i\ge 1\) define a word on four letters by
+\[
+ x_i=\big(\nu_2(i)\bmod 2,\ \nu_3(i)\bmod 2\big).
+\]
+For example, shift \(6\) compares \(4\) with \(10\), where the first bits differ. The same
+mismatch occurs at every \(i\equiv4\pmod 8\), so no eight consecutive letters match
+their translates by \(6\).
+
+\lead{One shift}For any \(p>0\) and \(q\in\{2,3\}\), put \(a=\nu_q(p)\). Every interval of
+\(q^{a+2}\) positions contains an \(i\equiv q^{a+1}\pmod{q^{a+2}}\). Then \(\nu_q(i)=a+1\)
+and \(\nu_q(i+p)=a\). Thus every shift fails arbitrarily far out, and a match of
+length \(b\) at distance \(p\) requires
+\[
+ b<q^{\nu_q(p)+2}\qquad(q=2,3).
+\]
+Each finite block repeats on an arithmetic progression. A common multiple of all
+\(q^{\nu_q(i)+1}\) for its positions and the two primes preserves all those valuations.
+There are finitely many blocks of each length, giving uniform recurrence.
+
+\lead{Two shifts}Fix \(N\) and take the union \(S_N\) of the border sets of \emph{all}
+length-\(N\) factors. Let \(b<c\) belong to \(S_N\), possibly witnessed by different
+factors. For each \(q\), both \(N-b\) and \(N-c\) are divisible by the least power
+\(M_q=q^j\), \(j\ge0\), strictly greater than \(b/q^2\), by the match bound. Hence
+\[
+ c-b\ \ge M_2M_3>b^2/36 .
+\]
+Once \(b\ge72\), the next entry satisfies \(c/36>(b/36)^2\). Starting at \(2\) or more,
+the normalized entries exceed \(2^{2^j}\) after \(j\ge1\) further steps. Since \(c<N\),
+\(\lvert S_N\rvert\le\log_2\log_2 N+O(1)\). Every border set is a subset of this
+same union, so \(f_x(N)\le 2^{\lvert S_N\rvert}=O(\log N)\). \qedmark
+
+\lead{Return times}In fact the recurrence function \(R\) defined on page 2 is quadratic.
+Two starts of the same length-\(n\) block are more than \(n^2/36\) apart, by applying
+both prime bounds to their distance. Thus the first \(\lfloor n^2/36\rfloor\) starts
+already give distinct factors. Conversely, let \(Q_q=q^e\) be the least power of \(q\)
+above \(n\). A starting residue modulo \(Q_q\) fixes every \(q\)-bit except at most one,
+where the position is divisible by \(Q_q\). Lift the start modulo \(q^2Q_q\) so that
+this position divided by \(Q_q\) is \(1\) or \(q\) modulo \(q^2\), giving either desired
+parity. The Chinese remainder theorem combines the two prescriptions. Every factor
+therefore recurs in every \(36Q_2Q_3\) consecutive starts, giving
+\(R(n)\le36Q_2Q_3+n-1=O(n^2)\).
+
+\smallnote{\textbf{Origin and status.} This investigation grew out of \href{https://github.com/Marupio/mdn-research/blob/codex/mdn-papers/output/pdf/periods_of_products.pdf}{following one digit in successive finite products} in David Gaden's multidirectional arithmetic. The example above is a separate word.
+AI proposed the construction, developed and drafted the arguments, and assisted with checks.
+The proofs await review by a mathematician.}
+\newpage
+\heading{Doubling the number of border sets}
+For a uniformly recurrent word \(x\), let \(R(s)\) be the least length such that every
+block of that length contains every length-\(s\) factor. Write \(f=f_x\). A window
+beginning and ending with a word \(w\) preserves exactly the border lengths of \(w\)
+below \(\lvert w\rvert\), even if the copies overlap. We use this observation from
+Rampersad and Shallit's Theorem 4 twice, with a longer test separating the two families.
+
+\lead{A finite illustration}In \(1100110\,1100110\,0110\), take length-\(13\) windows
+at the following offsets from zero. The test at length \(1\) has both outcomes in each family.
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Start & Window & First and last two & Border \(1\) & Border \(6\)\\
+\midrule
+0 & \texttt{1100110110011} & 11 & yes & yes\\
+1 & \texttt{1001101100110} & 10 & no  & yes\\
+4 & \texttt{1101100110011} & 11 & yes & no\\
+5 & \texttt{1011001100110} & 10 & no & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subhead{2\quad A doubling lemma}
+Suppose \(x\) is uniformly recurrent and aperiodic. Given \(s\ge1\), put
+\[
+ U=R(s),\qquad V=R(U),\qquad L=R(s+V).
+\]
+Then some \(N\) satisfies \(s<N\le R(L)\) and \(f(N)\ge2f(s)\).
+
+\lead{Proof}Use half-open intervals and positions starting at \(0\). Find the length-\(L\)
+prefix in the block \(x[1,1+R(L))\), at distance \(1\le d\le R(L)-L+1\). Compare at this
+distance until the first mismatch \(B,B+d\), which exists by aperiodicity. Then
+\[
+ x[B-L,B)=x[B+d-L,B+d),\qquad x_B\ne x_{B+d}.
+\]
+Let \(A=x[B-U,B)\). Its second copy ends just before \(B+d\).
+In the next \(V\) letters \(x[B+d,B+d+V)\), find a third copy. Writing \(\Delta\) for the distance from the start of the
+second copy to the start of the third, we have \(U\le\Delta\le V\). Set
+\[
+ r=\Delta+s,\qquad N=d+r .
+\]
+The word is nonconstant, so there are at least two distinct factors of each positive
+length. Thus \(L\ge s+V+1\), and \(N\le R(L)-L+1+V+s\le R(L)\).
+
+\lead{Windows without border \(r\)}Let \(B-U\le t\le B-s\). The length-\(N\)
+window starting at \(t\) begins and ends with the same \(s\) letters, taken at the same
+offset in the first and third copies of \(A\). Its test at shift \(d\) includes the mismatch,
+since \(t\le B-s\) and \(t+r\ge B-U+\Delta+s>B\). Hence \(r\) is absent. Every length-\(s\) factor occurs in \(A\),
+so the borders below \(s\) distinguish at least \(f(s)\) sets in this family.
+
+\lead{Windows with border \(r\)}Using the same offsets in the second and third
+copies gives length-\(r\) windows with matching ends of length \(s\). Thus \(f(r)\ge f(s)\).
+Since \(r\le s+V\), every length-\(r\) factor occurs in the first matched length-\(L\)
+block. Its copy at distance \(d\) gives a length-\(N\) window with border \(r\).
+Restricting the border set to lengths below \(r\) recovers the original set. These
+windows contribute at least \(f(r)\) further sets, giving \(f(N)\ge f(s)+f(r)\). \qedmark
+
+\subhead{Consequence for Corollary 5}
+If \(R(s)\le as\), the lemma gives \(N\le Cs\) for \(C=a^2(1+a^2)\). Iterating from
+\(N_0=1\) yields strictly increasing lengths \(N_j\le C^j\) with
+\(f(N_j)\ge2^j\ge N_j^{\log_C2}\). Every \(0<c<\log_C2\) therefore works in Remark 6.
+This argument uses no monotonicity of \(f\).
+
+\newpage
+\heading{The automatic case}
+\subhead{3\quad Every aperiodic automatic word satisfies the power bound}
+Let \(x\) be aperiodic and \(k\)-automatic, with \(k\ge2\). Read base-\(k\) digits from the
+most significant end, starting at position \(0\). Allow leading zeros by adding a start
+state with a zero loop, output \(x_0\), and the original start transitions on nonzero digits.
+Retain only reachable states. Replace each state by the list of its \(k\) successors
+in digit order. Iterating this substitution \(\mu\) from the start state gives a fixed
+state word \(w\) whose letterwise output is \(x\), by numerical order of digit strings.
+
+\lead{A linearly recurrent sublanguage}Choose \(h>0\) so that for \(\sigma=\mu^h\)
+both the relation \(b\in\operatorname{supp}\sigma(a)\) and the first-letter map are idempotent.
+Here the support is the set of states appearing in the image, and relations compose
+by taking the union of the successor sets.
+Indeed the pair of powers is eventually periodic in a finite semigroup, so a sufficiently
+large multiple of the eventual period works. Take a smallest image support \(D\).
+By idempotence each \(b\in D\) has image support contained in \(D\), hence equal to
+\(D\). The first-letter map fixes some \(a\in D\). The nested words \(\sigma^j(a)\) define
+a limit \(y\). Each occurs in \(w\) by reachability and \(w=\sigma^j(w)\), so every
+factor of the output \(z\) of \(y\) occurs in \(x\).
+
+Every adjacent state pair of \(y\) occurs in one common \(\sigma^j(a)\), by finiteness
+and nesting. Thus all occur in every \(\sigma^m(b)\), \(b\in D\), for \(m=j+1\).
+Put \(K=k^h\) and take the least \(t\ge0\) with \(K^t\ge s\). Each length-\(s\)
+factor fits into the \(\sigma^t\)-image of an adjacent pair. Every interval of length
+\(2K^{m+t}\) in \(y\) contains a full aligned \(\sigma^{m+t}\)-block, hence all these
+factors. This proves linear recurrence for \(y\) and \(z\). If \(z\) is aperiodic, page 2
+applies since \(f_x(N)\ge f_z(N)\). Otherwise \(z\) is purely periodic, as each prefix
+occurs in its periodic tail. Let \(q\) be its least period.
+
+\lead{Locating a failure}Every length-\(n\) factor of \(x\) first occurs before \(Cn\)
+for a fixed \(C\). Indeed let \(M\) bound the first occurrences of all adjacent pairs
+of \(w\). Take the least \(H=k^e\ge n\). The factor lies in the output of a
+\(\mu^e\)-image of a pair at offset below \(H\). Reusing its earliest pair puts the
+start before \((M+1)H\le k(M+1)n\).
+
+For large \(u\), follow a copy of a length-\(u\) piece of \(z\) in \(x\) until its periodic
+continuation fails, as it must by aperiodicity. Relocate the last \(u\) correct symbols and the failure
+to their first occurrence, putting the failure at \(B=O(u)\). Take the first copy in
+\(x\) of the length-\((B+1+2u)\) prefix of \(z\). Its last \(2u\) symbols start at
+\(J>B\) with \(J=O(u)\).
+
+\lead{Sliding the window}Adapt the slide of Rampersad and Shallit's Theorem 9.
+Let \(\alpha\) be the expected phase at \(B\) and \(\beta\) the phase at \(J\). Take the windows
+\[
+ x[B-t,J+2u-t),\qquad q\le t\le u,\qquad t\equiv\beta+2u-\alpha\pmod q .
+\]
+The prefix and suffix of length \(t\) have phases \(\alpha-t\) and \(\beta+2u-2t\),
+so they agree. For \(t<b\le u\), the length-\(b\) suffix starts at \(J+2u-t-b\ge J\). Its
+first \(q\) letters would fix the phase uniquely by minimality of \(q\), forcing a
+mismatch at the failure. Thus \(t\) is the largest border up to \(u\). This gives at least
+\(\lfloor(u-q+1)/q\rfloor\) sets at one length \(N=J+2u-B>2u\). Since \(N=O(u)\),
+\(f_x(N)\) is at least a positive constant times \(N\) along an unbounded subsequence. \qedmark
+\smallnote{\textbf{Related work on the negative answer.}
+Compare \href{https://doi.org/10.1016/j.ipl.2009.02.022}{Carpi and D'Alonzo, \emph{On a word avoiding near repeats} (2009)}, for the use of prime divisibility to separate repeats.
+Beck's separation theorem (\href{https://www.math.cmu.edu/~wes/pdfs/seqgame.pdf\#page=2}{Pegden, Thm.\ 1.2}) also gives a negative answer.
+In Beck's binary word equal length-\(b\) blocks are exponentially far apart for large \(b\).
+Thus every border at length \(N\) has length at most \(D\log N\). Group by longest border
+and apply the shorter-border observation on page 2 to get \(f(N)\le1+\sum_{1\le b\le D\log N} f(b)\).
+Induction gives \(f(N)=O(N)\) since \((\log N)^2=o(N)\). Substitution gives \(O((\log N)^2)\).}
+\end{document}

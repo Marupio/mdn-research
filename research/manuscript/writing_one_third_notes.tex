@@ -1,0 +1,518 @@
+\documentclass[11pt]{article}
+\newcommand{\runningtitle}{The Rest of the Number\enspace / \enspace Companion notes}
+\input{research/manuscript/one_third_layout.tex}
+\renewcommand{\ttdefault}{lmtt}
+\hypersetup{pdftitle={The Rest of the Number: Mathematical Notes}}
+\newcommand{\file}[1]{\papers{#1}{\nolinkurl{#1}}}
+\newcommand{\result}[1]{\par\labeltext{#1}\enspace}
+\begin{document}\thispagestyle{opening}
+\heading{Notes on The Rest of the Number}{What the division proves}
+The third in the paper has two descriptions. We can divide unity by
+three, writing one complete column at a time. Or we can enter the
+ordinary decimal \(0.333\ldots\), one finite prefix at a time, and
+carry. These notes show why the two procedures agree at every fixed
+fractional cell. They also give an example where extending a calculation
+never settles a particular digit.
+
+\topic{Finite arithmetic}
+Put unity at \((0,0)\). The symbols \(X\) and \(Y\) move a unit one
+place right and one place up. Thus \(X^{-2}Y\) puts it two left and
+one up. A finite grid with integer entries is a sum of such terms. The
+rule \(10=X+Y\) can be used anywhere, in either direction. For example,
+\[
+                    1=-9+X+Y.
+\]
+We call this freedom to write the same number in several ways
+\emph{polymorphism}. A particular drawing is a \emph{display}.
+
+\result{Finite equality.} A single carry adds a translate of \(X+Y-10\).
+Conversely, any finite sum of signed translates can be performed as
+carries. Thus equality is precisely equality in
+\[
+                     \mathbb Z[X^{\pm1},Y^{\pm1}]/(10-X-Y).
+\]
+This notation records the allowed exchanges. Neither shift is given
+a scalar value. In the paper, grouping decimal steps in pairs loses
+\(2XY\) if we retain only the two axial terms. For a stronger obstruction
+to changing the base while preserving all finite arithmetic with backward
+steps, see \file{research/intrinsic_axes/README.md}.
+
+Add matching cells. To subtract, reverse every sign in the second grid
+and add. To multiply two cells, multiply their entries and add their
+coordinates. Sum over all pairs. Multiplying a carry by a cell translates
+it and repeats it with the indicated sign and multiplicity. Thus addition
+and multiplication respect finite equality.
+
+\art{.79}{arithmetic}
+\note{In \((X+Y)(X-Y)\) the terms \(-XY\) and \(YX\) meet at \((1,1)\)
+and cancel, leaving \(X^2-Y^2\). The nonnegative version of the cell
+product occurs in \external{https://arxiv.org/pdf/1201.1820\#page=11}{Chunikhin, \S7}.}
+
+\smallprint{These notes accompany \papers{output/pdf/writing_one_third.pdf}{\emph{The Rest of the Number}}.
+AI helped derive and draft the proofs and write verification code. The arguments
+await independent review. Page 11 gives sources and reproduction details.}
+
+\newpage
+\heading{The signed digit rule}{What a remainder remembers}
+The \(-4\) above the second 3 was forced by two entries in the previous
+remainder. The entry at that height was \(-1\). Below it was \(+1\).
+Borrowing gave \(10(-1)-1=-11\), so the digit was \(-4\) and the
+next remainder \(+1\).
+
+Let \(R_d\) be the column of remainders after \(d\) steps, written
+as a polynomial in the upward shift \(Y\). Its coefficient of \(Y^i\)
+is the entry at height \(i\), which we write \(R_d(i)\).
+Start with \(R_0=1\).
+Write \(Q_d\) for the quotient column at \(x=-d\). For example,
+\(R_1=1-Y\), \(Q_2=3-4Y\) and \(R_2=1+Y+Y^2\). Each step is
+\[
+                (10-Y)R_{d-1}=3Q_d+R_d.                         \tag{1}
+\]
+Take the remainder of each coefficient in \(\{-1,0,1\}\), denoted
+by \(\rho\). Missing entries are zero. If \(a\) is the old remainder
+at row \(i\) and \(b\) the one immediately below, the load is
+\(10a-b\). Its remainder is \(\rho(a-b)\) because \(10a-a=9a\).
+\[
+           Q_d(i)=\frac{10a-b-\rho(a-b)}{3},\qquad
+           R_d(i)=\rho(a-b).                                     \tag{2}
+\]
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Digit \(Q_d(i)\) & \(b=-1\)&\(b=0\)&\(b=1\)\\\midrule
+\(a=1\)  & 4 & 3 & 3\\
+\(a=0\)  & 0 & 0 & 0\\
+\(a=-1\) & $-3$ & $-3$ & $-4$\\\bottomrule
+\end{tabular}
+\end{center}
+So \(a\) alone determines the sign and whether the square is empty.
+For a nonzero digit, \(b\) distinguishes magnitude 3 from 4.
+
+\topic{The exact finite check}
+Put \(G_D=\sum_{d=1}^D X^{-d}Q_d\). Since \(10-Y=X\), multiplying
+(1) by \(X^{-d}\) gives
+\[
+            3X^{-d}Q_d=X^{1-d}R_{d-1}-X^{-d}R_d .
+\]
+Successive remainders cancel in the sum, leaving
+\[
+                       1=3G_D+X^{-D}R_D.                         \tag{3}
+\]
+The remainder lives entirely in column \(-D\). Later steps append new
+quotient columns to its left. Equation (3) and this nesting specify the
+sense in which the display writes a third. No finite stopping point
+discards its remainder. A different choice of direction or representatives
+would require a separate comparison.
+
+For example, at three columns (3) becomes
+\(1=3G_3+X^{-3}(1-Y^3)\). These two boundary entries are visible
+in the multiplication check on page 13 of the paper.
+
+\newpage
+\heading{Pascal's triangle}{Why one blank becomes nine}
+For three steps the remainders in the paper read
+\(1,\ 1-Y,\ 1+Y+Y^2,\ 1-Y^3\). The middle two coefficients
+of \((1-Y)^3=1-3Y+3Y^2-Y^3\) disappear when we take remainders.
+This is the cancellation visible in the third column.
+
+\result{Classical pattern.} Apply (1) modulo three. Since \(10\equiv1\),
+\[
+          R_n\equiv(1-Y)^n\pmod3,\qquad
+          R_n(i)=\rho\!\left((-1)^i\binom ni\right).
+\]
+Column \(d\) of the answer takes its signs from \(R_{d-1}\).
+Hence its occupied cells come from row \(d-1\) of Pascal's triangle
+with the multiples of three removed. In the picture Pascal's rows
+stand vertically. The signs and magnitudes of the quotient follow
+from (2).
+
+\topic{The enlargement}
+Write \(n=3u+v\) with \(0\le v<3\). Then
+\[
+       (1-Y)^{3u+v}\equiv (1-Y^3)^u(1-Y)^v\pmod 3 .
+\]
+The first factor puts the old remainders three rows apart. The second
+uses offsets 0, 1 and 2 only, so the pieces occupy disjoint blocks.
+The following arrays have the orientation used in the paper.
+Across each block \(v\) runs from 2 on the left to 0 on the right.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+ R_u(i)=1 & R_u(i)=0 & R_u(i)=-1\\[3pt]
+ \begin{pmatrix} +1&0&0\\+1&-1&0\\+1&+1&+1\end{pmatrix}&
+ \begin{pmatrix} 0&0&0\\0&0&0\\0&0&0\end{pmatrix}&
+ \begin{pmatrix}-1&0&0\\-1&+1&0\\-1&-1&-1\end{pmatrix}
+\end{array}
+\]
+These are the \emph{signs} in the enlarged quotient. Each nonzero
+cell gives six nonzero cells. The first \(3^k\) columns contain
+\(6^k\) of them. At the same widths \(R_{3^k}=1-Y^{3^k}\) exactly,
+since the centred remainders are unique. The bottom row accounts for
+\(3^k/6^k=2^{-k}\) of the occupied squares.
+
+The boxed zero in the paper has \((x,y)=(-4,1)\).
+The first enlargement covers \(x=-12,\ldots,-10\) and \(y=3,\ldots,5\).
+The second covers \(x=-36,\ldots,-28\) and \(y=9,\ldots,17\).
+This gives the two dashed squares in the final figure.
+
+The change from \(-3\) to \(-4\) in the central copy is also
+predictable. At \(d=6,i=3\), the old entries are
+\(\rho(-\binom53)=-1\) and \(\rho(\binom52)=1\).
+Their row in the table on page 2 gives \(-4\).
+
+\smallprint{For the classical prime-modulus construction and its higher
+dimensional version see \reiter, \emph{Determining the Dimension of
+Fractals Generated by Pascal's Triangle}, Fibonacci Quarterly 31 (1993),
+112--120. The digit calculation here uses the signed decimal division.}
+
+\newpage
+\heading{Decimal input}{Why a tenth needs more than one cell}
+A unit one place left of unity fails a simple test. Ten copies carry
+to \(1+X^{-1}Y\). To cancel the extra term we can subtract a unit
+at \((-2,1)\) before multiplying. That leaves a new error at \((-2,2)\).
+A third term changes the sign again.
+\[
+ 10\big(X^{-1}-X^{-2}Y+X^{-3}Y^2\big)=1+X^{-3}Y^3.
+\]
+\art{.70}{endpoint}
+\note{Both ends of the product are shown. The rightmost digit is at
+unity. The other one lies three places left and three up.}
+
+With \(q=-X^{-1}Y\), a tenth with \(n\) terms is the finite
+\emph{cascade} \(L_n=X^{-1}\sum_{j=0}^{n-1}q^j\).
+The identity \((1-q)\sum_{j=0}^{n-1}q^j=1-q^n\) and the carry rule
+\(10X^{-1}=1-q\) give the exact endpoint \(10L_n=1-q^n\).
+This finite identity is the meaning of the expansion on page 4 of
+the paper. Writing \(1/T\) poses the division problem. It does not
+assert that ten has an inverse among finite grids.
+
+Reflecting across \(x=y\) gives the other choice. We call the chosen
+fractional axis the \emph{fraxis}. The two coordinate axes are the
+unity lines, where one exponent is zero.
+
+\topic{From a tenth to a decimal}
+For a hundredth use two copies of the expansion and retain rows
+\(0,\ldots,n-1\) of the raw product. Its row 2 coefficient is
+\(1+1+1=3\), from splitting two upward steps as \(2+0,1+1,0+2\).
+For decimal place \(m\), distributing \(i\) upward steps among \(m\)
+factors gives
+\[
+ c(m,i)=(-1)^i\binom{m-1+i}{i}\quad\text{at}\quad(x,y)=(-m-i,i).
+\]
+Each step contributes one minus sign. A finite entry takes the first
+\(K\) decimal digits and the first \(n\) rows of each such expansion.
+The input digit at \(m\) multiplies \(c(m,i)\).
+
+To display the result, take the input and both incoming carries at a
+cell together as \(v\). Send \(h=\lfloor(v+4)/10\rfloor\) to each
+neighbour and leave \(g=v-10h\), in the range \(-4,\ldots,5\).
+Work from \(m=K\) towards unity, starting with zero incoming carry.
+Higher rows cannot feed a lower one.
+
+\newpage
+\heading{Two routes to the same digits}{When does a zero stay zero?}
+At \((-4,1)\) the prefix \(0.333\) supplies \(3c(3,1)=-9\).
+With no carry from farther left the cell keeps \(+1\).
+For \(0.3333\), the next place supplies \(-12\) and sends \(-1\).
+Now the cell has \(-10\) and keeps zero. A truncated decimal can
+disagree with the quotient at a fixed cell.
+
+\result{Agreement theorem.} At every fixed \(m\ge1,\ i\ge0\), the digits
+obtained by entering \(K\) threes with \(n>i\) rows agree with column
+\(d=m+i\), row \(i\) of (2) for all sufficiently large \(K\).
+A sufficient condition is
+\[
+                  \binom{m+i}{i}\,10^{m+2}<10^K.                 \tag{4}
+\]
+
+\textit{Proof.} Write \(c=c(m,i)\). The two cells feeding this one
+have coefficients \(A=c(m+1,i)\) and \(B=c(m+1,i-1)\), with a missing
+row taken as zero. Pascal addition with the signs gives \(A+B=c\).
+Let \(h_K\) be the carry sent by the finite entry. Subtract the
+following fraction from that integer to measure the rounding error,
+\[
+        \sigma=\tfrac13 c(1-10^{m-1-K}),\qquad e=h_K-\sigma .
+\]
+Use the same definition at both feeding cells, with missing terms zero.
+The finite carry equation and the corresponding equation for \(\sigma\)
+have the same input,
+\[
+  10h_K=3c+h_{K,A}+h_{K,B}-g,\qquad
+  10\sigma=3c+\sigma_A+\sigma_B .
+\]
+Subtract to get \(10e=e_A+e_B-g\). At \(m=K+1\) both \(\sigma\)
+and the carry are zero. The interval \([-5/8,1/2]\) contains zero
+and is preserved at every step because
+\[
+  \frac{2(-5/8)-5}{10}=-\frac58,\qquad
+  \frac{2(1/2)+4}{10}=\frac12 .
+\]
+
+The only integer in \(c/3+[-5/8,1/2]\) is
+\(h=(c-\rho(c))/3\). The nearest excluded integer is at least
+\(1/24\) outside, and \(h\) is at least \(1/6\) inside.
+Under (4), the omitted share at the cell and at each feeder is at most
+\(\binom{m+i}{i}10^{m-K}/3<1/300\).
+Hence all three finite carries equal the indicated integers. Substitution
+in \(g=3c+h_A+h_B-10h\) gives
+\[
+                 g=\frac{10\rho(c)-\rho(A)-\rho(B)}3 .
+\]
+Here \(\rho(c)=R_{d-1}(i)\), \(\rho(B)=R_{d-1}(i-1)\) and
+\(\rho(A)=R_d(i)\). This is precisely (2). \(\square\)
+
+\note{For the 81-column picture, \(m+i\le81\) gives the coarse bound
+\(2^{81}10^{83}<10^{120}\). The numerical comparison used 120 decimal
+places and 81 rows.}
+
+\newpage
+\heading{Other inputs}{Changing the digits on the bottom row}
+These three finite calculations use the same axis, carry and digit range.
+Only the input changes. Each uses 60 decimal places and 27 cascade terms.
+\art{.97}{three-streams}
+\note{The window is \(-27\le x\le0,\ 0\le y\le26\). Circles mark unity.
+The second input repeats \(142857\). The third starts \(3.14159265\ldots\).}
+
+\topic{Where did the second 1 in pi go?}
+\art{.66}{pi-digits}
+The reversed digits on page 1 of the paper show the input order.
+Here the boxed 3 is at unity. Reading left after carrying gives
+\(1,4,2,-4,-1\). The 9 received no carry. It left
+\(-1\) and sent 1 both ways. The 5 to its right became 6, left \(-4\)
+and sent 1 both ways. So the 1 to its right became 2.
+
+\smallprint{\textbf{Observation.} With 1,961 fractional digits of \(\pi\),
+1,296,001 of the 1,440,000 sites \(1\le m\le1200,\ 0\le i<1200\)
+were occupied. These sites follow the diagonals on page 4.
+This finite count establishes no limiting frequency for \(\pi\).}
+
+\newpage
+\heading{A third direction}{A digit inside a hole}
+Suppose ten now sends a unit to three neighbours, \(10=X+Y+Z\).
+A borrow gives \(10-Y-Z\) a step to the left. In the fourth
+remainder the coefficient of \(YZ\) is
+\(4\cdot3=12\) before reducing \((1-Y-Z)^4\) modulo three. It
+therefore leaves zero. Its two neighbours below have coefficients
+\(-4,-4\), both leaving \(-1\). What does column five write?
+\[
+             10\cdot0-(-1)-(-1)=2=3\cdot1-1 .
+\]
+The digit at \((-5,1,1)\) is \(+1\). Two incoming units can now
+make a group of three with remainder \(-1\). A single unit could
+never do that on the plane.
+
+\art{.93}{third-cartesian}
+\note{Teal shows the classical multinomial pattern. Orange marks extra
+units. The upper ring marks unity and the lower ring marks the calculated
+digit. The sections show \(-27\le x\le0\). The complete cloud uses
+\(0\le s,i,j<27\) at \((x,y,z)=(-1-s-i-j,i,j)\).}
+
+\topic{A check by decimal entry}
+The raw load there is \(3\cdot12=36\). The incoming cells have
+coefficients \(20,-4,-4\) and send \(7,-1,-1\). Thus
+\(36+7-1-1=41\), leaving 1 after four carries. On either unity
+plane \(y=0\) or \(z=0\) one neighbour is absent and the two-dimensional
+calculation returns.
+
+\result{Finite checks.} The counts use \(0\le s,i,j<L\), with \(s=m-1\).
+The cube in these indices extends farther in \(x\).
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Side \(L\)&3&9&27&81\\\midrule
+Classical pattern&10&100&1,000&10,000\\
+Extra units&1&11&111&1,111\\
+All occupied&11&111&1,111&11,111\\\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\heading{Two directions of entry}{A digit that never settles}
+The decimal third settles at each fixed fractional cell. Does every
+calculation behave that way? Consider the two tenths from page 4.
+Each has a far end that moves away from unity. Multiplication can bring
+the two ends back to the same square.
+
+\art{.75}{reflection}
+\note{Three terms of each tenth. In the product the first two 1s meet
+at \((-1,-1)\). The two \(-1\)s meet there too. So do the two 1s at
+the far ends. The three contributions are all positive.}
+
+With \(n\) terms in each tenth, term \(r\) of the first sits at
+\((-1-r,r)\) and term \(t\) of the second at \((t,-1-t)\), numbering
+from zero. Their product lands at \((-1,-1)\) exactly when \(r=t\).
+So this cell receives \(n\) units. Every raw product lies on
+\(x+y=-2\), with no lower layer to carry into it. Six units give
+\(6=10-4\), which leaves \(-4\). The entire cycle reads
+\[
+\begin{array}{c|rrrrrrrrrr}
+ n&1&2&3&4&5&6&7&8&9&10\\\hline
+ \text{digit}&1&2&3&4&5&-4&-3&-2&-1&0
+\end{array}
+\]
+
+\result{Why the cycle persists.} More generally the cell \((k-1,-k-1)\)
+gets \((-1)^k(n-|k|)\) when \(n>|k|\), by counting pairs with
+\(t-r=k\). Adding ten terms leaves the digit fixed and changes the carry
+by \((-1)^k\). At the next layer the two adjacent changes cancel.
+For any fixed window, eventually all of its contributing cells on the
+lowest layer are in this overlap. Thus the phase \(n\bmod10\) fixes the
+eventual window, and a single digit at a known position on the lowest layer
+reveals that phase. We call the cycling digit a \emph{fuzzy digit}.
+
+\smallprint{The ten products above were checked with the C++ library.
+The proof is also given in Theorem~1 of \file{research/depth_state/PROOFS.md}.
+The product theory is in \file{research/manuscript/mdn_carry_dynamics.tex}.}
+
+\newpage
+\heading{The choice of a boundary}{How much is enough?}
+The paper uses three different ways of stopping a calculation. A column
+of direct division comes with its whole remainder. A finite decimal
+entry has a last input place and a last row in each cascade. In a
+cross-fraxis product, each factor has its own last term. Which of these
+boundaries can affect a digit that we want to read?
+
+\topic{Why four threes fix the boxed zero}
+For a decimal entry of \(K\) threes, keep at least two rows. Row zero
+contains only 3s and sends no carries. In row one, input place \(m\)
+puts \(-3m\) at \(x=-m-1\). Denote its outgoing carry by \(h_m\).
+With \(h_{K+1}=0\), the rule on page 4 gives
+\[
+             10h_m+g_m=-3m+h_{m+1},\qquad -4\le g_m\le5.
+\]
+All carries here are nonpositive. For \(m\ge4\), backward induction
+gives \(\lvert h_m\rvert\le m/2\). Indeed,
+\[
+        10\lvert h_m\rvert \le 3m+(m+1)/2+5\le 5m.
+\]
+If \(K\ge4\) then \(h_5\) is \(0,-1\) or \(-2\). Each of
+\(-12,-13,-14\) sends \(h_4=-1\). The boxed square thus receives
+\(-9-1=-10\), leaving \(g_3=0\). This proves the exact threshold.
+The general bound (4) is deliberately more generous.
+
+\topic{Why no fixed window suffices for the two tenths}
+Use \(q=-Y/X\), \(L_n\) as on page 4, and its reflection \(R_m\).
+Keep both endpoints. At arbitrary positive lengths,
+\[
+                 100L_nR_m=1-q^n-q^{-m}+q^{n-m}.
+\]
+For \(n=m\) the last term is unity. For \(n=m+1\) it is \(q\).
+In either sequence, the two input displays eventually agree with
+the same respective tenths inside any prescribed finite window.
+The displayed products differ even at unity.
+
+In particular, replacing \(q^n\) and \(q^{-n}\) separately by zero
+cannot preserve their product, which is exactly 1 at every depth.
+This is a constraint on arithmetic with infinite displays. Finite
+multiplication remains well defined throughout.
+
+\smallprint{These comparisons refer to the stated displays. At unequal
+lengths, moving a boundary one step is a change to the finite input.
+Rewriting the same input by carries preserves the entire finite number.}
+
+\newpage
+\heading{Binary carrying in three directions}{How to check a travelling front}
+Let \(A_n(p)\) be the number arriving at \(p=(x,y,z)\) on layer
+\(n=x+y+z\). Start with \(N\) at the origin. Missing entries are
+zero. With \(e_i\) the three positive coordinate steps, write
+\[
+ A_{n+1}(p)=\sum_{i=1}^3 \left\lfloor A_n(p-e_i)/2\right\rfloor,
+ \qquad M_n=\sum_{p}A_n(p).
+\]
+Here \(M_n\) counts arrivals before carrying. Each odd entry leaves
+a permanent 1. If \(D_n\) counts them, then
+\(M_{n+1}=\tfrac32(M_n-D_n)\).
+
+\topic{A finite check for eight}
+Each listed value applies to every permutation of its three
+coordinates. All unlisted positions are empty.
+\begin{center}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+Layer & Position and incoming count & \(M_n\) & \(D_n\)\\
+\midrule
+3 & \(300\mapsto1,\quad210\mapsto3,\quad111\mapsto6\)&27&9\\
+4 & \(310\mapsto1,\quad220\mapsto2,\quad211\mapsto5\)&27&9\\
+5 & \(320\mapsto1,\quad311\mapsto2,\quad221\mapsto5\)&27&9\\
+6 & \(411\mapsto1,\quad321\mapsto3,\quad222\mapsto6\)&27&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(210\) abbreviates \((2,1,0)\). The last row is the first
+translated by \((1,1,1)\). The recurrence commutes with translation,
+which proves repetition from layer 3 onwards. Any finite equivalent
+display of zeros and ones would force the same quotient at each cell
+by integer division, starting below the first affected layer. Its
+net carries would therefore have infinite support, a contradiction.
+
+\topic{A bound for twelve}
+Iterating the count equation from layer 11 gives
+\[
+ (2/3)^k M_{11+k}
+     =378-\sum_{j=0}^{k-1}(2/3)^jD_{11+j}\ \ge\ 378-324.
+\]
+Indeed \(D_{11+j}\le\binom{13+j}{2}=78+13j+\binom j2\).
+Summing these three terms with weights \((2/3)^j\) gives
+\(234+78+12=324\). Thus both lower and upper bounds grow as
+\((3/2)^k\). This is a statement about the moving front. Every
+processed site keeps its digit permanently.
+
+\smallprint{Run \texttt{python3 research/carry\_geometry/carries.py} for
+the finite counts and bounds. The proofs for all dimensions are in
+\file{research/manuscript/travelling_carry_fronts.tex}, Theorem 1.}
+
+\newpage
+\heading{Sources and verification}{What the comparisons establish}
+\result{Earlier work.} Alexander Chunikhin's
+\external{https://arxiv.org/abs/1201.1820}{\emph{Polymultisets, Multisuccessors,
+and Multidimensional Peano Arithmetics}} (2012), Propositions 7.1--7.2,
+multiplies cell entries and adds indices on the nonnegative domain.
+His \external{https://arxiv.org/abs/2507.21295}{\emph{Semantic Numeration
+Systems as Dynamical Systems}} (2025), p.~3, permits two recipients with
+unit rates. This includes the local nonnegative decimal carry.
+
+\sandpile{} (1989) give a directed sandpile. See also
+\external{https://arxiv.org/pdf/cond-mat/0006246\#page=3}{Tadi\'c and Priezzhev,
+equation (5)} for its binary rule. In coordinates \(x+y,x-y\), a
+right or up step advances one layer and changes displacement by one
+in opposite directions. \chips{} (2026) study the binary planar
+firing from a pile of \(2^n\) chips. Reiter is cited on page 3.
+No historical priority is claimed.
+
+\topic{The 2004 file and the boundary}
+Let \(A\) be the complete grid in the author's MDN1 file
+\papers{research/fraction_fractals/check_2004.py}{\emph{2004-07-24-2-Inv 3 by algorithm.txt}}. The paper shows
+\(-2\le x\le0,\ 0\le y\le1\). The companion save after forced carries
+differs at 72 positions. Carry both grids into \(-4,\ldots,5\), as on
+page 4, and they agree everywhere. This is polymorphism.
+
+\result{Finite check.} Comparing \(A\) and the quotient \(G_{16}\)
+from (3) in that digit range gives agreement throughout the first
+14 columns. To isolate the discrepancy, subtract first and carry the
+difference. The resulting display has the following entries in column
+\(x=-16\), listed from \(y=0\) to \(15\), and zeros everywhere else.
+\[
+       (-2,-1,0,0,0,-2,0,-1,0,-3,-2,-3,-3,-2,-3,-1).
+\]
+This edge term cannot be removed by carrying. In a nonzero finite
+multiple \((X+Y-10)H\), all coefficients on the lowest occupied
+diagonal \(x+y\) are divisible by ten, since only \(-10H\) reaches it.
+Here that entry is \(-2\). The cause of the edge term is uncertain.
+
+\topic{Reproducing the calculations}
+{\small
+Build as in \file{tests/README.md}. Use Python with NumPy, Matplotlib and mpmath.
+\begin{verbatim}
+python3 research/fraction_fractals/primer_independent_cube.py
+python3 research/fraction_fractals/make_primer_figures.py
+\end{verbatim}
+After carrying the C++ decimal input into \(-4,\ldots,5\), all 6,561 cells
+of the \(81\times81\) window matched the division. Tripling the answer and
+adding the remainder gave unity. The probes use Positive for decimal input
+and Neutral for integers. The \(\pi\) prefix agreed with 40 and 80 guard
+digits. The count uses \papers{research/fraction_fractals/typical.py}{\nolinkurl{typical.py}}.
+
+The independent 435- and 486-place sweeps agreed at all 531,441 sites in
+the largest cube. For proofs see \file{research/fraction_fractals/THIRDS_3D.md}
+and \file{research/fraction_fractals/PROOFS.md}.
+
+The \papers{research/manuscript/README.md}{build instructions} include the source files, the check of the two
+2004 grids and the commands for compiling both documents.\par}
+\end{document}

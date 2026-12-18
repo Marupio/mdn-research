@@ -1,0 +1,791 @@
+\documentclass[11pt]{article}
+\newcommand{\runningtitle}{The Rest of the Number}
+\input{research/manuscript/one_third_layout.tex}
+\hypersetup{pdftitle={The Rest of the Number: An Introduction to Multidimensional Numbers}}
+\linespread{1.055}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\newcommand{\board}[2][.97]{%
+  \begin{tikzpicture}[x=#1cm,y=#1cm,baseline=(current bounding box.center),
+    every node/.style={inner sep=0pt,font=\sffamily\bfseries\large}]
+  #2
+  \end{tikzpicture}}
+\newcommand{\cell}[3]{%
+  \ifnum#3>0\def\bg{mist}\def\fg{teal}\else
+    \ifnum#3<0\def\bg{clay}\def\fg{rust}\else\def\bg{white}\def\fg{slate}\fi\fi
+  \draw[fill=\bg,draw=line,line width=.45pt] (#1-.5,#2-.5) rectangle ++(1,1);
+  \ifnum#3=0\else\node[text=\fg] at (#1,#2) {\ifnum#3<-9\small\fi\(\boldsymbol{#3}\)};\fi}
+\newcommand{\origin}[2]{\cell{#1}{#2}{0}\draw[ink,line width=1.2pt] (#1,#2) circle[radius=4.4pt];}
+\newcommand{\corner}[3]{\board[1.12]{\cell{0}{1}{#1}\cell{1}{1}{0}\cell{2}{1}{0}
+    \cell{0}{0}{#2}\cell{1}{0}{#3}\origin{2}{0}}}
+\newcommand{\arrowline}[1]{\hspace{6pt}\board{\draw[-{Stealth[length=5pt]},slate,line width=.7pt]
+    (0,0)--(1.72,0) node[midway,above=4pt,font=\small\sffamily]{#1};}\hspace{6pt}}
+\newcommand{\panel}[1]{\par\addvspace{12pt}{\centering #1\par}\vspace{4pt}}
+% A four-by-four window of the three-column multiplication check.
+\newcommand{\checkgrid}[1]{\board[.84]{%
+  \foreach \x in {-3,-2,-1,0}{\foreach \y in {0,1,2,3}{\cell{\x}{\y}{0}}}
+  \origin{0}{0}#1}}
+% A six-by-six window around unity, used for the two fractional axes.
+\newcommand{\fraxisgrid}[1]{\board[.72]{%
+  \foreach \x in {-3,...,2}{\foreach \y in {-3,...,2}{\cell{\x}{\y}{0}}}
+  \origin{0}{0}#1}}
+\newcommand{\xcascade}{\cell{-1}{0}{1}\cell{-2}{1}{-1}\cell{-3}{2}{1}}
+\newcommand{\ycascade}{\cell{0}{-1}{1}\cell{1}{-2}{-1}\cell{2}{-3}{1}}
+\newcommand{\focuscell}[2]{\draw[ink,line width=1pt] (#1-.45,#2-.45) rectangle ++(.9,.9);}
+\begin{document}\thispagestyle{opening}
+\pdfbookmark[1]{The Rest of the Number}{title}
+\kicker{An introduction to multidimensional numbers}
+{\fontsize{33}{37}\selectfont\bfseries The Rest of the Number\par}
+{\large\itshape What happens when a carry has more than one place to go?\par}
+\vspace{5pt}
+
+More than twenty years ago, when I was an undergraduate, I carried a
+binder around with me. I filled it with ideas and bits of theories.
+What if a number system had an infinite base? What if there were
+\(720^\circ\) in a single rotation? What if electromagnetic waves were
+themselves waves in spacetime?
+
+And what if the digits of a single number, which we ordinarily write
+in a line, occupied a two-dimensional array, with carries going in
+both the \(x\) and \(y\) directions?
+
+It was that last question that took me on a rather long journey.
+One of the most remarkable things I came across along the way was
+the answer to \(1\div3\).
+
+\topic{First, I write my numbers backwards}
+On graph paper \(x\) increases to the right and \(y\) increases upwards.
+I wanted the carries to go in those directions. Ordinary decimal
+notation puts the higher places on the left, so I turned the writing
+around. Here, for example, is \(\pi\) rounded to ten decimal places.
+\panel{\begin{tabular}{@{}c@{\hspace{1.25cm}}c@{}}
+\labeltext{Ordinary notation} & \labeltext{Input along the \(x\)-axis}\\[4pt]
+{\Large \(3.1415926536\)} & {\Large \(6356295141.3\)}
+\end{tabular}}
+
+The 3 is at the origin, the \emph{unity} position. The 1 immediately
+to its left is the first fractional digit. This line specifies the
+input. What fills the rest of the graph paper?
+
+\topic{Where does the carry go?}
+In a multidimensional number (MDN), the whole grid represents one
+number. When ten units collect in a square, we can replace them with
+one unit on the right \emph{and} one above.
+\panel{\board{\cell{0}{0}{9}\cell{0}{1}{0}\cell{1}{1}{0}\cell{1}{0}{0}}
+\arrowline{add 1}
+\board{\cell{0}{0}{10}\cell{0}{1}{0}\cell{1}{1}{0}\cell{1}{0}{0}}
+\arrowline{carry}
+\board{\cell{0}{0}{0}\cell{0}{1}{1}\cell{1}{1}{0}\cell{1}{0}{1}}}
+
+If \(X\) means one step to the right and \(Y\) one step up, the
+last two drawings say
+\[
+                         10=X+Y.
+\]
+It takes two 1s to write ten. How many ways can we write one?
+
+\newpage
+\heading{The carry rule}{Three ways to write one}
+I can produce a rather odd-looking 1 just by subtracting nine from
+each side of \(10=X+Y\). I get \(1=-9+X+Y\). There's a negative
+digit in the middle of a perfectly good positive integer.
+
+I can do it again, this time replacing the 1 on the right with
+the whole arrangement, shifted one square to the right.
+\panel{\board[.9]{\cell{0}{0}{1}\focuscell{0}{0}}
+\arrowline{\(+X+Y-10\)}
+\board[.9]{\cell{0}{0}{-9}\cell{1}{0}{1}\cell{0}{1}{1}\cell{1}{1}{0}\focuscell{0}{0}}
+\arrowline{at \(X\)}
+\board[.9]{\cell{0}{0}{-9}\cell{1}{0}{-9}\cell{2}{0}{1}
+\cell{0}{1}{1}\cell{1}{1}{1}\cell{2}{1}{0}\focuscell{0}{0}}}
+\note{The outline marks unity. Each drawing represents one. In the
+last drawing, the rightmost 1 is already two steps from home.}
+
+We could put that last 1 as far to the right as we please. So much
+for judging the size of a number by the position of its leading digit.
+
+\topic{Polymorphism}
+I call a particular arrangement of digits a \emph{display}. Two finite
+displays represent the same number if a finite sequence of carries
+and reverse carries connects them. I call this freedom
+\emph{polymorphism}. We allow integer entries along the way, including
+negative ones. To negate a number, negate every entry.
+
+In base \(b\), with \(d\) dimensions, one carry removes \(b\) units
+from a cell and gives one to \emph{each} forward neighbour. In symbols,
+\[
+                     b=X_1+X_2+\cdots+X_d .
+\]
+With one direction this is ordinary positional arithmetic. We'll spend
+most of our time with two-dimensional numbers, or 2DNs.
+
+\topic{Which display shall we look at?}
+For decimal calculations I'll usually leave a digit in the range
+\(-4,-3,\ldots,5\). Split the total \(v\) at a square into a digit
+\(g\) to keep and a carry \(h\) to send to each neighbour.
+\[
+           v=10h+g,\qquad h=\left\lfloor\frac{v+4}{10}\right\rfloor .
+\]
+Thus \(6=10-4\) leaves \(-4\) and sends \(+1\)
+both ways. Likewise \(-7=-10+3\) leaves 3 and sends \(-1\) both ways.
+Work in order of increasing \(x+y\), so both incoming carries have
+arrived before we choose the digit. Choosing these ten digits is a
+convention. The exchange itself works in either direction.
+
+\smallprint{Related work includes \chunikhin's distribution operator,
+which allows several recipients. The binary forward move occurs in the
+directed sandpile of \sandpile{} and the planar chip-firing problem of
+\chips. See the \papers{output/pdf/writing_one_third_notes.pdf}{companion notes} for details.
+I developed the arithmetic and built both numerical engines. AI helped derive proofs,
+write this account and generate the figure code.}
+
+\newpage
+\heading{Arithmetic on the grid}{Which is bigger, right or up?}
+Put a 1 to the right of unity and a \(-1\) above it. The result is
+\(X-Y\). Reflect the drawing across \(x=y\) and the number
+changes sign. Have we turned a positive number into a negative one?
+
+Before deciding, I'd like to know what this number does.
+
+\topic{Multiply it by ten}
+Adding two grids means superimposing them and adding the entries in
+each square. For multiplication, a single term tells us what to do to
+the entire other grid. For example, \(3X^2Y\) makes three copies, all
+shifted two places right and one up. Add the contributions from every
+term. Equivalently, multiply the digits and add their coordinates.
+
+Ten makes two copies, one shifted right and the other up.
+\[
+       (X+Y)(X-Y)=X^2-XY+YX-Y^2=X^2-Y^2 .
+\]
+\art{.9}{arithmetic}
+\note{The two contributions at \((1,1)\) cancel. The remaining
+digits have moved twice as far apart.}
+
+The rule works with any of our finite displays. Multiply a carry by
+\(3X^2Y\), for instance, and all we've done is perform three carries
+two places right and one up. Changing the display of a factor changes
+the display of the product by carries too.
+
+\topic{A difficulty with measuring the result}
+Could \(X-Y\) simply be zero? Look at the first diagonal \(x+y\) on
+which we make any net carries, starting from an empty grid. It gets
+nothing from an earlier diagonal, so every change there is a multiple
+of ten. The two entries of \(X-Y\) are \(+1\) and \(-1\). We cannot
+make that display from zero.
+
+Now suppose we want a single real reading that adds like a number
+and treats the two directions alike. It must give \(X-Y\) and
+\(Y-X\) the same reading. They add to zero, so both readings must be
+zero. Already our instrument has missed a number.
+
+What should a measure of magnitude be able to tell us? I'll leave
+that question open. There is a much more immediate problem with our
+drawing of \(\pi\). Where, exactly, did I put the first tenth?
+
+\newpage
+\heading{A thought experiment}{How long is a tenth?}
+I first came across the answer by trial and error. Suppose we put a 1
+one place to the left of unity. I write this as \(1/X\), since a step
+to the right would take it straight back. To see if we have a tenth,
+multiply by ten.
+\[
+             (X+Y)\frac1X=1+\frac YX .
+\]
+The extra term \(Y/X\) is a 1 one step up and one step left.
+To cancel it, put a \(-1\) immediately to its left in the original
+drawing, at \(Y/X^2\). Two successive corrections give
+\[
+\begin{aligned}
+ (X+Y)\left(\frac1X-\frac{Y}{X^2}\right)
+        &=1-\frac{Y^2}{X^2},\\[4pt]
+ (X+Y)\left(\frac1X-\frac{Y}{X^2}+\frac{Y^2}{X^3}\right)
+        &=1+\frac{Y^3}{X^3}.
+\end{aligned}
+\]
+Each correction moves the error one step up and left and reverses
+its sign. Here is the calculation after six terms.
+\panel{\board[.65]{
+\foreach \x in {0,...,6}{\foreach \y in {0,...,6}{\cell{\x}{\y}{0}}}
+\foreach \x/\y/\v in {5/0/1,4/1/-1,3/2/1,2/3/-1,1/4/1,0/5/-1}{\cell{\x}{\y}{\v}}
+\origin{6}{0}}\arrowline{\(\times\,10\)}
+\board[.65]{\foreach \x in {0,...,6}{\foreach \y in {0,...,6}{\cell{\x}{\y}{0}}}
+\cell{6}{0}{1}\cell{0}{6}{-1}}}
+\topic{The same answer in one line}
+Call the base \(T\) for a moment. A tenth is the problem of finding
+\(1/T\). Write \(T=X+Y\), factor out \(X\), and use the geometric series
+\(1/(1+z)=1-z+z^2-\cdots\), with \(z=Y/X\).
+\[
+ \frac{1}{T}=\frac{1}{X+Y}=\frac{1}{X}\cdot\frac{1}{1+Y/X}
+ \quad\longrightarrow\quad
+ \frac{1}{X}\left(1-\frac YX+\frac{Y^2}{X^2}-\frac{Y^3}{X^3}+\cdots\right).
+\]
+The arrow means a formal expansion. Each power of \(z\) counts
+diagonal steps, so no numerical size for \(Y/X\) is needed. Multiplying
+the first \(n\) terms by ten gives exactly \(1-(-Y/X)^n\). The extra
+digit moves out of any fixed window as \(n\) grows.
+
+A single backward step has become an alternating diagonal of digits.
+I call the chosen fractional axis the \emph{fraxis}, and this diagonal
+the \emph{fraxis cascade}. Factoring out \(Y\) instead reflects the
+entire picture across \(x=y\).
+
+\newpage
+\heading{Entering a decimal}{What became of the digits of \texorpdfstring{\(\pi\)}{pi}?}
+One ordinary decimal place has filled a diagonal. For the next place
+we need a hundredth. Multiply two tenths, both entered along \(X\).
+Before carrying, the start of their product reads
+\[
+ \left(\frac1X-\frac{Y}{X^2}+\frac{Y^2}{X^3}-\cdots\right)^2
+ =\frac1{X^2}-\frac{2Y}{X^3}+\frac{3Y^2}{X^4}-\frac{4Y^3}{X^5}+\cdots .
+\]
+The 3 counts the ways of going up two rows. We can take both upward
+steps from the first factor, one from each, or both from the second.
+Only those three pairs can contribute, however far we extend the tenths.
+
+A tenth lies on \(x+y=-1\), a hundredth on \(x+y=-2\), and so on.
+On the \(m\)th diagonal we put \(m\) tenths multiplied together,
+scaled by the \(m\)th input digit. Add all the diagonals, include the
+integer part and carry towards the origin and beyond.
+
+\topic{The first few places of \(\pi\)}
+\art{.84}{pi-digits}
+\note{A window into the result of entering 60 decimal places and keeping
+27 rows of each cascade. The box marks unity. Empty squares are zero.}
+
+Read left from the boxed 3. I recognise the 1 and the 4, but where
+I wrote the next 1 there is a 2. The 9 in \(3.14159\ldots\) left
+\(-1\) and carried into the 5. The 5 became 6, left \(-4\), and
+carried into the 1. Both carries also went upstairs.
+
+In calculating a hundredth I made a choice almost without thinking.
+Both tenths climbed in the same direction. What if I reflected one
+of them?
+
+\newpage
+\heading{Two fractional axes}{A tenth times a tenth}
+Take \(n\) terms of the tenth along \(X\) and call that display
+\(L_n\). Its reflection is \(R_n\). Here they are at \(n=3\).
+The ring marks unity. The box marks the last digit written.
+\panel{\begin{tabular}{@{}c@{\hspace{30pt}}c@{}}
+\labeltext{\(X\) fraxis} & \labeltext{\(Y\) fraxis}\\[4pt]
+\fraxisgrid{\xcascade\focuscell{-3}{2}}&
+\fraxisgrid{\ycascade\focuscell{2}{-3}}
+\end{tabular}}
+
+The first pair of 1s contributes a 1 to \((-1,-1)\), one square
+left and one down from unity. The two \(-1\)s also contribute a 1
+to that square. As for the boxed digits, they are about as far apart
+as we could put them in these pictures. Add their coordinates.
+\[
+                        (-3,2)+(2,-3)=(-1,-1).
+\]
+They've landed on the very same square.
+
+\topic{All nine products}
+\noindent\begin{minipage}[c]{.48\linewidth}
+\centering
+\board[.82]{%
+\foreach \x in {-3,...,1}{\foreach \y in {-3,...,1}{\cell{\x}{\y}{0}}}
+\cell{-3}{1}{1}\cell{-2}{0}{-2}\cell{-1}{-1}{3}\cell{0}{-2}{-2}\cell{1}{-3}{1}
+\origin{0}{0}\focuscell{-1}{-1}}
+\end{minipage}\hfill
+\begin{minipage}[c]{.5\linewidth}
+\setlength{\parskip}{7pt}
+The six unmatched pairs land on either side. Reading down the
+diagonal we get \(1,-2,3,-2,1\).
+
+Add a fourth term to each tenth and we add another 1 to the boxed
+square. The fifth terms will meet there too.
+\end{minipage}
+
+In general the \(r\)th pair, counting from zero, has signs
+\((-1)^r\) and \((-1)^r\). Their product is always positive, and
+\[
+                     (-1-r,r)+(r,-1-r)=(-1,-1).
+\]
+With \(n\) terms on each side, exactly \(n\) pairs meet there.
+In the hundredth on the previous page we could finish counting.
+Here we can always reach farther out and find one more pair.
+
+I call \(L_nR_n\) a \emph{cross-fraxis product}. So far we've only
+had to add up the contributions. What happens when we carry?
+
+\newpage
+\heading{A cross-fraxis product}{The digit that never settles}
+At five terms the square holds 5. At six it would hold 6, so we
+carry. Every pairwise product lies on the diagonal \(x+y=-2\).
+There is nothing on an earlier diagonal to carry into our square.
+Its final digit is simply what's left of \(n\) after carrying tens.
+
+\panel{\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+Terms per tenth & 1&2&3&4&5&6&7&8&9&10\\
+\midrule
+At \((-1,-1)\) & \(1\)&\(2\)&\(3\)&\(4\)&\(5\)&\(\textcolor{rust}{-4}\)&
+\(\textcolor{rust}{-3}\)&\(\textcolor{rust}{-2}\)&\(\textcolor{rust}{-1}\)&\(0\)\\
+\bottomrule
+\end{tabular}}
+
+At eleven we are back to 1. I call this a \emph{fuzzy digit}.
+The arithmetic is exact. Every digit in either factor eventually
+settles as we extend it. This one digit of their product goes round
+and round forever.
+
+\topic{Can the far ends really matter?}
+There is a way of seeing the difficulty without choosing any digit
+range at all. Put \(q=-Y/X\). Ten times either finite tenth gave
+us unity and one extra digit. For the two directions those equations
+are
+\[
+                    10L_n=1-q^n,\qquad 10R_n=1-q^{-n}.
+\]
+The two extra digits recede in opposite directions. Keep them in
+the multiplication.
+\[
+              100L_nR_n=(1-q^n)(1-q^{-n})=2-q^n-q^{-n}.
+\]
+\panel{\board[.75]{%
+\foreach \x in {-3,...,3}{\foreach \y in {-3,...,3}{\cell{\x}{\y}{0}}}
+\cell{-3}{3}{1}\cell{0}{0}{2}\cell{3}{-3}{1}\focuscell{0}{0}}
+\hspace{18pt}\begin{minipage}[c]{.47\linewidth}
+\setlength{\parskip}{7pt}
+\labeltext{One hundred times the product at \(n=3\)}
+
+One unit at the origin came from multiplying the two units at the
+origin. The other came from multiplying the two far ends.
+\[
+                          q^n q^{-n}=1.
+\]
+\end{minipage}}
+
+Had we discarded the distant digits in each factor first, we'd have
+found just one unit here. The 2 belongs to the displayed product,
+along with the two distant terms. It would be just as easy to make
+the same mistake again by keeping only the 2.
+
+What, then, is a \emph{cross-fraxis number}? If we intend to multiply
+by it again, how much of the way we made it must we remember?
+
+\newpage
+\heading{A third direction}{What shape is a tenth?}
+Suppose we could lift a digit off the graph paper. Give it a third
+direction in which to carry, \(Z\). The paper we started with is now
+the plane \(z=0\), one of three \emph{unity planes} in a
+three-dimensional number, or 3DN.
+
+Ten has acquired a third neighbour. We can still try the same trick
+with a tenth. Choose \(X\) as the fraxis and expand in powers of
+\((Y+Z)/X\).
+\[
+ \frac1{X+Y+Z}
+ \ \longrightarrow\
+ \frac1X-\frac{Y+Z}{X^2}+\frac{Y^2+2YZ+Z^2}{X^3}
+          -\frac{(Y+Z)^3}{X^4}+\cdots .
+\]
+Read across these four slices, one for each step back along \(X\).
+Within a slice, \(y\) increases to the right and \(z\) upwards.
+\panel{\begin{tabular}{@{}cccc@{}}
+\labeltext{\(x=-1\)}&\labeltext{\(x=-2\)}&\labeltext{\(x=-3\)}&\labeltext{\(x=-4\)}\\[5pt]
+\board[.79]{\foreach \y in {0,...,3}{\foreach \z in {0,...,3}{\cell{\y}{\z}{0}}}
+\cell{0}{0}{1}}&
+\board[.79]{\foreach \y in {0,...,3}{\foreach \z in {0,...,3}{\cell{\y}{\z}{0}}}
+\cell{0}{1}{-1}\cell{1}{0}{-1}}&
+\board[.79]{\foreach \y in {0,...,3}{\foreach \z in {0,...,3}{\cell{\y}{\z}{0}}}
+\cell{0}{2}{1}\cell{1}{1}{2}\cell{2}{0}{1}\focuscell{1}{1}}&
+\board[.79]{\foreach \y in {0,...,3}{\foreach \z in {0,...,3}{\cell{\y}{\z}{0}}}
+\cell{0}{3}{-1}\cell{1}{2}{-3}\cell{2}{1}{-3}\cell{3}{0}{-1}}
+\end{tabular}}
+\note{The first four terms before carrying. The lower left corner
+of each slice is on the \(X\)-axis. The boxed 2 lies at \((-3,1,1)\).}
+
+Follow the bottom rows. There is our old \(1,-1,1,-1\) cascade,
+moving one place right with each slice. Follow the left edges and
+there it is again, climbing upwards. Neither view includes the 2.
+
+That digit counts \(YZ\) and \(ZY\). Between the two familiar
+cascades lies a whole signed Pascal triangle, spread across the
+plane \(x+y+z=-1\). Farther out, its coefficients will need carrying.
+
+\topic{Beyond three dimensions}
+For a fraxis \(X_i\) the term with \(k\) sideways steps is
+\[
+                 \frac{(-1)^k}{X_i^{k+1}}
+                    \left(\sum_{j\ne i}X_j\right)^k .
+\]
+Every additional direction gives those steps another way to reach
+the same cell. It made me wonder how much of the behaviour we
+associate with fractions could turn up in an ordinary whole number.
+
+\newpage
+\heading{Binary carrying}{How many digits are there in eight?}
+In one dimension, eight in binary takes four places. In three
+dimensions, I can write four in finitely many binary digits. I can
+write another four. When I add them, I run out of paper.
+
+Here I'll use digits 0 and 1. A pair at any cell sends a unit along
+each of the three axes, so \(2=X+Y+Z\). Start with eight at unity.
+The four pairs give 4 to each of the three neighbours. Each 4 in
+turn sends 2 in each direction. On the second layer we have
+\[
+            2X^2+2Y^2+2Z^2+4XY+4XZ+4YZ.
+\]
+The layer number is \(x+y+z\). All these entries are even. On the
+next layer the three mixed terms each send 2 to the same place,
+\(XYZ\). Look for the 6 in the first picture.
+
+\topic{Four successive slices through the corner of the grid}
+% Each row runs from the x side to the y side of a layer, top at the z axis.
+\newcommand{\front}[2]{%
+\begin{tikzpicture}[x=.56cm,y=.56cm,baseline=(current bounding box.center)]
+  \path[use as bounding box] (-3.5,-5.85) rectangle (3.5,1.15);
+  \node[font=\sffamily\small\bfseries,text=teal] at (0,.78) {Layer #1};
+  \foreach \row [count=\j from 0] in {#2}{
+    \foreach \v [count=\k from 0] in \row{
+      \coordinate (p) at (\k-.5*\j,-.866*\j);
+      \ifnum\v=0 \fill[line] (p) circle[radius=1.4pt];
+      \else
+        \ifnum\v=6\def\fillc{rust}\def\fontc{white}\else
+        \ifnum\v>2\def\fillc{teal}\def\fontc{white}\else
+        \def\fillc{mist}\def\fontc{ink}\fi\fi
+        \fill[\fillc] (p) circle[radius=7pt];
+        \node[font=\small\sffamily\bfseries,text=\fontc] at (p) {\v};
+      \fi
+    }}
+\end{tikzpicture}}
+\panel{\front{3}{{1},{3,3},{3,6,3},{1,3,3,1}}\hfill
+\front{4}{{0},{1,1},{2,5,2},{1,5,5,1},{0,1,2,1,0}}\hfill
+\front{5}{{0},{0,0},{1,2,1},{1,5,5,1},{0,2,5,2,0},{0,0,1,1,0,0}}\hfill
+\front{6}{{0},{0,0},{0,1,0},{0,3,3,0},{0,3,6,3,0},{0,1,3,3,1,0},{0,0,0,0,0,0,0}}}
+\note{Each triangle shows the entire incoming pattern, or \emph{front},
+before that layer carries. The corners point along the three axes.
+Pale dots are empty sites. The highlighted 6 moves from \((1,1,1)\)
+to \((2,2,2)\).}
+
+Nine entries on layer 3 are odd. Each leaves a permanent 1.
+The remaining 18 units form nine pairs, sending 27 units to layer 4.
+At \((2,1,1)\), for instance, the 6 sends 3 and two neighbouring
+3s send 1 apiece. That gives one of the 5s in the second picture.
+
+\topic{The entire pattern has come back}
+Compare layers 3 and 6. Every occupied site has moved one step along
+\emph{each} axis. The carry rule is the same there. Three layers later
+the front must return again, another step along the diagonal.
+
+Every three layers write 27 more permanent 1s. At any finite stopping
+point, the digits already laid down \emph{together with} the moving
+front are still exactly eight.
+
+With the product of two tenths I could put my finger on the very
+square that would never settle. Try that with eight. Wherever I put
+my finger, the front goes by and leaves a finished digit behind.
+
+\newpage
+\heading{Travelling fronts}{Why twelve keeps growing}
+Here are the amounts arriving on successive layers, before we
+carry. I've changed only the number I put at the origin.
+\panel{\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Layer &0&1&2&3&4&5&6&7&\(\cdots\)&11\\
+\midrule
+Seven  &7&9&9&9&3&0&0&0&\(\cdots\)&0\\
+Eight  &8&12&18&27&27&27&27&27&\(\cdots\)&27\\
+Twelve &12&18&27&36&48&72&90&111&\(\cdots\)&378\\
+\bottomrule
+\end{tabular}}
+
+Seven grows at first too. We need a better reason to believe that
+twelve will go on growing.
+
+\topic{How many units can the grid keep?}
+On layer 11 there are only \(\binom{13}{2}=78\) cells, each able
+to keep a single 1. Layer 12 has 91 cells, layer 13 has 105, and
+so on. But a pair of units which goes forward becomes three.
+A unit kept one layer later accounts for only \(2/3\) of a unit
+in today's count.
+
+Even if every cell from layer 11 onwards kept a 1, the total
+it would take to fill them all, in layer-11 units, would be
+\[
+  78+\frac23\cdot91+\left(\frac23\right)^2\!105+\cdots
+       =\sum_{j=0}^{\infty}\binom{13+j}{2}\left(\frac23\right)^j=324 .
+\]
+Twelve delivers 378. That leaves at least \(378-324=54\) units'
+worth to keep travelling. After another \(k\) layers at least
+\(54(3/2)^k\) units must arrive. The front grows exponentially.
+
+\topic{The view from higher dimensions}
+\panel{\begin{tabular}{@{}lccc@{}}
+\toprule
+Binary directions & Stops & Travels periodically & Grows exponentially\\
+\midrule
+1 or 2 & All & --- & ---\\
+3 & \(0\)--\(7\)&\(8\)--\(11\)&\(12\) and up\\
+4 & \(0\)--\(3\)&\(4\)--\(7\)&\(8\) and up\\
+5 or more & \(0\)--\(3\)&---&\(4\) and up\\
+\bottomrule
+\end{tabular}}
+
+All these calculations start with a single nonnegative integer at
+unity. In three dimensions 8 through 11 give each neighbour either
+4 or 5. Both contain two pairs, so by layer 2 the four fronts agree.
+
+\smallprint{The classification is from \papers{output/pdf/travelling_carry_fronts.pdf}{\emph{Travelling fronts in multidimensional binary carrying}}, Theorem 1, a separate draft.
+The choice of base matters. With ten units spent and only three
+sent, every finite nonnegative decimal pile in three directions stops.}
+
+\newpage
+\heading{A few awkward questions}{What can we leave out?}
+I'd like to come back to the graph paper. After watching eight
+march off into the distance it would be tempting to change to a
+more convenient base. On a line I can change from base ten to base
+a hundred simply by grouping digits in pairs. What would happen if
+I paired up the steps on the grid?
+
+\topic{Can we change the base?}
+One step of the decimal carry is \(X+Y\). Two steps give
+\[
+                       100=(X+Y)^2=X^2+2XY+Y^2.
+\]
+\panel{\begin{tabular}{@{}c@{\hspace{2.6em}}c@{}}
+\labeltext{Two decimal steps}&\labeltext{Keeping only the axes}\\[5pt]
+\board[1]{\foreach \x in {0,1,2}{\foreach \y in {0,1,2}{\cell{\x}{\y}{0}}}
+\cell{0}{2}{1}\cell{1}{1}{2}\cell{2}{0}{1}\focuscell{1}{1}\origin{0}{0}}&
+\board[1]{\foreach \x in {0,1,2}{\foreach \y in {0,1,2}{\cell{\x}{\y}{0}}}
+\cell{0}{2}{1}\cell{2}{0}{1}\focuscell{1}{1}\origin{0}{0}}
+\end{tabular}}
+
+A base-hundred carry with steps \(X^2,Y^2\) would give the picture
+on the right. Where do we put the two journeys that turned a corner?
+Dropping them loses \(2XY\). Read in the original decimal grid, the
+two drawings agree along both axes and represent different numbers.
+
+\topic{Do those extra digits ever make a difference?}
+Multiply both drawings by \(X^{-1}Y^{-1}\). The square in dispute
+moves to unity. The two answers now differ by the ordinary integer
+two. A conversion has to say which distinctions, and which operations,
+it will preserve.
+
+\topic{When have we finished writing a number?}
+With eight, we can finish any given square, though we can never
+finish the whole display in binary digits. With the cross-fraxis
+product we can keep extending both factors and still fail to finish
+even one particular square. Calling both calculations infinite tells
+us surprisingly little about either of them.
+
+There is one infinite calculation I knew long before I owned that
+binder. I knew every single digit of the answer.
+
+\[
+                             1\div3=0.333333\ldots
+\]
+Or at least I knew what to write along one line.
+
+\newpage
+\heading{Back to July 2004}{Where did the threes go?}
+I still have a file dated 24 July 2004 from a program I wrote to
+divide one by three. Here is the corner nearest unity. The first two
+digits, reading left from the ring, are 4 and \(-7\).
+
+\panel{\corner{-3}{-7}{4}\arrowline{carry \(-1\)}\corner{-4}{3}{3}}
+\note{Writing \(-7=3-10\) sends \(-1\) both ways. The 4 becomes 3
+and the \(-3\) becomes \(-4\).}
+
+Another saved version of that calculation differs in 72 squares.
+Carry the two displays into the same digit range and every one of
+those differences disappears. The threes are where I expected them.
+It's the \(-4\) above them I'd like to explain.
+
+\topic{One way in is through the decimal point}
+The first 3 contributes three tenths, the next contributes three
+hundredths, and so on. We already know how those diagonals begin.
+Here are the first two rows from six decimal places.
+\panel{\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+\(x\)&\(-7\)&\(-6\)&\(-5\)&\(-4\)&\(-3\)&\(-2\)&\(-1\)\\
+\midrule
+\(y=1\), before &\(-18\)&\(-15\)&\(-12\)&\(-9\)&\(-6\)&\(-3\)&0\\
+\(y=1\), after  &2&3&\(-4\)&0&3&\(\boldsymbol{-4}\)&0\\
+\(y=0\), both &0&3&3&3&3&3&3\\
+\bottomrule
+\end{tabular}}
+The \(m\)th place contributes \(-3m\) one row up. A carry arrives
+from the left at the \(-3\), leaving the \(-4\) we saw in the file.
+Higher rows can receive carries from here, but they cannot send
+anything back down.
+
+\topic{How many threes are enough?}
+Stop at \(0.333\) and the \(-9\) at \((-4,1)\) leaves \(+1\).
+Enter one more 3 and the new \(-12\) sends a \(-1\) into the
+\(-9\). The square now holds zero. How do we know that another
+thousand threes won't change it again?
+
+I'd like to divide directly. Then we can write down a column once
+and know we're finished with it.
+
+\smallprint{The two saved grids are equivalent. Subtracting a fresh
+16-column division from the old calculation and carrying leaves a
+discrepancy confined to the far edge. The companion notes give the
+exact entries and the proof of eventual agreement for decimal input.}
+
+\newpage
+\heading{Long division}{What happens to the remainder?}
+Our very first attempt at a tenth gave us a way to borrow.
+\[
+           \frac{10}{X}=1+\frac YX
+          \qquad\Longrightarrow\qquad 1=\frac{10-Y}{X}.
+\]
+The right side is a 10 one place left of unity with a \(-1\) above it.
+For a whole column \(R\), the same identity reads \(R=(10R-YR)/X\).
+Take ten copies, subtract one copy shifted up, and move the result left.
+
+\topic{Divide one by three}
+On a line, \(10=3\times3+1\) repeats forever. On the grid we get
+\[
+                      10-Y=3\times3+(1-Y).
+\]
+The quotient digit is 3. The remainder is the column \(1-Y\).
+At each height we take the nearest multiple of three, leaving \(-1\),
+0 or \(+1\). The next column is
+\[
+ (10-Y)(1-Y)=10-11Y+Y^2=3(3-4Y)+(1+Y+Y^2).
+\]
+The upper entry contributes \(-10\) and the one below contributes
+\(-1\). Since \(-11=3\times(-4)+1\), the second column is \(3-4Y\).
+There is the \(-4\) from my old file.
+
+The three remaining 1s give \((10-Y)(1+Y+Y^2)=10+9Y+9Y^2-Y^3\).
+Both nines divide exactly.
+\panel{\board[.81]{\cell{0}{3}{-1}\cell{0}{2}{9}\cell{0}{1}{9}\cell{0}{0}{10}}
+\hspace{12pt}\(=\quad3\times\)\hspace{12pt}
+\board[.81]{\cell{0}{3}{0}\cell{0}{2}{3}\cell{0}{1}{3}\cell{0}{0}{3}}
+\hspace{12pt}\(+\)\hspace{12pt}
+\board[.81]{\cell{0}{3}{-1}\cell{0}{2}{0}\cell{0}{1}{0}\cell{0}{0}{1}}}
+
+After three steps the remainder is \(1-Y^3\), three places left of unity. Three times the
+quotient plus this remainder must restore unity.
+\panel{\(3\times\)\hspace{5pt}
+\checkgrid{\foreach \y in {0,1,2}{\cell{-3}{\y}{3}}
+\cell{-2}{1}{-4}\cell{-2}{0}{3}\cell{-1}{0}{3}}
+\hspace{7pt}\(+\)\hspace{7pt}
+\checkgrid{\cell{-3}{3}{-1}\cell{-3}{0}{1}}
+\arrowline{carry}
+\checkgrid{\cell{0}{0}{1}}}
+
+
+\newpage
+\heading{The first gap}{How can a zero do any work?}\label{firstgap}
+Each step writes a new column and moves the entire remainder one
+place farther left. The digits already written stay put. Even in an
+endless division, any particular column is finished in finitely many steps.
+
+For the fourth column we have \((10-Y)(1-Y^3)=10-Y-10Y^3+Y^4\).
+This time the answer shows the zeros explicitly.
+\panel{%
+\board[.81]{\cell{0}{4}{0}\cell{0}{3}{-1}\cell{0}{2}{0}\cell{0}{1}{0}\cell{0}{0}{1}}
+\arrowline{borrow}
+\board[.81]{\cell{0}{4}{1}\cell{0}{3}{-10}\cell{0}{2}{0}\cell{0}{1}{-1}\cell{0}{0}{10}
+\node at (0,2) {\(0\)};}
+\hspace{12pt}\(=\quad3\times\)\hspace{12pt}
+\board[.81]{\cell{0}{4}{0}\cell{0}{3}{-3}\cell{0}{2}{0}\cell{0}{1}{0}\cell{0}{0}{3}
+\foreach \y in {1,2,4}{\node at (0,\y) {\(0\)};}\draw[ink,thick] (-.44,.56) rectangle (.44,1.44);}
+\hspace{12pt}\(+\)\hspace{12pt}
+\board[.81]{\cell{0}{4}{1}\cell{0}{3}{-1}\cell{0}{2}{0}\cell{0}{1}{-1}\cell{0}{0}{1}
+\node at (0,2) {\(0\)};}}
+
+The boxed zero is just above the fourth 3. There was a \(-1\) to
+divide there. All of it went into the remainder. It will help write
+the \(-4\) one column farther left.
+
+\topic{Five more steps}
+\noindent\begin{minipage}[c]{.55\linewidth}
+\includegraphics[width=\linewidth]{division-9}
+\end{minipage}\hfill
+\begin{minipage}[c]{.42\linewidth}
+\setlength{\parskip}{7pt}\raggedright
+Here are the first nine columns. The two boxes mark the zero we just
+found and a \(-4\) higher up. The fine lines separate digits. The
+heavier ones divide the picture into squares three places wide.
+
+The first three columns made a little triangle of six digits. There
+are now six such triangles. In the middle one the signs have reversed.
+
+The boxed zero is permanent. Even by decimal entry, four threes
+are enough to fix that square for good. The companion notes show
+why. My old file gives all nine of these columns after carrying.
+\end{minipage}
+
+The lower left corner of the middle triangle holds the boxed \(-4\).
+Reversing the 3 in the corresponding corner of the first triangle would
+give \(-3\). But here a \(-10\) meets an extra \(-1\) from below.
+Once again \(-11=3\times(-4)+1\). The positions and signs follow a
+pattern. The exact digits also record where the triangles touch.
+
+\newpage
+\heading{The reason it repeats}{What is left after nine steps?}
+Each step multiplies by \(10-Y\) and takes remainders modulo three.
+Since \(10-1=9\), we can use \(1-Y\) instead. We can also wait until
+the end to drop multiples of three. They stay multiples of three
+throughout the calculation.
+\[
+                     (1-Y)^3=1-3Y+3Y^2-Y^3.
+\]
+Both middle terms are multiples of three. Here are the successive
+remainders, with \(-2\) replaced by \(+1\) since \(-2=-3+1\).
+\panel{\board[.77]{\cell{0}{0}{1}}
+\arrowline{after 1}\board[.77]{\cell{0}{1}{-1}\cell{0}{0}{1}}
+\arrowline{after 2}\board[.77]{\cell{0}{2}{1}\cell{0}{1}{1}\cell{0}{0}{1}}
+\arrowline{after 3}\board[.77]{\cell{0}{3}{-1}\cell{0}{2}{0}\cell{0}{1}{0}\cell{0}{0}{1}}}
+
+After three steps we have the same pair as after one, spaced three
+rows apart. Now replace \(Y\) by \(Y^3\) in the very same calculation.
+Three groups of three steps leave \(1-Y^9\).
+
+\panel{\board[.55]{\cell{0}{0}{1}}
+\arrowline{after 3}\board[.55]{\cell{0}{3}{-1}\cell{0}{2}{0}\cell{0}{1}{0}\cell{0}{0}{1}}
+\arrowline{after 6}\board[.55]{\foreach \y in {1,2,4,5}{\cell{0}{\y}{0}}
+\foreach \y in {0,3,6}{\cell{0}{\y}{1}}}
+\arrowline{after 9}\board[.55]{\foreach \y in {1,...,8}{\cell{0}{\y}{0}}
+\cell{0}{9}{-1}\cell{0}{0}{1}}}
+
+Why does the quotient inherit the gaps? A zero in the remainder
+receives at most a single unit from below, so its quotient digit is zero.
+A 1 gets 9, 10 or 11 and writes 3, 3 or 4. A \(-1\) writes the
+opposite signs.
+
+With the units three rows apart, the next three columns have room
+for a little six-digit triangle from each unit. A missing unit leaves
+a whole three-by-three square empty.
+
+\smallprint{Reverse the signs in every other row of the remainders and
+the rule adds neighbours, discarding multiples of three. This is Pascal's
+triangle modulo three, a classical pattern studied by \reiter{} (1993).
+The companion notes give the signed digit proof, pending independent review.}
+
+\newpage
+\heading{One divided by three}{The rest of the number}
+The boxed zero on page~\pageref{firstgap} becomes a \(3\times3\) gap at 27 columns and
+a \(9\times9\) gap at 81. Both are outlined below. Triple the width
+and the pattern of occupied squares repeats six times.
+\par\medskip
+{\centering
+\begin{tikzpicture}
+\node[inner sep=0pt,anchor=south west] at (0,0)
+    {\includegraphics[width=.965\linewidth]{division-81}};
+\node[inner sep=0pt,anchor=north east,align=right,text=ink] at (15.05,15.30)
+    {\sffamily\bfseries The first 81 columns\\[3pt]\small\sffamily 1,296 nonzero digits};
+\node[inner sep=0pt,anchor=north east] at (15.05,13.7)
+    {\includegraphics[width=4.1cm]{division-27}};
+\node[inner sep=0pt,anchor=north east,text=slate] at (15.05,9.43)
+    {\small\sffamily 27 columns\quad 216 digits};
+\end{tikzpicture}\par}
+\note{Teal marks positive digits and rust marks negative ones. White
+squares are zero. The ring marks unity. The remainder is \(X^{-81}(1-Y^{81})\).}
+
+\vfill
+Read left from the ring. There is the familiar \(0.333\ldots\)
+Of the 1,296 nonzero digits in this picture, I knew 81. That's one
+in sixteen. Triple the width again and it will be one in thirty-two.
+
+{\large\emph{All this time we were reading the bottom edge of a fractal.}\par}
+\end{document}
