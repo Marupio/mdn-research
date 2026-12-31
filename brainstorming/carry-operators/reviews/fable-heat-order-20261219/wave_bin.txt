@@ -1,0 +1,14 @@
+
+binary: first failed degree 4; predicts factor 4 per halving
+  M=8^4  cos-wave error -7.059007e-03  ratio     -      mean layer time 0.7395077  change    -
+  M=8^5  cos-wave error -1.711877e-03  ratio    4.124   mean layer time 0.7110714  change -2.84e-02
+  M=8^6  cos-wave error -4.256756e-04  ratio    4.022   mean layer time 0.7066679  change -4.40e-03
+  M=8^7  cos-wave error -1.063621e-04  ratio    4.002   mean layer time 0.7064865  change -1.81e-04
+  M=8^8  cos-wave error -2.660459e-05  ratio    3.998   mean layer time 0.7059576  change -5.29e-04
+
+ftcs16: first failed degree 6; predicts factor 16 per halving
+  M=8^4  cos-wave error +1.071600e-01  ratio     -      mean layer time 2.7303772  change    -
+  M=8^5  cos-wave error +2.458916e-03  ratio   43.580   mean layer time 2.6689224  change -6.15e-02
+  M=8^6  cos-wave error +1.354837e-04  ratio   18.149   mean layer time 2.6434141  change -2.55e-02
+  M=8^7  cos-wave error +8.821869e-06  ratio   15.358   mean layer time 2.6245580  change -1.89e-02
+  M=8^8  cos-wave error +5.346290e-07  ratio   16.501   mean layer time 2.6243821  change -1.76e-04

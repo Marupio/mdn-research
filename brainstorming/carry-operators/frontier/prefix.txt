@@ -1,0 +1,12 @@
+decimal reach 4 all, convertible, first layer fixed 8 0 0
+decimal reach 5 all, convertible, first layer fixed 17 2 0
+decimal reach 6 all, convertible, first layer fixed 39 14 4
+7A + 3B 100 scores [0, 0, 0, 0, 0, 0, 0, -1206496]
+base 10 scores through 8 [0, 0, 0, 0, 0, 1656, 0, -314320] signed checks passed at depth 5
+17 native ordinary normalizations and forward substitutions passed for base 10
+base 10 scores through 8 [0, 0, 0, 0, 0, -3864, 0, 331248] signed checks passed at depth 5
+17 native ordinary normalizations and forward substitutions passed for base 10
+base 24 scores through 8 [0, 0, 0, 0, 0, 0, 0, -369312] signed checks passed at depth 5
+base 90 scores through 8 [0, 0, 0, 384, 0, -26880, 0, -297888] signed checks passed at depth 5
+base 90 scores through 8 [0, 0, 0, 0, 0, -46080, 0, 3121248] signed checks passed at depth 5
+base 90 scores through 8 [0, 0, 0, 0, 0, 0, 0, -2039712] signed checks passed at depth 5

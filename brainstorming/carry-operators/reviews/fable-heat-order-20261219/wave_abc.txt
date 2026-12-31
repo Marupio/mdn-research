@@ -1,0 +1,27 @@
+
+A: first failed degree 4; predicts factor 4 per halving
+  M=8^4  cos-wave error +1.859102e-02  ratio     -      mean layer time 0.0608826  change    -
+  M=8^5  cos-wave error +2.181054e-03  ratio    8.524   mean layer time 0.0386381  change -2.22e-02
+  M=8^6  cos-wave error +4.754643e-04  ratio    4.587   mean layer time 0.0356792  change -2.96e-03
+  M=8^7  cos-wave error +1.193967e-04  ratio    3.982   mean layer time 0.0362934  change +6.14e-04
+  M=8^8  cos-wave error +2.997251e-05  ratio    3.984   mean layer time 0.0365185  change +2.25e-04
+  M=8^9  cos-wave error +7.479259e-06  ratio    4.007   mean layer time 0.0364749  change -4.36e-05
+  M=8^10 cos-wave error +1.871602e-06  ratio    3.996   mean layer time 0.0365336  change +5.86e-05
+
+B: first failed degree 6; predicts factor 16 per halving
+  M=8^4  cos-wave error +9.331448e-03  ratio     -      mean layer time 0.0576782  change    -
+  M=8^5  cos-wave error +2.917945e-04  ratio   31.980   mean layer time 0.0383949  change -1.93e-02
+  M=8^6  cos-wave error +1.685745e-05  ratio   17.310   mean layer time 0.0358035  change -2.59e-03
+  M=8^7  cos-wave error +1.059884e-06  ratio   15.905   mean layer time 0.0362618  change +4.58e-04
+  M=8^8  cos-wave error +6.627801e-08  ratio   15.991   mean layer time 0.0363675  change +1.06e-04
+  M=8^9  cos-wave error +4.147655e-09  ratio   15.980   mean layer time 0.0364669  change +9.94e-05
+  M=8^10 cos-wave error +2.597809e-10  ratio   15.966   mean layer time 0.0365534  change +8.65e-05
+
+C: first failed degree 8; predicts factor 64 per halving
+  M=8^4  cos-wave error -1.070142e-03  ratio     -      mean layer time 0.0617981  change    -
+  M=8^5  cos-wave error -8.539169e-06  ratio  125.322   mean layer time 0.0394821  change -2.23e-02
+  M=8^6  cos-wave error -1.148380e-07  ratio   74.358   mean layer time 0.0355549  change -3.93e-03
+  M=8^7  cos-wave error -1.810062e-09  ratio   63.444   mean layer time 0.0362052  change +6.50e-04
+  M=8^8  cos-wave error -2.846867e-11  ratio   63.581   mean layer time 0.0364346  change +2.29e-04
+  M=8^9  cos-wave error -4.433426e-13  ratio   64.214   mean layer time 0.0363223  change -1.12e-04
+  M=8^10 cos-wave error -6.932009e-15  ratio   63.956   mean layer time 0.0363510  change +2.87e-05

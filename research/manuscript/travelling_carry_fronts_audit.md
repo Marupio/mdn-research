@@ -1,5 +1,62 @@
 # Audit of *Travelling fronts in multidimensional binary carrying*
 
+## Next revision
+
+Added 19 December 2026. The proposed improvement awaits review.
+
+- [ ] **Review the proposed leading constant before revising Section 8.**
+  The paper asks how quickly the lowest plane still receiving counters
+  rises. A plane sends one counter upstairs per pair it carries. The
+  [new argument, sections A–D](../../brainstorming/carry-operators/frontier/retreat.md)
+  predicts that a sufficiently concentrated input of size \(B\) sends
+  on the order of \(B^{5/3}\) counters upstairs and that this concentration
+  persists. If correct, this gives
+  \(h(n)=\log(\log n)/\log(5/3)+O(1)\), a coefficient of about 1.357
+  on the paper's \(\log_2(\log n)\) scale. This lies strictly between
+  the present bounds of 1 and 2. It would answer both parts of the
+  first open question in Section 10.
+- [ ] **Decide what to incorporate after independent review.** Check
+  seed 12 and the extension to all exponentially growing finite
+  nonnegative seeds separately. If only the first survives, retain the
+  current general bounds. For any accepted improvement, reconcile the
+  abstract, Section 8 (`thm:face`), Section 10, the comparison with
+  random branching walks and the reproduction notes. Keep the proof
+  self-contained. The earlier review below covers only the older bounds.
+
+[Two-minute example](../../brainstorming/carry-operators/frontier/planes.md) ·
+[Focused review prompt](../../brainstorming/review-carry-operators.md) ·
+[Current theorem](travelling_carry_fronts.tex#L476)
+
+## Second draft, 5 December 2026
+
+The second draft combines the origin thresholds with the peak-15 classification,
+the entropy boundary for positive arrivals, the double-logarithmic face retreat
+and the normalized Gaussian bulk. The first draft, including its decimal
+appendix and PDF, is available at Git checkpoint `604a497`.
+
+Fable recommended treating the angular boundary and face retreat consecutively
+and putting the bulk calculation after both. The manuscript now prints all
+four firing grids for the minimal traveller and all ten layers inside the
+cube used in the nine-step bootstrap. The initial broad second-draft review
+reached its time limit without a verdict. In a separate reading of the full
+face-retreat proof, Fable checked both coefficients, the lifetime inversion
+and the comparison with a corner pile. He asked for the choice of starting
+height to follow the choice of pile size explicitly. The proof now chooses
+the diagonal index first and fixes the resulting height for the iteration.
+That focused reading took the reach-12 criterion as an input. Section 3
+proves it using monotonicity and the quadratic bound on sites per layer.
+
+The exact sparse recurrence reproduced both printed tables of new certificates,
+including the complete translated return. Independent checks reproduced both
+new study images, the normalized residual bounds at layer 90, and all six slab
+lifetimes. The restricted slab recurrence agreed with the full 3D sweep through
+layer 32. All seven existing carry tests passed. The revised PDF was compiled
+with resolved cross-references and all ten rendered pages were inspected.
+The face-retreat coefficient, general capped-seed question and historical
+priority remain open.
+
+## First draft at checkpoint `604a497`
+
 **5 December 2026.** Claude Fable 5.2 read the [manuscript](travelling_carry_fronts.tex) independently from its earlier review of the research notes. The first pass covered the entire paper. Fable received the TeX and worked by hand. The local computations and inspection of the rendered figures were separate checks.
 
 ## First reading

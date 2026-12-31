@@ -5,6 +5,15 @@ triangle modulo its denominator.** For 1/3 that is the three-fold Sierpinski
 triangle. There is an exact rule for every digit of every fraction under
 the finite-entry convention, including decimal tails ending in 555….
 
+On a three-axis grid the decimal third reproduces that triangle on two unity
+planes. In the interior, three equal feeder residues can leave an extra digit
+of magnitude one. [Three-dimensional proof, counts and rotating figure](THIRDS_3D.md)
+
+A decimal ninth can also lose a predicted cell, even on a unity plane. Its
+carried and modular patterns stay within one carry step of each other.
+The binary study constructs an exact tetrahedron and identifies the obstruction
+for a single ordinary X input. [Worked cells, figure and proofs](NINTHS_BINARY.md)
+
 Counting occupied cells gives a second way to see the pattern. Every rational
 has vanishing occupied density. For a repeating decimal, the largest prime
 factor left in the denominator after removing twos and fives sets the growth

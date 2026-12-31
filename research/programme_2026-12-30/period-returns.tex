@@ -1,0 +1,285 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,microtype,amsmath,amssymb,amsthm,fancyhdr}
+\usepackage[hidelinks,pdftitle={Period sets and recurrence in infinite words}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Period sets and recurrence in infinite words}
+\fancyhead[R]{\small Working draft for author review}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ps}{f_x}
+\newcommand{\sect}[1]{\par\medskip\noindent{\large\bfseries #1}\par\smallskip}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Period sets and recurrence in infinite words}\\[6pt]
+{\large David Gaden}\\[3pt]
+{\small Working draft for author review, 30 December 2026}
+\end{center}
+\begin{abstract}
+For an infinite word, count the distinct sets of periods of its factors of length $n$.
+We show that in every aperiodic linearly recurrent word the count doubles within
+a bounded multiplicative increase in length. In particular it exceeds a positive power
+of $n$ infinitely often. In contrast, an explicit uniformly recurrent word has quadratic
+recurrence function and only $O(\log n)$ period sets. This separates two readings of a
+question of Rampersad and Shallit. We also prove the power bound for every aperiodic
+automatic word, including those lacking recurrence.
+\end{abstract}
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 68R15. Secondary 11B85.
+
+\sect{1. The question}
+The word $01201$ has period 3 because the prefix and suffix of length 2 coincide.
+For a word $v$ of length $n$, call $1\le b<n$ a \emph{border length} if the first
+and last $b$ letters agree. Its periods $1\le p<n$ are exactly $n-b$ for these $b$.
+Thus the number $\ps(n)$ of different period sets among the contiguous length-$n$
+factors of a one-sided infinite word $x$ is also the number of border sets, including
+the empty set when realized. We use finite alphabets. Aperiodic means having no
+periodic tail.
+
+The recurrence function $R(s)$ is the least length such that every block of that
+length contains every length-$s$ factor, or infinity if none exists. Finiteness for
+all $s$ is uniform recurrence. A bound $R(s)\le as$ is linear recurrence.
+Rampersad and Shallit \cite[Theorem 4 and Corollary 5]{RS} obtain an increase
+by at least one at a controlled larger length and, for linearly recurrent aperiodic
+words, a logarithmic lower bound infinitely often. Their Remark 6 asks for a
+positive power infinitely often for every aperiodic word.
+
+\begin{thm}\label{main}
+If $x$ is aperiodic with $R(s)\le as$, then for each $s\ge1$ some
+$s<N\le a^2(1+a^2)s$ satisfies $\ps(N)\ge2\ps(s)$.
+In contrast there is an aperiodic word with $R(s)=\Theta(s^2)$ and
+$\ps(N)=O(\log N)$. Every aperiodic automatic word satisfies
+$\ps(N)>N^c$ infinitely often for some $c>0$.
+\end{thm}
+
+Transmit the short border sets twice at the \emph{same} new length.
+In $1100110\,1100110\,0110$, take the length-13 windows at offsets $0,1,4,5$.
+Their period sets in order are
+\[
+ \{7,11,12\},\quad\{7,11\},\quad\{11,12\},\quad\{11\}.
+\]
+Shift 11 matches the two ends of length two. Shift 12 records whether these
+two letters are equal. Shift 7 separates the first two windows from the last two.
+The proof must preserve every short choice while changing the longer test.
+\newpage
+
+\sect{2. Doubling at a common length}
+Use half-open intervals and positions starting at zero. As in the proof of
+\cite[Theorem 4]{RS}, a window beginning and ending with $v$ has, below $|v|$,
+exactly the border lengths of $v$. Overlap of the two copies is immaterial.
+Write $f=f_x$ and $F(X)=\max_{1\le n\le X}f(n)$.
+
+\begin{lemma}\label{double}
+Let $x$ be uniformly recurrent and aperiodic. For $s\ge1$ set
+\[
+ U=R(s),\qquad V=R(U),\qquad L=R(s+V).
+\]
+There exist $s<r<N\le R(L)$ such that $f(N)\ge f(s)+f(r)\ge2f(s)$.
+\end{lemma}
+\begin{proof}
+Find the length-$L$ prefix inside $x[1,1+R(L))$ at distance
+$1\le d\le R(L)-L+1$. Compare at distance $d$ up to the first mismatch
+$B,B+d$, which exists by aperiodicity. Then $B\ge L$ and
+\[
+ x[B-L,B)=x[B+d-L,B+d),\qquad x_B\ne x_{B+d}.
+\]
+Put $A=x[B-U,B)$. Its second copy ends just before $B+d$.
+Find a third copy inside $x[B+d,B+d+V)$. The distance $\Delta$ between
+the starts of the second and third copies satisfies $U\le\Delta\le V$. Set
+\[
+ r=\Delta+s,\qquad N=d+r .
+\]
+There are at least two factors of each positive length, so $L\ge s+V+1$.
+Consequently $N\le R(L)-L+1+V+s\le R(L)$.
+
+\emph{Without border $r$.}
+For $B-U\le t\le B-s$, the length-$N$ window starting at $t$ begins and ends
+with the same $s$ letters at matching offsets in the first and third copies of $A$.
+Its shift-$d$ test fails, since $t\le B<t+r$ and the mismatch occurs at $B$.
+Every length-$s$ factor occurs in $A$, so restriction to lengths below $s$
+distinguishes at least $f(s)$ sets.
+
+\emph{With border $r$.}
+The same offsets in the second and third copies give length-$r$ windows with
+matching ends of length $s$, proving $f(r)\ge f(s)$. Since $R$ is nondecreasing
+(by extending factors to the right), $R(r)\le L$. Every length-$r$ factor thus
+occurs in the first matched length-$L$ block. Its copy at distance $d$ gives a
+length-$N$ window with border $r$. Restriction below $r$ recovers that factor's
+border set. These $f(r)$ choices are disjoint from the first family.
+\end{proof}
+
+\begin{cor}
+If $R(s)\le as$, put $C=a^2(1+a^2)$. Then $F(X)\ge X^{\log_C 2}/2$ for $X\ge1$.
+If $R(s)=O(s^\alpha)$ with $\alpha>1$, then
+$F(X)\gg(\log X)^{\log 2/(4\log\alpha)}$ as $X\to\infty$.
+\end{cor}
+\begin{proof}
+Start at $n_0=1$ and iterate the lemma to obtain $f(n_j)\ge2^j$.
+In the linear case $n_j\le C^j$. Take $j=\lfloor\log_C X\rfloor$.
+Also $f(n_j)\ge n_j^{\log_C2}$, so any smaller positive exponent gives the
+strict inequality in Remark 6. In the second case $n_{j+1}\le K n_j^{\alpha^4}$
+for a constant $K>1$. Summing the geometric progression gives
+$\log n_j\le D\alpha^{4j}$ with $D=\log K/(\alpha^4-1)$.
+Take $j=\lfloor\log(\log X/D)/(4\log\alpha)\rfloor$ for large $X$.
+\end{proof}
+
+\newpage
+\sect{3. A word with quadratic recurrence}
+For $i\ge1$ let $\nu_q(i)$ be the exponent of the prime $q$ in $i$. Use the pair
+\[
+ x_i=(\nu_2(i)\bmod2,\ \nu_3(i)\bmod2)
+\]
+as one letter. For example, shift 6 compares 4 with 10, where the first bits differ.
+The same happens at every $i\equiv4\bmod8$. Using several primes to separate
+repetitions has precedent in Carpi and D'Alonzo \cite{CD}. Our counting step
+compares shifts witnessed by potentially different factors.
+
+\begin{lemma}
+This word is aperiodic, $R(n)=\Theta(n^2)$ and $f_x(n)=O(\log n)$.
+\end{lemma}
+\begin{proof}
+For $p>0$, fix $q=2$ or $3$ and let $a=\nu_q(p)$. Every interval of $q^{a+2}$
+positions contains an $i\equiv q^{a+1}\pmod{q^{a+2}}$. At that position
+$\nu_q(i)=a+1$ while $\nu_q(i+p)=a$. This rules out every eventual period.
+A length-$b$ match at distance $p$ therefore requires
+\[
+ b<q^{\nu_q(p)+2}\qquad(q=2,3).
+\]
+In particular equal length-$n$ factors have distinct starts separated by more
+than $n^2/36$. The first $\lfloor n^2/36\rfloor$ factors are distinct, so
+$R(n)\ge n-1+\lfloor n^2/36\rfloor$ by counting starts.
+
+For the upper bound let $Q_q=q^e$ be the least power of $q$ above $n$.
+The starting residue modulo $Q_q$ fixes all $q$-bits except possibly one, at a
+position divisible by $Q_q$. Lift the start modulo $q^2 Q_q$ so that this
+position divided by $Q_q$ is $1$ or $q$ modulo $q^2$, according to the desired
+parity. The Chinese remainder theorem combines the two prescriptions, even
+when the exceptional positions coincide. Every factor occurs in every
+$36Q_2Q_3$ consecutive starts, giving $R(n)\le36Q_2Q_3+n-1$.
+
+Now form the union $S_n$ of border lengths over \emph{all} length-$n$ factors.
+For $b<c$ in this union, both $n-b$ and $n-c$ are divisible by the least power
+of $q$ strictly above $b/q^2$, for each of $q=2,3$. Their difference is divisible by the product, giving
+\[
+ c-b>b^2/36 .
+\]
+Once $b\ge72$, the next entry satisfies $c/36>(b/36)^2$. Starting at 2 or more,
+the normalized entries exceed $2^{2^j}$ after $j\ge1$ further steps.
+Thus $|S_n|\le\log_2\log_2 n+O(1)$ and $f_x(n)\le 2^{|S_n|}=O(\log n)$.
+\end{proof}
+
+\noindent\textit{Scope of the negative answer.}
+The unrestricted negative answer also follows from Beck's separation theorem
+as stated in \cite[Theorem 1.2]{P}. In the resulting binary word equal long
+blocks have exponentially separated starts. Hence every border has length at
+most $D\log n$ for $n\ge2$ with a suitable $D$. Grouping by longest border
+and recovering smaller borders from it gives
+$f(n)\le1+\sum_{1\le b\le D\log n}f(b)$.
+Strong induction first gives $f(n)=O(n)$ since $(\log n)^2=o(n)$, absorbing
+small cases in the constant. Substitution gives $O((\log n)^2)$.
+The explicit example above also controls the recurrence function.
+
+\newpage
+\sect{4. Automatic words}
+Let $x$ be aperiodic and $k$-automatic, $k\ge2$. Read base-$k$ digits most
+significant first, starting at position zero. Allow leading zeros by adding a
+start state with a zero loop, output $x_0$, and the original start transitions
+on nonzero digits. Discard unreachable states. Replace each state by its $k$
+successors in digit order. Iterating this substitution $\mu$ from the start gives
+a fixed state word $w$ with output $x$, by numerical order of digit strings.
+
+\paragraph{Finding a linearly recurrent language.}
+Choose $h>0$ so that for $\sigma=\mu^h$ both the relation
+$b\in\operatorname{supp}\sigma(a)$ and the first-letter map are idempotent.
+Here the support consists of the states appearing in the image. A sufficiently
+large multiple of the eventual period of the pair of powers works by finiteness.
+Choose a smallest image support $D$. Idempotence implies that each $b\in D$
+has image support contained in $D$, hence equal to $D$. The first-letter map
+fixes some $a\in D$. The nested words $\sigma^j(a)$ define a fixed word $y$.
+Each occurs in $w$ by reachability and $w=\sigma^j(w)$, so every factor of
+the output $z$ of $y$ occurs in $x$.
+
+All adjacent state pairs of $y$ occur in a common $\sigma^j(a)$ by finiteness
+and nesting. Thus all occur in every $\sigma^m(b)$ with $b\in D$, $m=j+1$.
+Put $K=k^h$ and take the least $t\ge0$ with $K^t\ge s$. Since $y=\sigma^t(y)$,
+each length-$s$ factor fits in the image of an adjacent pair. Every interval of
+length $2K^{m+t}$ contains a full aligned $\sigma^{m+t}$ block, hence all
+these factors. This proves linear recurrence for $y$ and its output $z$. If $z$
+is aperiodic, Section 2 applies since $f_x(n)\ge f_z(n)$. Otherwise $z$ is
+purely periodic since every prefix occurs inside its periodic tail. Let $q$ be
+its least period.
+
+\paragraph{Locating a failure.}
+Every length-$n$ factor of $x$ first occurs before $Cn$ for a fixed $C$.
+Indeed let $M$ bound the first positions of all adjacent pairs in $w$.
+For the least $H=k^e\ge n$, the factor lies in the output of the $\mu^e$-image
+of a pair at offset below $H$. Reusing its earliest pair puts the start before
+$(M+1)H\le k(M+1)n$.
+
+For large $u\ge q$, follow a copy of a length-$u$ piece of $z$ in $x$ until
+its periodic continuation fails, as it must by aperiodicity. Relocate the last
+$u$ correct letters and the failure to their first occurrence. This puts the
+failure at $B=O(u)$ and preserves the expected phase because the $q$ rotations
+of a least period are distinct. Take the first copy in $x$ of the length-$(B+1+2u)$
+prefix of $z$. Its last $2u$ letters start at $J>B$ with $J=O(u)$.
+
+\paragraph{Sliding the window.}
+Adapt the argument of \cite[Theorem 9]{RS}. Let $\alpha$ be the expected phase
+at $B$ and $\beta$ the phase at $J$. Use windows
+\[
+ x[B-t,J+2u-t),\qquad q\le t\le u,\qquad t\equiv\beta+2u-\alpha\pmod q .
+\]
+Their ends of length $t$ have phases $\alpha-t$ and $\beta+2u-2t$ and agree.
+For $t<b\le u$, the length-$b$ suffix starts at $J+2u-t-b\ge J$. Its first $q$
+letters would fix the phase, forcing a mismatch at the failure. Thus $t$ is the
+largest border up to $u$. There are at least $\lfloor(u-q+1)/q\rfloor$ sets at
+one length $N=J+2u-B>2u$. Since $N=O(u)$ this gives a linear lower bound
+along a subsequence, completing Theorem~\ref{main}.\hfill$\square$
+
+\newpage
+\sect{5. A quantitative question}
+For the example of Section 3, Section 2 bounds the maximum count through
+length $X$ from below by a constant times $(\log X)^{1/4}$. The upper
+bound is $O(\log X)$. What is its order of growth? In particular, how many
+subsets of the common list of possible borders can the word realize at once?
+Neither bound presupposes monotonicity of the count.
+
+\paragraph{Origin and disclosure.}
+An earlier discussion version appeared in the multidirectional arithmetic
+project \cite{G}. Its motivating sequence follows one digit in finite products.
+The valuation word in Section 3 is a separate construction.
+David Gaden developed the underlying arithmetic and directed the investigation.
+AI tools proposed the counterexample, the doubling construction and the
+automatic extension, developed proofs, generated tests, and drafted the text.
+OpenAI Codex was used in the December 2026 investigation and revision with
+the project notes, the discussion draft and the cited literature. Further
+AI-assisted checks challenged the proofs and reproduced finite examples.
+These checks do not constitute independent human verification.
+
+\paragraph{Verification.}
+The proofs are self-contained apart from the optional comparison with Beck's
+theorem. A separate Python script checks finite instances. It enumerates
+period sets in the example by combining two factor languages and tests the
+two window constructions with explicit overlaps and periodic phases.
+
+\begin{thebibliography}{9}
+\bibitem{CD} A. Carpi and V. D'Alonzo,
+\emph{On a word avoiding near repeats}, Inform. Process. Lett. \textbf{109}
+(2009), 679--682. \href{https://doi.org/10.1016/j.ipl.2009.02.022}{doi:10.1016/j.ipl.2009.02.022}.
+\bibitem{G} D. Gaden, \emph{Period-set complexity and return times},
+\href{https://github.com/Marupio/mdn-research/blob/222f4d60d6999432fd2562b7132619cb57cf6063/output/pdf/period_set_complexity.pdf}{discussion draft, 18 December 2026, GitHub revision 222f4d6}.
+\bibitem{P} W. Pegden, \emph{Highly nonrepetitive sequences: Winning strategies
+from the local lemma}, Random Structures Algorithms \textbf{38} (2011), 140--161.
+\href{https://doi.org/10.1002/rsa.20354}{doi:10.1002/rsa.20354}.
+\bibitem{RS} N. Rampersad and J. Shallit, \emph{Period set complexity and a
+Morse--Hedlund-like theorem}, \href{https://arxiv.org/abs/2612.19321v1}{arXiv:2612.19321v1}, 2026.
+\end{thebibliography}
+\vfill
+\noindent\small\textit{Author review copy.} Correspondence details and final
+contribution declaration remain to be supplied before submission.
+\end{document}

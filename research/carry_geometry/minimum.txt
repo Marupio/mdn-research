@@ -1,0 +1,111 @@
+Smallest finite travelling front in a binary three-direction MDN
+A scratch proof for the peak incoming-layer measure
+
+Write q(p) for the number of pairs carried at p, and Q for the sum of q.
+Each pair sends one unit to each child. The next incoming mass is 3Q.
+The next q(p) is the floor of half the total q at its three parents.
+All fronts here have finite support, lie on a single layer, and have
+nonnegative integer entries. These arguments apply after the last injection.
+
+1. A traveller needs a site carrying at least two pairs on EVERY layer.
+
+If q is 0 or 1 at every site, it stays so. A site can now carry a pair
+only with at least two active parents. Each coordinate maximum of the
+active sites can only decrease or stay fixed. Indeed, beyond the current
+maximum x, a child can have at most one active parent, the one that steps
+in x. The same holds in y and z. Eventually the advancing layer x+y+z=n
+has passed the sum of the three maxima. The firings have died out.
+
+2. Four pairs cannot keep a front alive under a ceiling of five pairs.
+
+With at most three pairs anywhere on the layer, even if all three send to
+the same child, every child carries at most one pair. Apply part 1.
+
+Suppose Q=4. To keep going, some child c must receive all four. They
+come from at most three parents, so some parent u carries at least two
+pairs. Take two at u first. Their contribution makes exactly one pair at
+each of u's three children. There are two parent firings left to process.
+
+If those two are at one site, they make three more pairs. The next Q is
+six, including when both originate at u. If those two are at distinct
+sites, their sets of children intersect only at c. Since the two copies
+from u supplied even amounts everywhere, these last two firings produce
+exactly one more pair, at c. All four new pairs lie on the three children
+of u, with at least one on each. Those three sites have no common child.
+A common descendant would have to advance along all three axes from u,
+yet a grandchild is only two layers ahead. So the following layer has q
+at most one everywhere, and part 1 applies.
+
+Thus a process that stays alive with Q at most five has Q=5 throughout.
+In particular no repeating front can have peak incoming mass below 15.
+This argument uses no restriction on period, width, symmetry or drift.
+
+3. Which configurations attain equality?
+
+On a peak-15 cycle Q must always be five. On every layer some site u
+has q at least two. Remove two firings at u. If any two of the three
+remaining firings were at one site, the next Q would already be at least
+six. So the remaining three firings are single and at distinct sites,
+possibly including u. Their children must make exactly two more pairs,
+on top of the three pairs made by the doubled site.
+
+The three singles must therefore meet in pairs at two distinct children.
+Three arriving at one child would make only one pair, and no two of those
+same parents could share a second child. Consequently the two meetings
+use two different parent pairs with one parent v in common. Their two
+meeting sites are distinct children of v. The next firing grid consists
+of one firing at each child of u plus one at each of those two children
+of v. Exactly one of the two meetings is at a child of u. Zero overlaps
+would leave only single firings. Two overlaps would create two doubled
+sites, which produce at least six pairs on the following layer. In
+particular u and v are distinct.
+
+Up to translation and permutation of axes, put u=0 and v=e1-e2. Their
+unique shared child is e1, the next doubled site. The other child of v
+used for a meeting has just two possible positions.
+
+  * If it is 2e1-e2, the next three single firings sit at e2, e3 and
+    2e1-e2. Only the first two can meet. This shape loses the five-pair
+    condition at the very next step.
+  * If it is e1-e2+e3, the complete new grid of pair counts is
+
+      q(e1) = 2,   q(e2) = 1,   q(e3) = 1,   q(e1-e2+e3) = 1.
+
+    It travels. Starting from these four sites, send one unit per firing
+    to each child. For the resulting incoming front A, direct calculation
+    gives T^3 A = A shifted by (1,1,1), and every incoming mass is 15.
+    The independently constructed 15 in cycle.png shows the same shape.
+    For example, on layer 5 its four firing sites are (1,3,1), (2,2,1),
+    (2,3,0), (3,2,0), with two firings at (2,2,1).
+
+This exhausts equality cases up to translation, axis permutations and
+cycle phase. At fixed axis labels there are two orders of rotation,
+interchanged by reflecting a pair of axes. The 4-entry takes one forward
+step each time, using all three axes in a period. The whole incoming front
+has primitive period three modulo translations, as its four firing sites
+change their relative orientation in each of the first two steps.
+
+4. Consequences for the 18 and for starting entries
+
+Each of two independently surviving fronts would require at least four
+pair firings on every layer. At a putative additive split of the 18, the
+sum of their pair counts is at most the joint count, six. Thus there is
+no such split. Nevertheless there are embedded 15-unit fronts, including
+the one subtracted in cycle.png and its reflection swapping x and y.
+
+For an initial entry confined to ONE layer, a starting mass of at most
+seven makes at most three pairs and must die. Eight at unity travels,
+so eight is also the least initial mass on one layer that can give any
+traveller. This is a different minimum from the peak of 15 on a cycle.
+
+5. A local certificate that detects every exponentially growing finite seed
+
+In three dimensions a finite nonnegative input grows exponentially if
+and only if an incoming cell eventually reaches 12. For sufficiency,
+the future dominates the isolated seed 12 at that site, by monotonicity.
+For necessity, the future support of every initial site on layer n lies
+in a triangle of O(n^2) cells. A finite union of these triangles still
+has O(n^2) cells. If every amount were bounded by 11, the entire mass
+would be O(n^2). The origin-seed growth theorem used for sufficiency is
+proved in research/carry_geometry/README.md. Whether some finite input
+can have unbounded mass while every cell stays at most 11 is open here.

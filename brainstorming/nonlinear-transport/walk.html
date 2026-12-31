@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a carry changes the wave</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#183536;font:16px/1.48 system-ui,sans-serif}
+main{width:min(1020px,94%);margin:26px auto 44px}h1,h2{font:normal 46px/1.07 Georgia,serif;letter-spacing:-.025em;margin:12px 0}h2{font-size:29px}
+p{max-width:80ch;margin:.6em 0}a{color:#126661}.tag{font-size:12px;letter-spacing:.14em;font-weight:750;text-transform:uppercase}
+.lab,.note{border-radius:12px;background:#fffefb;border:1px solid #ccd7d0;padding:20px;margin-top:20px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px}.rule{border-top:1px solid #d2dbd5;padding-top:10px}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.controls{flex:1;min-width:170px}
+label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600}
+button,select{font:inherit;cursor:pointer;background:#fffefa;border:1px solid #b0bfba;color:#183536;border-radius:6px;padding:7px 10px}
+button{background:#134b4c;color:white;border:0;font-weight:600}input{width:100%;accent-color:#136862}
+svg{width:100%;display:block;overflow:visible}.small{color:#4a6162;font-size:14px}.orange{color:#aa411c}.teal{color:#00716a}
+output{font-variant-numeric:tabular-nums}strong.num{font:30px Georgia,serif;display:block}
+.strip{display:flex;gap:16px;flex-wrap:wrap;padding:12px 14px;background:#eff4ee;border-radius:7px}
+.strip div{flex:1;min-width:160px}.caption{font-size:14px}.legend{display:flex;flex-wrap:wrap;gap:18px;margin:12px 0;font-weight:600;font-size:14px}
+table{width:100%;border-collapse:collapse;text-align:center}td,th{border-bottom:1px solid #d2dbd5;padding:9px 2px}
+details{margin-top:18px}summary{cursor:pointer;font-weight:bold}.piles{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+code{font-size:1em}footer{margin:26px 0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bf722e}
+@media(max-width:730px){.charts{grid-template-columns:1fr}.lab,.note{padding:13px}h1{font-size:36px}.tools{gap:8px}.strip div{min-width:120px}.strip{gap:12px}strong.num{font-size:25px}.tag{font-size:10px}.legend{gap:10px}.small,.caption{font-size:13px}}
+</style></head>
+<body><main>
+<div class="tag">MDN experiments &nbsp; / &nbsp; directional carries</div>
+<h1>When a carry changes the wave</h1>
+<p>Start with a single cosine wave. Ordinary heat diffusion makes it flatter while preserving its shape. Can a change to the way one cell sends its carries produce a different shape across the grid?</p>
+<p>At each position two piles arrive, one from each side. Each dot below measures their combined count divided by a scale factor. The cell keeps one digit if the total is odd. The two outgoing streams form the next layer.</p>
+<div class="lab">
+<div class="tools">
+<button id="reset">Start at zero</button>
+<div class="controls"><label for="time">Layers advanced <output id="tick"></output></label><input id="time" type="range" value="24" min="0" max="64"></div>
+<button id="end">Show final layer</button>
+<label for="resolution">N <select id="resolution"><option>32</option><option>64</option><option selected>128</option></select></label>
+</div>
+<p class="small">Try moving from zero to the final layer. Look in “Change in shape” for the three smaller waves that appear after removing the original frequency.</p>
+<div class="legend"><span class="orange">● &nbsp;Designed carry</span><span class="teal">● &nbsp;Ordinary split</span><span style="color:#687976">┄ &nbsp;Starting wave</span></div>
+<div class="charts">
+<div><h2>Moving counts</h2><div class="small">Incoming units per site divided by K</div><svg id="wave" viewBox="0 0 420 235" role="img" aria-label="Moving density versus position for each law"></svg></div>
+<div><h2>Change in shape</h2><div class="small">Each curve minus its own mean and fitted first cosine</div><svg id="rest" viewBox="0 0 420 235" role="img" aria-label="Residual density versus position, magnified vertical scale"></svg></div>
+</div>
+<div class="strip">
+<div><span class="caption">Third cosine · ordinary</span><strong class="num teal" id="plain"></strong></div>
+<div><span class="caption">Third cosine · designed</span><strong class="num orange" id="third"></strong></div>
+<div><span class="caption">Digits left · designed</span><strong class="num" id="kept"></strong></div>
+</div>
+<p class="small" id="scale"></p>
+<details><summary>What is one position on this plot?</summary>
+<p>Unroll the forward grid into diagonals. One X step advances a layer and moves one slot to the right. One Y step advances a layer and moves one slot left. Position is the X step count minus the Y step count, divided by N, repeated over one period. Only alternate slots occur on each layer. The dot colours distinguish two different laws applied to identical starting counts.</p>
+<p>The periodic test repeats the input sideways. Opposite ends of a plotted period exchange outgoing streams. No earlier layer receives anything back. The next moving piles and every stationary digit are kept. The displayed density excludes those deposits. Increasing N changes both the number of cells and the time represented by one layer, 1/N².</p>
+<p>The third cosine is the signed coefficient of a cosine making three cycles in one period. Tiny residuals occur even for the ordinary rule because the counts are integers. The second plot magnifies the vertical scale and retains all frequencies after subtracting the mean and first cosine.</p></details>
+</div>
+<section class="note">
+<div class="tag">Zoom in &nbsp; / &nbsp; one cell</div>
+<h2>What does the extra routing do?</h2>
+<p>Send only X arrivals. Ordinary carrying divides them equally. Our law lets more continue in the same direction when the imbalance grows. Here the product of the density scale K and the step h is fixed at 4 for simple arithmetic.</p>
+<div class="piles"><button id="eight">Send 8</button><button id="forty">Send 40</button><b id="incoming"></b></div>
+<table><thead><tr><th>Law</th><th>X out</th><th>Y out</th><th>Digit</th></tr></thead><tbody id="table"></tbody></table>
+<p>Five copies of the 8-unit result would give 30 and 10. Sending 40 together gives 36 and 4. That difference is the failure of superposition. A cell combines all incoming counts before it closes.</p>
+<details><summary>How the two output counts are calculated</summary><p>Let d be the larger count minus the smaller. Find the nonnegative t solving t + t³/(Kh)² = d. Transfer t/2 from the larger stream to the smaller, with the integer rounding described in the <a href="design.md">design note</a>. At Kh = 4, d = 8 gives t = 4, while d = 40 gives t = 8. The calculations above use exact integer comparisons after initializing the wave.</p></details>
+</section>
+<footer><a href="README.md">Research notebook</a> &nbsp; · &nbsp; <a href="design.md">From a diffusion equation to a carry</a> &nbsp; · &nbsp; <a href="rays/README.md">Beam collisions</a></footer>
+</main>
+<script>
+const el = id=>document.getElementById(id);
+const tau=2*Math.PI, teal='#00716a', orange='#b04720';
+function split(a,b,L){
+  const d=Math.abs(a-b), odd=(a+b)%2, sq=BigInt(L)**2n, rhs=BigInt(d)*sq;
+  let lo=0,hi=Math.floor(d/2)+1;
+  while(hi-lo>1){
+    const mid=Math.floor((lo+hi)/2), k=BigInt(2*mid+odd-1), lhs=k*(sq+k*k);
+    if(lhs<rhs||(odd&&lhs===rhs))lo=mid;else hi=mid;
+  }
+  const small=Math.min(a,b)+lo, big=a+b-odd-small;
+  return a>=b?[big,small]:[small,big];
+}
+function experiment(n,custom){
+  const K=n**4, len=n/2;
+  let a=Array.from({length:len},(_,i)=>Math.round(K*(1+Math.cos(tau*2*i/n)/8)/2)), b=a.slice();
+  const frames=[], digits=[];
+  for(let step=0;step<=n*n/128;step++){
+    const x=a.map((_,i)=>(2*i+step%2)/n), y=a.map((v,i)=>(v+b[i])/K);
+    const avg=y.reduce((p,c)=>p+c,0)/len;
+    const mode=k=>2*y.reduce((p,c,i)=>p+c*Math.cos(tau*k*x[i]),0)/len;
+    const first=mode(1), residual=y.map((v,i)=>v-avg-first*Math.cos(tau*x[i]));
+    frames.push({x,y,residual,third:mode(3),a,b});
+    if(step===n*n/128)break;
+    const e=[],w=[],row=[];
+    for(let i=0;i<len;i++){
+      const s=a[i]+b[i], q=Math.floor(s/2);
+      const [p,r]=custom?split(a[i],b[i],K/n):[q,q];
+      e[(i+step%2)%len]=p;
+      w[(i-1+step%2+len)%len]=r;
+      row.push(s-p-r);
+    }
+    digits.push(row);a=e;b=w;
+  }
+  return {frames,digits};
+}
+function graph(id,limits,series){
+  const [lo,hi]=limits,X=x=>55+350*x,Y=y=>190-173*(y-lo)/(hi-lo);
+  let s='<g fill="#476465" font-size="12" font-family="system-ui">';
+  for(let k=0;k<5;k++){
+    const v=lo+k*(hi-lo)/4,y=Y(v);
+    s+='<path d="M55 '+y+'H405" stroke="'+(k===2?'#a6bcb7':'#e1e7e3')+'"/><text text-anchor="end" x="48" y="'+(y+4)+'">'+v.toFixed(id==='rest'?3:2)+'</text>';
+    s+='<text text-anchor="middle" x="'+X(k/4)+'" y="208">'+(k/4)+'</text>';
+  }
+  s+='<text x="230" y="230" text-anchor="middle">Position along one period</text></g>';
+  for(const [xs,ys,c,guide] of series){
+    let path='',dots='';
+    for(let i=-1;i<=xs.length;i++){
+      const k=(i+xs.length)%xs.length, x=X(xs[k]+Math.floor(i/xs.length)),y=Y(ys[k]);
+      path+=(i===-1?'M':'L')+x+' '+y;
+      if(!guide&&i>=0&&i<xs.length)dots+='<circle cx="'+x+'" cy="'+y+'" r="2.1" fill="'+c+'"/>';
+    }
+    s+='<svg x="55" y="0" width="350" height="192" viewBox="55 0 350 192"><path d="'+path+'" stroke="'+c+'" fill="none" stroke-width="1.7" '+(guide?'stroke-dasharray="5 4"':'')+'/></svg>'+dots;
+  }
+  el(id).innerHTML=s;
+}
+let n,ordinary,designed;
+function render(){
+  const step=Number(el('time').value),a=ordinary.frames[step],b=designed.frames[step],start=ordinary.frames[0];
+  el('tick').textContent=step+' / '+(ordinary.frames.length-1);
+  graph('wave',[.86,1.14],[[start.x,start.y,'#829591',true],[a.x,a.y,teal],[b.x,b.y,orange]]);
+  const peak=Math.max(.006,...b.residual.map(Math.abs),...a.residual.map(Math.abs));
+  const radius=Math.ceil(peak*500)*.002;
+  graph('rest',[-radius,radius],[[a.x,a.residual,teal],[b.x,b.residual,orange]]);
+  el('plain').textContent=a.third.toFixed(7);
+  el('third').textContent=b.third.toFixed(7);
+  el('kept').textContent=designed.digits.slice(0,step).flat().reduce((s,v)=>s+v,0);
+  el('scale').textContent=(n/2)+' positions per layer. K = '+(n**4).toLocaleString('en-US')+' units per density unit. Elapsed model time '+(step/(n*n)).toFixed(7)+'.';
+}
+function setup(fraction){
+  n=Number(el('resolution').value);ordinary=experiment(n,false);designed=experiment(n,true);
+  el('time').max=n*n/128;el('time').value=Math.round(fraction*n*n/128);render();
+}
+function demo(a){
+  let [x,y]=split(a,0,4);
+  el('incoming').textContent=a+' X arrivals';
+  el('table').innerHTML='<tr class="teal"><td>Ordinary</td><td>'+a/2+'</td><td>'+a/2+'</td><td>0</td></tr><tr class="orange"><td>Designed</td><td>'+x+'</td><td>'+y+'</td><td>0</td></tr>';
+}
+el('time').oninput=render;el('resolution').onchange=()=>setup(el('time').value/el('time').max);
+el('reset').onclick=()=>{el('time').value=0;render()};el('end').onclick=()=>{el('time').value=el('time').max;render()};
+el('eight').onclick=()=>demo(8);el('forty').onclick=()=>demo(40);demo(8);setup(1);
+</script></body></html>

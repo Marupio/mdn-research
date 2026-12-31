@@ -1,0 +1,114 @@
+++-+-++ [0, 1, 2, 1, 2, 1, 2, 3] {0: 8}
+('finite', 3, {(0, 0): 1})
+first interior grid [(0, 3)]
+nonempty tails 0
+++-++-+ [0, 1, 2, 1, 2, 3, 2, 3] {0: 8, 1: -4, 2: 4}
+('impossible', 3, None)
++++-+-+ [0, 1, 2, 3, 2, 3, 2, 3] {0: 8, 1: -8, 2: 8}
+('infinite', 3, {(0, 0): 1, (1, 0): -1, (2, 0): 1})
+first interior grid [(0, 3), (1, 3), (3, 3), (3, 4), (3, 5), (3, 6), (5, 3)]
+nonempty tails 13
+closed inverse and first site verified through layer 47
+links 1 gap = length {'finite': 1}
+links 2 gap = length {'finite': 2}
+links 3 gap = length {'impossible': 4}
+links 4 gap = length {'impossible': 2, 'finite': 6}
+links 5 gap = length {'impossible': 16}
+links 6 gap = length {'impossible': 30, 'finite': 2}
+links 7 gap = length {'impossible': 64}
+links 8 gap = length {'impossible': 76, 'infinite': 20, 'finite': 32}
+9088 independent local feasibility comparisons
+span 3 links 12 first failing balance layers [5, 7, 9, 11, 13]
+span 4 links 24 first failing balance layers [7, 10, 13, 16, 19]
+span 5 links 48 first failing balance layers [9, 13, 17, 21, 25]
+span 6 links 96 first failing balance layers [11, 16, 21, 26, 31]
+span 7 links 192 first failing balance layers [13, 19, 25, 31, 37]
+span 8 links 384 first failing balance layers [15, 22, 29, 36, 43]
+30 additional local checks bracketing the predicted failure
+20 native site checks including full residuals
+Cleared digit identity verified by exact polynomial and carry sweep
+v2 = 0 latest layer 1 attained with 2 links
+v2 = 1 latest layer 2 attained with 3 links
+v2 = 2 latest layer 3 attained with 4 links
+v2 = 3 latest layer 5 attained with 12 links
+v2 = 4 latest layer 7 attained with 24 links
+v2 = 5 latest layer 10 attained with 24 links
+v2 = 6 latest layer 13 attained with 48 links
+v2 = 7 latest layer 17 attained with 48 links
+v2 = 8 latest layer 21 attained with 96 links
+9207 word/gap comparisons (equal generators reused)
+Four-link deadlines verified for m = 3 through 12 and six-link exception checked
+456 reciprocal monomial flux comparisons
+XYYY and YYXY share the exact endpoint error -4X^10
+brackets 1 walks 2 liftable 2 ordered cube paths 2
+brackets 2 walks 4 liftable 4 ordered cube paths 8
+brackets 3 walks 18 liftable 18 ordered cube paths 144
+brackets 4 walks 600 liftable 592 ordered cube paths 91392
+pair orders [('ac', 'ad', 'bd', 'cd'), ('ac', 'cd', 'bd', 'ad')]
+cannot lift 0121212323234321
+cannot lift 0123432323212121
+cannot lift 1212123232343210
+cannot lift 1234323232121210
+cannot lift 3210121212323234
+cannot lift 3232321212101234
+cannot lift 4321012121232323
+cannot lift 4323232121210123
+2 finite 2 infinite only 0 any 2 out of 2 finite among feasible 1.0
+4 finite 6 infinite only 0 any 6 out of 8 finite among feasible 1.0
+8 finite 32 infinite only 20 any 52 out of 128 finite among feasible 0.615385
+16 finite 1192 infinite only 2138 any 3330 out of 32768 finite among feasible 0.357958
+32 finite 3740384 infinite only 14809574 any 18549958 out of 2147483648 finite among feasible 0.201638
+64 finite 161133954594272 infinite only 1566534773099194 any 1727668727693466 out of 9223372036854775808 finite among feasible 0.093267
+55 small profiles have exact integer certificates and positive route counts
+m span L1-to-sine-at-span scaled-deficit-at-span
+32 7 3.358e-08 0.61764
+64 34 6.37e-09 0.89311
+128 93 4.975e-10 0.95851
+256 216 2.85e-11 0.98177
+span 2 conditional fraction predicted 0.5
+4 links 1.0000000000 [0.25, 0.5, 0.25]
+12 links 0.5161290323 [0.25, 0.5, 0.25]
+132 links 0.5000000000 [0.25, 0.5, 0.25]
+limit [0.25, 0.5, 0.25]
+span 3 conditional fraction predicted 0.25
+8 links 0.4583333333 [0.147727, 0.352273, 0.352273, 0.147727]
+24 links 0.2670624194 [0.141412, 0.358588, 0.358588, 0.141412]
+520 links 0.2500000000 [0.138344, 0.361656, 0.361656, 0.138344]
+limit [0.138197, 0.361803, 0.361803, 0.138197]
+span 4 conditional fraction predicted 0.0625
+16 links 0.1444212722 [0.092735, 0.25, 0.314531, 0.25, 0.092735]
+48 links 0.0669751324 [0.085069, 0.25, 0.329862, 0.25, 0.085069]
+528 links 0.0625000000 [0.083491, 0.25, 0.333018, 0.25, 0.083491]
+limit [0.083333, 0.25, 0.333333, 0.25, 0.083333]
+1 switches, gap 1 tick 1 2 distinct readings
+2 switches, gap 2 tick 3 4 distinct readings
+3 switches, gap -12 tick 7 8 distinct readings
+4 switches, gap 5 tick 7 16 distinct readings
+5 switches, gap 32 tick 15 32 distinct readings
+6 switches, gap 6 tick 15 64 distinct readings
+7 switches, gap 8 tick 15 128 distinct readings
+{'++-+-++': '1101011', '++-++-+': '1011110', '+++-+-+': '1010110'}
+tick 12 fixed diagonal 14 whole depths 16,17,20 [64, 64, 64]
+tick 13 fixed diagonal 40 whole depths 16,17,20 [32, 128, 128]
+tick 14 fixed diagonal 14 whole depths 16,17,20 [64, 64, 128]
+tick 15 fixed diagonal 128 whole depths 16,17,20 [64, 128, 128]
+tick 16 fixed diagonal 12 whole depths 16,17,20 [16, 16, 128]
+2,176 whole windows verified by a separate chart and walk expansion
+102,400 scalar samples matched readings of finite grids
+203200 word-pair/setting tests at ticks 0 through 31
+depth and distinct one-direction results [(5, 2), (8, 4), (11, 8), (14, 16), (17, 32), (20, 64), (23, 128)]
+Two-switch example indistinguishable modulo 16 at all 25 tested settings
++++-+-+ tick -1 1010111
+++-++-+ tick -1 1011111
+++-+-++ tick -1 1100110
+128 predecessors and triangular prefix correspondences verified
+Three full states at depth 17 checked at ticks 15, 255, 4095, 8191 and 16383
+1 switches, successful ticks in two periods [1, 3]
+2 switches, successful ticks in two periods [3, 7]
+3 switches, successful ticks in two periods [7, 15]
+4 switches, successful ticks in two periods [7, 15]
+5 switches, successful ticks in two periods [15, 31]
+6 switches, successful ticks in two periods [15, 31]
+7 switches, successful ticks in two periods [15, 31]
+120 additional fixed-seed tests {'finite': 9, 'infinite': 1, 'impossible': 110}
+30720 grid boundary comparisons at depth 4

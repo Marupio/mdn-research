@@ -1,0 +1,27 @@
+--- a/directed-chip-firing.tex
++++ b/directed-chip-firing.tex
+@@ -48,9 +48,12 @@
+ $M^{2/3}$ and $M^{5/3}$, respectively.
+ 
+ \topic{Rounding on the diffusion scale}
+-Eight chips at the origin generate the following rows. At time $n$,
+-read all sites with $x+y=n$ in the nonnegative quadrant. Each site
+-fires once per pair of arriving chips. An unpaired chip stays.
++This problem arose from multidimensional numbers (MDNs), where one
++digit grid represents one number. In the two-dimensional binary case
++a carry replaces two units by one east and one north, written $2=X+Y$.
++Here we count these carries as firings. Start with eight chips at the
++origin. Row $n$ consists of the sites $x+y=n$ in the nonnegative
++quadrant. Each arriving pair fires and any unpaired chip stays.
+ \begin{center}
+ \begin{tabular}{@{}rccc@{}}
+ \toprule
+@@ -797,7 +800,7 @@
+ the note. The figure data are included in the \LaTeX{} file.
+ 
+ \medskip
+-\noindent\textbf{Provenance.} David Gaden developed the underlying
++\noindent\textbf{Provenance.} David Gaden developed the MDN
+ digit arithmetic and original simulation tools. OpenAI models developed
+ the proposed proofs, code and manuscript. An Anthropic model critiqued
+ earlier drafts. The arguments and originality remain open to independent

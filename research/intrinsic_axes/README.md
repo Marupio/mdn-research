@@ -14,6 +14,11 @@ $$R_{b,d}=\mathbb Z[X_1^{\pm1},\ldots,X_d^{\pm1}]/(b-\textstyle\sum X_i).$$
 
 The theorem concerns arbitrary unital ring isomorphisms, including ones for which we were never given any cells. A grid interface or access to a black-box equality oracle is a separate computational question.
 
+There is a second route using only finite forward positions. If one retains the
+numbers that admit nonnegative piles, their addition already identifies the
+radix, the origin, every forward step and the grid multiplication.
+[Recovery from positive addition](ADDITION.md)
+
 ## Proof of recovery
 
 1. **Recognize single cells.** Eliminate the last shift. Start with $P=\mathbb Z[X_1,\ldots,X_{d-1}]$ and allow division by each of the $d$ polynomials $X_1,\ldots,X_{d-1}, b-\sum_{i<d}X_i$. These are distinct, nonassociate prime elements. For each, setting it to zero or eliminating a variable gives an integral polynomial quotient. Unique factorization in $P$ shows that an element with a multiplicative inverse in $R$ can have only these primes in its numerator and denominator. Conversely all their signed products are invertible. Thus the invertible elements are exactly the single signed cells; their group modulo the sign has rank $d$. Among the models with at least two directions this recovers the number of directions. One-direction rings have to be distinguished first, for example by their fraction fields: those have transcendence degree zero, while the higher-dimensional ones have degree $d-1>0$. Unit rank alone can otherwise misidentify $\mathbb Z[1/30]$, which has rank three modulo sign.

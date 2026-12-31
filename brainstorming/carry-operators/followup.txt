@@ -1,0 +1,30 @@
+All four-counter solutions through layer 28: [((5, 11), (6, 6), (11, 5), (14, 14))]
+(5, 11) scores (-6, 20, 72, -1392)
+(6, 6) scores (0, -12, 0, 432)
+(11, 5) scores (6, 20, -72, -1392)
+(14, 14) scores (0, -28, 0, 2352)
+input 4 settled cells 4 last occupied layer 28 moves 1
+input 16 settled cells 10 last occupied layer 56 moves 8
+input 1024 settled cells 568 last occupied layer 420 moves 3310
+32 exact boundary and score checks passed
+through power 4 jump multiple 3
+through power 6 jump multiple 45
+through power 8 jump multiple 315
+through power 10 jump multiple 1575
+through power 12 jump multiple 51975
+through power 14 jump multiple 4729725
+through power 16 jump multiple 4729725
+through power 18 jump multiple 241215975
+through power 20 jump multiple 4583103525
+through power 22 jump multiple 50414138775
+through power 24 jump multiple 1159525191825
+through power 26 jump multiple 15073827493725
+through power 28 jump multiple 15073827493725
+through power 30 jump multiple 2185704986590125
+Gaussian repair 315 positive cells 316 through power 8
+Gaussian repair 630 positive cells 631 through power 8
+Gaussian repair 1575 positive cells 1576 through power 10
+displacement, layer solutions [((-6, 16), (0, 12), (0, 28), (6, 16))]
+simultaneous carries confirm 1024 settles at layer 420 in 3310 moves
+16900 divisibility comparisons passed
+full rows independently summed at jumps 315, 630 and 1575

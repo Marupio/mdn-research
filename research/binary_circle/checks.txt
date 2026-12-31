@@ -1,0 +1,53 @@
+B {(2, 0): 1} full error {(4, 0): 1} first unavoidable layer 4
+B {(2, 0): 1, (1, 1): 1} full error {(4, 0): 1, (3, 1): 2, (2, 2): 1} first unavoidable layer inf
+depth  pass  extra  forever
+1 2 2 2
+2 32 4 4
+3 256 32 16
+4 8192 256 128
+5 262144 8192 2048
+6 33554432 262144 65536
+7 4294967296 33554432 4194304
+z(XY) with X exponent decreasing from left to right
+0 1 0
+1 00 00
+2 000 000
+3 0000 0110
+4 00000 00000
+5 001100 000000
+6 0010100 0000000
+7 00100100 00011000
+8 001000100 000101000
+9 0010110100 0001001000
+full swept error [((2, 8), 2), ((3, 7), 4), ((4, 6), 8), ((4, 7), 4), ((4, 8), 5), ((4, 9), 4), ((4, 10), 5), ((4, 11), 4), ((4, 12), 3), ((4, 13), 2), ((4, 14), 1), ((5, 5), 12), ((5, 6), 4), ((5, 7), 4), ((5, 8), 2), ((5, 9), 2), ((6, 4), 8), ((6, 5), 4), ((6, 6), 2), ((6, 7), 2), ((6, 8), 5), ((6, 9), 6), ((6, 10), 5), ((6, 11), 4), ((6, 12), 3), ((7, 3), 4), ((7, 4), 4), ((7, 5), 4), ((7, 6), 2), ((7, 7), 8), ((7, 8), 6), ((7, 9), 6), ((7, 10), 2), ((7, 11), 2), ((8, 2), 2), ((8, 4), 5), ((8, 5), 2), ((8, 6), 5), ((8, 7), 6), ((8, 8), 4), ((8, 9), 4), ((8, 10), 1), ((9, 4), 4), ((9, 5), 2), ((9, 6), 6), ((9, 7), 6), ((9, 8), 4), ((9, 9), 6), ((10, 4), 5), ((10, 6), 5), ((10, 7), 2), ((10, 8), 1), ((11, 4), 4), ((11, 6), 4), ((11, 7), 2), ((12, 4), 3), ((12, 6), 3), ((13, 4), 2), ((14, 4), 1)]
+1242 reconstructions passed, with sharp precision witnesses through depth 10
+XY, three layers: [0, 0, 8] -> {(1, 1): 1}
+33 settings, two successive halvings checked. Half residues at 0,1,2 are 0,0,4 mod 8
+square root of -7 checked through 67 binary places
+opposite limits, n = 1..14, nine settings, first differing layers, both XY families and exact finite tails passed
+3 -> 2, degree 1, 2 coefficients, kernel dimension 0
+3 -> 2, degree 2, 3 coefficients, kernel dimension 0
+3 -> 2, degree 3, 4 coefficients, kernel dimension 1
+4 -> 2, degree 1, 3 coefficients, kernel dimension 0
+4 -> 2, degree 2, 6 coefficients, kernel dimension 0
+4 -> 2, degree 3, 10 coefficients, kernel dimension 3
+4 -> 3, degree 1, 3 coefficients, kernel dimension 0
+4 -> 3, degree 2, 6 coefficients, kernel dimension 0
+4 -> 3, degree 3, 10 coefficients, kernel dimension 0
+4 -> 3, degree 4, 15 coefficients, kernel dimension 0
+4 -> 3, degree 5, 21 coefficients, kernel dimension 0
+4 -> 3, degree 6, 28 coefficients, kernel dimension 0
+4 -> 3, degree 7, 36 coefficients, kernel dimension 1
+XYZ check and 1988 distinct leading monomials across nonlinear tests passed
+11 complete C++ squared radii agree in the polynomial chart and digit sweep
+2D depth 1: 2 matched pairs. Earlier prefix sets agree. Deadlines {inf: 2}
+2D depth 2: 32 matched pairs. Earlier prefix sets agree. Deadlines {2: 28, inf: 4}
+2D depth 3: 256 matched pairs. Earlier prefix sets agree. Deadlines {3: 224, 4: 16, inf: 16}
+2D depth 4: 8192 matched pairs. Earlier prefix sets agree. Deadlines {4: 7936, 6: 128, inf: 128}
+2D depth 5: 262144 matched pairs. Earlier prefix sets agree.
+3D depth 1: 2 matched pairs. Earlier prefix sets agree. Deadlines {inf: 2}
+3D depth 2: 128 matched pairs. Earlier prefix sets agree. Deadlines {2: 124, inf: 4}
+3D depth 3: 16384 matched pairs. Earlier prefix sets agree.
+192 completion, parameter and doubling cases in dimensions 1 to 4 passed
+sharp bound witnesses in dimensions 2 to 4, k = 1..6 passed
+12 extremal products and 120 signed finite-difference parity checks passed

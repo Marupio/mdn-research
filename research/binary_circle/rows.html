@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where does a turn live? · The binary MDN circle</title>
+<style>
+:root{--ink:#14333b;--soft:#4c636b;--paper:#f7f6ef;--card:#fffefa;--line:#cad9d5;--green:#00685a;--blue:#315d96;--gold:#ad411c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.46 Lato,Arial,sans-serif}
+main{max-width:1150px;margin:auto;padding:24px 28px 48px}
+a,summary{color:var(--green)}
+header,footer,.bar,.buttons{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,footer,.bar{justify-content:space-between}
+header,footer{font-size:14px}
+header{border-bottom:1px solid var(--ink);padding-bottom:12px}
+footer{border-top:1px solid var(--line);padding-top:15px;margin-top:22px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font:400 32px/1.12 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(37px,5vw,59px);margin:22px 0 12px}
+h2{font-size:clamp(25px,3vw,32px)}
+h3{font-size:24px}
+p+p{margin-top:9px}
+.lead{font-size:19px;max-width:925px}
+.small,figcaption,details{font-size:15px;color:var(--soft)}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:var(--green);font-weight:800}
+button{border:1px solid #aebfba;background:var(--card);color:var(--ink);min-height:40px;font:bold 15px Lato,Arial,sans-serif;padding:7px 12px;border-radius:7px;cursor:pointer}
+button:hover{background:#e5f4ec}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,summary:focus-visible{outline:3px solid #c17536;outline-offset:3px}
+button.primary{background:var(--green);border-color:var(--green);color:white}
+#run{min-width:93px}
+button:disabled{opacity:.45;cursor:default}
+.controls{padding:16px 0 14px;gap:12px}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{padding:21px;border:1px solid var(--line);background:var(--card);border-radius:14px;min-width:0}
+.space{margin:14px 0}
+code,.digits{font:500 .94em "DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+.labeled{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:baseline;gap:5px 3px;margin:12px 0 8px}
+.labeled b{font:italic 21px Georgia,serif}
+.labeled .digits{font-size:14px}
+svg{display:block;width:100%}
+svg text{font:14px Lato,Arial,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+svg text.axis{font:italic 20px Georgia,serif}
+#plane{max-width:470px;margin:0 auto}
+#stats{margin-top:9px}
+.pair{display:flex;align-items:center;justify-content:space-evenly;gap:10px;flex-wrap:wrap}
+.tiles{display:grid;gap:4px;width:100%;max-width:244px;margin:14px auto}
+.tile{font:500 18px monospace;display:grid;place-items:center;aspect-ratio:1;border-radius:6px;color:var(--soft);background:#eef0ec}
+.tile.x{color:var(--green);background:#ddf1e8}
+.tile.y{color:var(--blue);background:#e4edfa}
+.tile.inside{color:var(--gold);background:#ffecdd}
+.tile.one{background:var(--ink);color:white}
+.tile.x.one{background:var(--green)}
+.tile.y.one{background:var(--blue)}
+.tile.inside.one{background:var(--gold)}
+.tile.origin{box-shadow:0 0 0 1.5px var(--ink) inset}
+#buttons button,#address{font-variant-numeric:tabular-nums}
+#buttons button{border-bottom-width:3px}
+#buttons button.x{border-color:var(--green)}
+#buttons button.y{border-color:var(--blue)}
+#buttons button.inside{border-color:var(--gold)}
+.readings{display:grid;gap:9px}
+.readings div{display:grid;gap:2px;font-weight:bold}
+.readings code{letter-spacing:.15em;font-size:17px}
+.x{color:var(--green)}
+.y{color:var(--blue)}
+.inside{color:var(--gold)}
+.rule{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+#status{font-size:16px;margin:8px 0}
+.lower{margin-top:16px;align-items:center}
+#spiral{max-width:450px;margin:auto}
+#spiral text{font-size:13px}
+summary{cursor:pointer;font-weight:bold}
+details{margin-top:18px}
+details p{margin-top:12px;max-width:940px}
+@media(max-width:940px){main{padding:18px 15px 42px;max-width:690px}.spread{grid-template-columns:1fr}.panel{padding:17px}.controls{background:var(--paper);position:sticky;z-index:1;top:0;padding:9px 0;margin-top:12px}.pair{justify-content:space-around}}
+@media(max-width:510px){body{font-size:16px}.lead{font-size:17px}.panel{padding:13px}.buttons{gap:6px}button{padding:6px 9px;font-size:14px}.labeled .digits{font-size:12px}.labeled{grid-template-columns:25px 1fr}.tile{font-size:16px}.tiles{max-width:192px}.pair{gap:3px}.readings{display:flex;flex-flow:row wrap;justify-content:space-evenly;font-size:14px;width:100%}.readings code{font-size:14px}.small,figcaption{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="label">The binary MDN circle</span><a href="orbit.html">Start with the two grids</a></header>
+<h1>Where does a turn live?</h1>
+<p class="lead">One point has two grid coordinates A and B. You can also locate that same point by its squared distances D₁ and D₂ from (1, 0) and (0, 1). Each dot groups points with identical visible digits.</p>
+<p>Start at (1, 0). Press <b>110</b>, then <b>011</b>. Watch the two edges of B. Now press <b>0110</b> and look between those edges.</p>
+<div class="bar controls">
+ <div class="buttons" id="buttons" role="group" aria-label="Apply one rotation">
+  <button class="x" data-index="0">110</button><button class="y" data-index="1">011</button>
+  <button class="inside" data-index="2">0110</button><button class="inside" data-index="3">00110</button>
+  <button data-index="4">¼ turn</button>
+ </div>
+ <div class="buttons"><button class="primary" id="run">Play 110</button><button id="reset">Home</button></div>
+ <div class="buttons" role="group" aria-label="Position layers"><b>A, B layers</b><button id="four">4</button><button id="five">5</button></div>
+</div>
+<div class="spread">
+ <section class="panel">
+  <div class="bar"><h2 id="chartTitle">Distance plane</h2>
+   <div class="buttons" role="group" aria-label="Coordinate system"><button id="ab">A, B</button><button id="dd">D₁, D₂</button></div>
+  </div>
+  <div id="stats" class="small"></div>
+  <svg id="plane" role="img"></svg>
+  <div class="labeled"><b id="a">A</b><span class="digits" id="first"></span><b id="b">B</b><span class="digits" id="second"></span></div>
+  <p class="small" id="caption"></p>
+  <p class="small">Orange marks your point. Green shows the stops reached by continuing with 110 alone. Each row and column names a whole grid prefix. Screen spacing is a drawing choice.</p>
+ </section>
+ <section class="panel">
+  <h2>Can the edges see it?</h2>
+  <p id="frame" class="small space"></p>
+  <div class="pair">
+    <div class="tiles" id="grid" role="img"></div>
+    <div class="readings">
+      <div class="x">Bottom →<code id="x"></code></div>
+      <div class="y">Left ↑<code id="y"></code></div>
+      <div class="inside">Interior<code id="inside"></code></div>
+    </div>
+  </div>
+  <p id="status" aria-live="polite"></p>
+  <div class="rule">
+    <h3>Which turns built this dot?</h3>
+    <div id="address" class="space"></div>
+    <p class="small" id="capacity"></p>
+  </div>
+  <div class="rule">
+    <h3>The angle adds like a grid</h3>
+    <div class="labeled"><b>H</b><span class="digits" id="half"></span></div>
+    <p class="small">H shows six diagonals of the additive half-angle after removing the compass turn. Its first entries may repeat before its later digits do.</p>
+  </div>
+ </section>
+</div>
+<section class="spread panel lower">
+ <div>
+  <div class="bar"><span class="label">Time runs upwards</span><div class="buttons"><button id="go" class="primary">Play 110</button><button id="clear">Home</button></div></div>
+  <svg id="spiral" role="img"></svg>
+  <p id="tick" class="small"></p>
+ </div>
+ <div>
+  <h2>Does the spiral belong to the circle?</h2>
+  <p class="space">Hold the other buttons fixed and count 110 presses. Each mark is one observation. We can recover the stop in this cycle from the bottom edge of B after undoing any quarter-turns. Here we arrange those stops around an ordinary clock and stack successive presses vertically.</p>
+  <div class="buttons" role="group" aria-label="Clock display"><button id="once">One winding</button><button id="triple">Three windings</button></div>
+  <p class="space">Change the winding. The positions on the clock change, even though the grids above stay exactly the same. The repeat time survives both drawings. The dashed spiral interpolates the clock angles. Only the dots are observations.</p>
+  <p class="small">The vertical coordinate uses the press log. Once the camera sees a repeated dot, the grid prefix alone cannot tell how many complete cycles have elapsed.</p>
+ </div>
+</section>
+<details>
+ <summary>How the experiment works</summary>
+ <p>A 110 press uses B = 2X, and 011 uses B = 2Y. Their interior companions use 2XY and 2XY². Each chooses the solution for A near 1. The two extra buttons start on successively deeper rows. 00110 only becomes visible with five layers. The quarter-turn moves the entire walk to another compass group.</p>
+ <p>The labels 110, 011, 0110 and 00110 describe the sole nonzero diagonal of B of a button applied to home. Row and column readings are taken after undoing any quarter-turns. Interior digits are read by increasing height, left to right, omitting both axes. Each count is displayed modulo the visible period of its button.</p>
+ <p>The distance plane uses D₁ = 2 − 2A and D₂ = 2 − 2B. Thus each grid label maps to a unique distance label with one more diagonal. The chart keeps the correspondence, reversing both lists. Bands are labelled by the two-layer compass coordinates or their three-layer images. Fine dots can overlap at five layers.</p>
+ <p>Both pictures use integer convolution, binary carries, and the finite parts of power series valid through the stated cutoffs. Each sweep separates the settled window from all remaining terms. <a href="rows.md">Calculations, proof and checks</a></p>
+</details>
+<footer><span>Two forward directions · binary carry</span><a href="rows.md">Angles, axes and the distance circle</a></footer>
+</main>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const depth=6
+const offset=j=>j*(j+1)/2
+const zero=()=>Array(offset(depth)).fill(0)
+// A slot on layer r at height y represents X^(r-y) Y^y.
+function sweep(input) {
+  const rest=input.slice(),digits=zero()
+  for(let r=0;r<depth;r++) for(let y=0;y<=r;y++){
+    const i=offset(r)+y,c=Math.floor((rest[i]||0)/2)
+    digits[i]=(rest[i]||0)-2*c
+    rest[i]=0
+    const j=offset(r+1)+y
+    rest[j]=(rest[j]||0)+c
+    rest[j+1]=(rest[j+1]||0)+c
+  }
+  return {digits,rest}
+}
+function plus(a,b,f=1) {
+  return Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]||0)+f*(b[i]||0))
+}
+function times(a,b) {
+  const p=Array(offset(2*depth-1)).fill(0)
+  for(let i=0;i<depth;i++) for(let u=0;u<=i;u++) if(a[offset(i)+u]){
+    for(let j=0;j<depth;j++) for(let v=0;v<=j;v++) if(b[offset(j)+v]){
+      p[offset(i+j)+u+v]+=a[offset(i)+u]*b[offset(j)+v]
+    }
+  }
+  return p
+}
+const settle=a=>sweep(a).digits
+const one=zero()
+one[0]=1
+const home=[one,zero()]
+function rotate([a,b],[c,d]){
+  return [settle(plus(times(a,c),times(b,d),-1)),settle(plus(times(a,d),times(b,c)))]
+}
+// For T of order at least one, A=1-2T²-2T⁴ through six layers.
+function principal(t){
+  const t2=settle(times(t,t))
+  return [settle(plus(plus(one,t2,-2),times(t2,t2),-2)),settle(plus(t,t))]
+}
+function distances(p){
+  return p.map(g=>settle(plus(plus(one,one),g,-2)))
+}
+function basis(i,j){
+  const t=zero()
+  t[offset(i+j)+j]=1
+  return t
+}
+const ts=[basis(1,0),basis(0,1),basis(1,1),basis(1,2)]
+// H = T + (2/3)T³ through six layers. 43 is the inverse of 3 modulo 64.
+const angles=ts.map(t=>settle(plus(t,times(t,settle(times(t,t))),86)))
+const turns=[...ts.map(principal),[zero(),one]]
+const powers=turns.map((t,index)=>{
+  const table=[home]
+  const length=[16,16,8,4,4][index]
+  for(let k=1;k<length;k++) table.push(rotate(table[k-1],t))
+  return table
+})
+const names=['110','011','0110','00110','¼']
+const bits=(g,n)=>g.slice(0,offset(n)).join('')
+const words=(g,n)=>Array.from({length:n},(_,j)=>g.slice(offset(j),offset(j+1)).join('')).join(' ')
+const lookup=(p,n)=>p.map(g=>bits(g,n)).join('/')
+const period=n=>2**(n-2)
+const cycles=n=>[period(n),period(n),period(n)/2,period(n)/4,4]
+function state(c){
+  let base=home,h=zero()
+  for(let j=0;j<4;j++){
+    base=rotate(base,powers[j][c[j]%powers[j].length])
+    h=settle(plus(h,angles[j],c[j]%64))
+  }
+  const p=rotate(base,powers[4][c[4]%4])
+  return {base,p,d:distances(p),h}
+}
+// Enumerate the complete circle independently of the button order.
+function chart(n){
+  const points=[],labels=new Map()
+  for(let i=0;i<2**(offset(n-1)-1);i++){
+    const t=zero()
+    for(let j=1;j<offset(n-1);j++)t[j]=(i>>(j-1))&1
+    let p=principal(t)
+    for(let k=0;k<4;k++){
+      const d=distances(p)
+      for(let j=0;j<2;j++) labels.set(bits(p[j],n),bits(d[j],n+1))
+      points.push({p,d})
+      p=rotate(p,turns[4])
+    }
+  }
+  const keys=[...labels.keys()].sort()
+  const groups=['111','000','100'].map(s=>keys.filter(k=>k.startsWith(s)))
+  const half=groups[1].length/2
+  groups[1]=groups[1].slice(half).concat(groups[1].slice(0,half))
+  const position=new Map(),distance=new Map()
+  const bands=[[0,.21],[.24,.76],[.79,1]]
+  groups.forEach((group,j)=>group.forEach((k,i)=>{
+    const [l,r]=bands[j],v=l+(r-l)*(i+.5)/group.length
+    position.set(k,v)
+    distance.set(labels.get(k),1-v)
+  }))
+  return {points,position,distance,bands}
+}
+const maps={4:chart(4),5:chart(5)}
+let n=4,dd=true,c=[0,0,0,0,0],wind=1,timer=null
+function svgNode(svg,tag,attrs,text){
+  const z=document.createElementNS('http://www.w3.org/2000/svg',tag)
+  for(const [k,v] of Object.entries(attrs))z.setAttribute(k,v)
+  if(text!==undefined)z.textContent=text
+  svg.append(z)
+}
+function label(svg,x,y,s,cls=''){
+  svgNode(svg,'text',{x,y,class:cls,'text-anchor':'middle'},s)
+}
+function drawPlane(now){
+  const svg=el('plane'),w=svg.clientWidth
+  if(!w)return
+  const left=47,span=w-58,bottom=span+8
+  svg.setAttribute('viewBox','0 0 '+w+' '+(bottom+47))
+  svg.replaceChildren()
+  const {points,position,distance,bands}=maps[n]
+  const axis=dd?['0','2','4']:['−1','0','+1']
+  const scale=dd?distance:position
+  function project(o){
+    const [a,b]=dd?o.d:o.p
+    return [left+span*scale.get(bits(a,n+Number(dd))),bottom-span*scale.get(bits(b,n+Number(dd)))]
+  }
+  for(let i=0;i<3;i++){
+    const [l,r]=bands[i],v=span*(l+r)/2
+    label(svg,left+v,bottom+18,axis[i])
+    label(svg,left-14,bottom-v+5,axis[i])
+    for(const j of i===1?[0,2]:[1]){
+      const [a,b]=bands[j]
+      svgNode(svg,'rect',{x:left+l*span,y:bottom-b*span,width:(r-l)*span,height:(b-a)*span,fill:'#edf2ef',rx:4})
+    }
+  }
+  label(svg,left+span/2,bottom+40,dd?'D₁':'A','axis')
+  label(svg,10,bottom-span/2+5,dd?'D₂':'B','axis')
+  label(svg,left+span/2,bottom-span/2+5,dd?'(2, 2)':'(0, 0)')
+  for(const o of points){
+    const [cx,cy]=project(o)
+    svgNode(svg,'circle',{cx,cy,r:n===4?Math.min(2.6,span/165):Math.max(.4,span/1200),fill:'#76928b'})
+  }
+  for(let i=0;i<period(n);i++){
+    const [cx,cy]=project(state([i,...c.slice(1)]))
+    svgNode(svg,'circle',{cx,cy,r:n===4?4.9:2.8,fill:'#00685a'})
+  }
+  const [cx,cy]=project(now)
+  svgNode(svg,'path',{d:'M'+left+' '+cy+'H'+cx+'V'+bottom,fill:'none',stroke:'#ad411c','stroke-dasharray':'2 3'})
+  svgNode(svg,'circle',{cx,cy,r:6,stroke:'#fffefa','stroke-width':2,fill:'#ad411c'})
+  const coords=dd?now.d:now.p,m=n+Number(dd)
+  svg.setAttribute('aria-label',points.length+' dots. Selected coordinates '+lookup(coords,m))
+  el('stats').textContent=points.length.toLocaleString('en-US')+' dots · '+m+' layers on each axis · '+period(n)+' stops on this route'
+  el('first').textContent=words(coords[0],m)
+  el('second').textContent=words(coords[1],m)
+  el('a').textContent=dd?'D₁':'A'
+  el('b').textContent=dd?'D₂':'B'
+  el('chartTitle').textContent=dd?'Distance plane':'Position plane'
+  el('caption').textContent=dd?'Each squared distance needs one more diagonal. Both label lists are reversed to follow D₁ = 2 − 2A and D₂ = 2 − 2B.':'The groups labelled −1, 0 and +1 use the first two layers. Switch to D₁, D₂ to follow the same point.'
+}
+function drawGrid(now){
+  const b=now.base[1],box=el('grid'),inside=[]
+  const cell=(x,y)=>b[offset(x+y)+y]
+  const edge=vertical=>Array.from({length:n},(_,j)=>vertical?cell(0,j):cell(j,0)).join('')
+  box.style.gridTemplateColumns='repeat('+n+',1fr)'
+  box.replaceChildren()
+  for(let y=0;y<n;y++)for(let x=0;x<n-y;x++){
+    const cls=y===0?(x?'x':'origin'):(x?'inside':'y')
+    const tile=document.createElement('span'),v=cell(x,y)
+    tile.style.gridArea=(n-y)+' / '+(x+1)
+    tile.className='tile '+cls+(v?' one':'')
+    tile.textContent=v
+    box.append(tile)
+    if(x&&y)inside.push(v)
+  }
+  box.setAttribute('aria-label','B after undoing compass, diagonals '+words(b,n))
+  el('x').textContent=edge(false)
+  el('y').textContent=edge(true)
+  el('inside').textContent=inside.join('')
+  el('frame').textContent=c[4]%4?'B after undoing '+(c[4]%4)+' quarter-turns. Unity is at the bottom left.':'This is B. Unity is at the bottom left. The X row runs right and the Y column runs up.'
+  el('half').textContent=words(now.h,depth)
+  const sizes=cycles(n)
+  el('address').textContent=names.map((name,i)=>[name,c[i]%sizes[i]]).filter((v,i)=>sizes[i]>1).map(([name,k])=>name+' × '+k).join('   ·   ')
+  el('capacity').textContent=sizes.filter(x=>x>1).join(' × ')+' = '+maps[n].points.length.toLocaleString('en-US')+' possible addresses. Counts wrap at the visible period of each turn.'
+}
+function drawTime(){
+  const svg=el('spiral'),w=svg.clientWidth
+  if(!w)return
+  const start=Math.floor(c[0]/16)*16,end=start+16,p=period(n)
+  const rx=(w-100)*.46,mid=w/2+9,ry=18,h=20
+  svg.replaceChildren()
+  svg.setAttribute('viewBox','0 0 '+w+' 392')
+  svg.setAttribute('aria-label','Time from '+start+' to '+end+' presses of 110, clock step '+wind+' modulo '+p)
+  const y=k=>354-(k-start)*h
+  const pos=k=>{
+    const t=k*2*Math.PI*wind/p+.36
+    return [mid+rx*Math.cos(t),y(k)+ry*Math.sin(t)]
+  }
+  svgNode(svg,'path',{d:'M35 355V23m-5 6l5 -6 5 6',stroke:'#76928b',fill:'none'})
+  for(let k=start;k<=end;k+=p){
+    label(svg,13,y(k)+5,k)
+    svgNode(svg,'ellipse',{cx:mid,cy:y(k),rx,ry,fill:'none',stroke:'#b6cdc5','stroke-dasharray':'4 4'})
+  }
+  const pts=Array.from({length:17},(_,i)=>pos(i+start))
+  const trace=Array.from({length:16*40+1},(_,i)=>pos(i/40))
+  svgNode(svg,'polyline',{points:trace.map(p=>p.join(',')).join(' '),stroke:'#618d87','stroke-dasharray':'4 3','stroke-width':1.5,fill:'none'})
+  pts.forEach(([cx,cy],i)=>{
+    const k=start+i
+    svgNode(svg,'circle',{cx,cy,r:k===c[0]?8:5,fill:k===c[0]?'#ad411c':k<c[0]?'#00685a':'#fffefa',stroke:k===c[0]?'#fffefa':'#00685a','stroke-width':1.6})
+  })
+  el('tick').textContent=c[0]+' presses of 110 · Clock slot '+((wind*c[0])%p)+' of 0–'+(p-1)+'. Open dots show future steps.'
+}
+function render(msg){
+  const now=state(c)
+  for(const [id,chosen] of Object.entries({four:n===4,five:n===5,ab:!dd,dd,once:wind===1,triple:wind===3})){
+    el(id).setAttribute('aria-pressed',String(chosen))
+  }
+  el('buttons').children[3].disabled=n===4
+  if(msg)el('status').textContent=msg
+  drawGrid(now)
+  drawPlane(now)
+  drawTime()
+}
+function pause(){
+  clearInterval(timer)
+  timer=null
+  el('run').textContent=el('go').textContent='Play 110'
+}
+function step(i){
+  c[i]++
+  render(['110 changes the bottom row. The left column stays fixed.','011 changes the left column. The bottom row stays fixed.','Both edges stay fixed. Look at row 1, just above the bottom.','Both edges and row 1 stay fixed. Look at row 2.','The compass changes. Undoing it gives the same B as before.'][i])
+}
+function reset(){
+  pause()
+  c=[0,0,0,0,0]
+  render('At home both edges and the interior are empty.')
+}
+function run(){
+  if(timer!==null){pause();return}
+  el('run').textContent=el('go').textContent='Pause'
+  step(0)
+  timer=setInterval(()=>step(0),1350)
+}
+for(const button of el('buttons').children)button.onclick=()=>{pause();step(+button.dataset.index)}
+el('run').onclick=el('go').onclick=run
+el('reset').onclick=el('clear').onclick=reset
+el('four').onclick=()=>{n=4;render('Four layers expose one independent interior button.')}
+el('five').onclick=()=>{n=5;render('Five layers expose a second interior button, 00110.')}
+el('ab').onclick=()=>{dd=false;render()}
+el('dd').onclick=()=>{dd=true;render()}
+el('once').onclick=()=>{wind=1;render()}
+el('triple').onclick=()=>{wind=3;render()}
+window.addEventListener('resize',()=>render())
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+reset()
+</script>
+</body>
+</html>

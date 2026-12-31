@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One point, several rates · Binary MDN circle</title>
+<style>
+:root{--foreground:#14333b;--muted-foreground:#526a71;--background:#fffefa;--line:#cad9d5;--viz-series-1:#00685a;--viz-series-2:#b94417;--paper:#f7f6ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--foreground);font:17px/1.45 Lato,Arial,sans-serif}
+main{max-width:1130px;margin:auto;padding:22px 26px 48px}
+a,summary{color:var(--viz-series-1)}
+header,footer,.line,.choices,.reading,.modes,.group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.line,.choices{justify-content:space-between}
+header,footer{font-size:14px}
+header{border-bottom:1px solid var(--foreground);padding-bottom:12px}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:25px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font:400 30px/1.12 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(38px,5vw,58px);margin:22px 0 11px}
+h2{font-size:clamp(24px,2.8vw,31px)}
+h3{font-size:23px}
+.lead{font-size:19px;max-width:940px}
+.small,figcaption{font-size:15px;color:var(--muted-foreground)}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:var(--viz-series-1);font-weight:800}
+button,select,input{font:inherit;color:inherit;accent-color:var(--viz-series-1);min-width:0}
+select,button,input[type=text]{border:1px solid #afc4bd;border-radius:7px;padding:7px 11px;min-height:40px;background:var(--background);max-width:100%}
+button,select,input[type=range]{cursor:pointer}
+button:hover,select:hover{background:#e5f4ec}
+button,select{font:600 15px Lato,Arial,sans-serif}
+button[aria-pressed=true]{background:var(--foreground);color:white;border-color:var(--foreground)}
+button.primary{background:var(--viz-series-1);border-color:var(--viz-series-1);color:white;min-width:75px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ce8534;outline-offset:3px}
+.choices{margin:22px 0 13px}
+.choices label{display:flex;align-items:center;gap:8px;font-size:15px}
+.work{display:grid;grid-template-columns:1.18fr 1fr;gap:16px}
+.panel{padding:20px;border:1px solid var(--line);background:var(--background);border-radius:14px;min-width:0}
+.cut{margin-top:16px}
+.stack{display:grid;gap:12px;align-content:start}
+.path{display:block;width:100%;height:470px;font-variant-numeric:tabular-nums}
+.rail{display:grid;align-items:center;gap:12px;grid-template-columns:auto auto 1fr}
+.rail input{width:100%;margin:0}
+.rail label{font-variant-numeric:tabular-nums;font-size:15px;min-width:47px}
+.trace{color:var(--viz-series-1)}
+.current,[role=alert]{color:var(--viz-series-2)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:left}
+th{font:600 14px Lato,Arial,sans-serif;color:var(--muted-foreground)}
+.text-center{text-align:center}
+input[type=text]{font:16px monospace;width:100%;padding:5px 7px;min-height:35px}
+.rate-key,code{font:500 .93em ui-monospace,monospace}
+.reading{flex-wrap:nowrap;white-space:nowrap;font-size:15px}
+.reading svg{flex:none}
+.edit{width:32%}
+.word{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:baseline}
+.word code{font-size:14px;overflow-wrap:anywhere}
+.word i{font:italic 22px Georgia,serif}
+.triplet{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center}
+.tiles{display:grid;gap:4px;margin:16px auto 0;width:100%;max-width:225px}
+.tiles span{display:grid;place-items:center;background:#e8efeb;color:#4c636b;font:15px ui-monospace,monospace;aspect-ratio:1;border-radius:4px}
+.tiles .on{background:var(--viz-series-1);color:white}
+.tiles .origin{box-shadow:inset 0 0 0 1.5px var(--foreground)}
+.tiles .out{visibility:hidden}
+.note{max-width:920px;margin:24px 0 0}
+@media(max-width:840px){
+  main{padding:16px}
+  .work{grid-template-columns:minmax(0,1fr)}
+  .path{height:410px}
+  .tiles{gap:2px}
+}
+@media(max-width:580px){
+  main{padding:14px 10px 30px}
+  .panel{padding:13px 10px}
+  .triplet{grid-template-columns:1fr}
+  .choices label{flex-wrap:wrap}
+  .path{height:364px}
+  .edit{width:26%}
+  .reading{gap:3px;font-size:13px}
+  .rate-key{font-size:12px}
+  th,td{padding:6px 3px}
+  .modes{gap:6px}
+}
+</style>
+</head>
+<body>
+<main id="mdn-rate-path">
+<header><span class="label">Binary MDN circle</span><a href="rows.html">Back to the row turns</a></header>
+<h1>One point, several rates</h1>
+<p class="lead">Start at (1, 0). Each tick, turn by <b>110</b> once, undo <b>011</b> twice, apply <b>0110</b> three times and undo <b>00110</b> once. All four act on the same point. Each dot records the visible digits of its two MDNs, A and B.</p>
+<div class="choices">
+  <div class="group">
+    <label>Rates per tick
+      <select data-preset>
+        <option value="mixed">Four different rates</option>
+        <option value="two">Same walk with two rates</option>
+        <option value="single">110 alone</option>
+        <option value="interior">0110 alone</option>
+        <option value="shift">Y × 110</option>
+        <option value="cancel">Y × 110 − 0110</option>
+        <option value="carry">(X + Y) × 110</option>
+        <option value="custom" disabled>Custom rates</option>
+      </select>
+    </label>
+    <label>Visible layers
+      <select data-depth>
+        <option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option>
+      </select>
+    </label>
+  </div>
+  <div class="group"><strong data-period aria-live="polite"></strong> · <span data-state></span></div>
+</div>
+<div class="work">
+  <figure class="panel stack">
+    <div class="line">
+      <h2>Time upward</h2>
+      <div class="modes" role="group" aria-label="Horizontal position">
+        <button type="button" data-mode="clocks">Clock sum</button>
+        <button type="button" data-mode="grids">A, B slots</button>
+      </div>
+    </div>
+    <svg class="path" role="img" data-path></svg>
+    <div class="rail">
+      <button class="primary" type="button" data-play>Play</button>
+      <label for="moment">Tick <span data-tick></span></label>
+      <input type="range" min="0" max="16" step="1" value="9" data-time id="moment">
+    </div>
+    <div class="rail" id="bearing-row">
+      <label for="bearing">Clock view</label><span id="degrees">−32°</span>
+      <input type="range" min="-180" max="180" step="1" value="-32" id="bearing">
+    </div>
+    <div class="line small">
+      <span class="trace">● Visited</span><span class="current">● Current</span><span class="trace">○ Future</span>
+    </div>
+    <figcaption id="caption"></figcaption>
+  </figure>
+  <section class="panel stack">
+    <h2>Turns per tick</h2>
+    <p class="small">Edit a rate to recompute the walk from home. Try <code>−2</code>, <code>Y</code>, <code>X+Y</code> or <code>XY^2</code>. Each turn is named by the first occupied diagonal of its B grid.</p>
+    <table>
+      <colgroup><col><col class="edit"><col><col></colgroup>
+      <thead><tr><th>Turn</th><th>Rate</th><th class="text-center">Net</th><th>Clock</th></tr></thead>
+      <tbody data-rates></tbody>
+    </table>
+    <code class="small" style="overflow-wrap:anywhere" data-long hidden></code>
+    <div role="alert" class="small" data-error hidden></div>
+    <p class="small"><b>Net</b> gives equivalent forward presses per tick after all the rates combine. The clock gives the current count and its cycle length. Going back two places on an eight-stop clock advances it six places.</p>
+    <h3>Visible point</h3>
+    <div class="word"><i>A</i><code data-a></code><i>B</i><code data-b></code></div>
+    <p class="small">Each group reads one diagonal from the X end. Two points look alike here whenever both sets of visible digits agree.</p>
+    <p id="example"></p>
+  </section>
+</div>
+<section class="panel stack cut">
+  <h2>What moves in the grids?</h2>
+  <p>Pick <b>Y × 110 − 0110</b>. It opens at tick 1 with six layers. Add the seventh and watch B. The two turns agree in every earlier layer. Their difference gives two new digits.</p>
+  <div class="triplet">
+    <div><h3>Half-angle added per tick</h3><div class="tiles" id="omega"></div></div>
+    <div><h3>Coordinate A</h3><div class="tiles" id="a-grid"></div></div>
+    <div><h3>Coordinate B</h3><div class="tiles" id="b-grid"></div></div>
+  </div>
+  <p class="small">Unity is at bottom left. X runs right, Y runs up. The highlighted cells are ones. One fewer layer of the half-angle suffices because its first effect on B is doubled, carrying one layer outward. Unshown cells are outside this view.</p>
+</section>
+<section class="note stack">
+  <h2>Can a rate itself be an MDN?</h2>
+  <p>Yes, if the rate multiplies the turn’s additive half-angle. The multiplier Y shifts the angle up one row. It can change several clocks at once. X + Y doubles the angle by the binary carry rule. The compass stays fixed throughout this experiment.</p>
+  <p>Switch between <b>Four different rates</b> and <b>Same walk with two rates</b>. The interior rate inputs go to zero. The net presses, both grids and the entire walk stay the same through all eight layers. We have moved the information into the first rate.</p>
+  <p>The input accepts signed sums of terms in X then Y, with up to three digits per coefficient and total degree at most seven per term. The 256-character limit allows all visible grids here to be written as sums of occupied cells. Raising the layer count reveals further controls. Lowering it preserves their settings.</p>
+</section>
+<footer><a href="velocity.md">Why the seventh layer moves</a><span>Binary forward grids · Integer time</span><a href="orbit.html">The A, B plane</a></footer>
+</main>
+<script src="velocity.js"></script>
+<script src="velocity-view.js"></script>
+<script>
+const id=key=>document.getElementById(key)
+const path=document.querySelector('[data-path]')
+let currentView
+function showGrid(key,grid,n) {
+  const holder=id(key),words=velocity.layers(grid,n)
+  holder.style.gridTemplateColumns='repeat('+n+',1fr)'
+  const tiles=[]
+  for(let y=n-1;y>=0;y--)for(let x=0;x<n;x++){
+    const digit=words[x+y]?.[y]
+    const name=digit===undefined?'out':(digit==='1'?'on':'')+(x+y===0?' origin':'')
+    tiles.push('<span class="'+name+'">'+(digit??'')+'</span>')
+  }
+  holder.innerHTML=tiles.join('')
+}
+function showDigits(walk,k,mode){
+  currentView=[path,walk,k,mode]
+  const sample=walk.samples[k%64],n=walk.n
+  showGrid('omega',walk.omega,n-1)
+  showGrid('a-grid',sample.a,n)
+  showGrid('b-grid',sample.b,n)
+  id('bearing-row').style.display=mode==='clocks'?'grid':'none'
+  id('caption').textContent=(mode==='clocks'?
+    'The orange segments add the moving clock hands tip to tail. Each successive clock is drawn 72% as long as its predecessor, then the overall size is normalised. Different points can overlap. ':
+    'Each distinct A and B word visited in this cycle gets an equally spaced slot in binary dictionary order. The ranks are recomputed for each walk. ')+
+    'Lines show the order of the ticks. Spacing on the page is a drawing choice.'
+  const lead=velocity.first(walk.samples[1].b)
+  id('example').textContent=lead>=0&&lead<n?
+    'After one tick, B first changes on layer '+lead+' (counting from zero). Each doubling of the tick count moves that first change one layer farther out.':
+    'The visible point stays at home. Any movement must lie beyond these '+n+' layers.'
+}
+id('bearing').addEventListener('input',e=>{
+  path.dataset.bearing=e.target.value
+  id('degrees').textContent=e.target.value+'°'
+  drawVelocityPath(...currentView)
+})
+mountVelocity(id('mdn-rate-path'),showDigits)
+</script>
+</body>
+</html>

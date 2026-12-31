@@ -1,0 +1,6 @@
+L 4 degree 6 symmetric True reach 74 threshold 32243721900687162958096
+16 tuned stencils checked
+L 3 degree 4 symmetric False reach 46 threshold 37728400644
+8 tuned stencils checked
+L 1 degree 8 symmetric True reach 40 threshold 18086266663324153558528425984
+24 tuned stencils checked

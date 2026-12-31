@@ -1,0 +1,480 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.06in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{123E56}
+\definecolor{accent}{HTML}{006957}
+\usepackage[colorlinks,linkcolor=ink,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={The cost of superposing chip piles on the directed quadrant}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Directed chip-firing on the quadrant}
+\fancyhead[R]{\small\color{ink}Research note}
+\fancyfoot[L]{\footnotesize\color{ink}Draft for independent review\quad /\quad 20 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil#1\right\rceil}
+\newcommand{\topic}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip\noindent\ignorespaces}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\usepackage{tikz}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\paircount}{D}
+\newcommand{\area}{A}
+\begin{document}
+{\LARGE\bfseries\color{ink}The cost of superposing chip piles\\[3pt]on the directed quadrant\par}
+\medskip
+\noindent\textbf{Abstract.}
+When several piles stabilize separately, the sum of their stable configurations
+can still require many firings. We give an exact decomposition of the extra
+firings into one pass through a staircase of lattice sites and the
+stabilization of an explicit remainder. For equal piles on one diagonal,
+we characterize equality in a
+lower bound that counts both the area and the initial pairs. For equal gaps of at least two within the spread, the first two
+entries of one row decide equality. For piles of four or five chips we obtain the exact cost for arbitrary gaps.
+
+\topic{Three piles of four chips}
+At a site of $\ZZ_{\ge0}^2$, a firing sends one chip east and one north,
+consuming two. We start on an empty quadrant, with no incoming chips
+from outside. A stable configuration has at most one chip per site.
+Four chips at the origin leave one at each of
+$(0,2),(1,2),(2,1),(2,0)$.
+
+Place four chips at each of $(0,3),(1,2),(3,0)$. Shift the stable
+four-chip pattern to each starting site and add. There are two sites
+with two chips each. Firing them creates new pairs. In all, seven extra
+firings are needed, one at every site of the shaded region.
+\begin{center}
+\begin{tikzpicture}[x=0.49cm,y=0.49cm,font=\small]
+\foreach \j/\title in {0/{After separate runs},1/{Extra firings},2/{After the joint run}}{
+  \begin{scope}[shift={(9*\j,0)}]
+  \fill[accent!13] (1.5,3.5)--(2.5,3.5)--(2.5,1.5)--(4.5,1.5)--(4.5,4.5)--(1.5,4.5)--cycle;
+  \foreach \t in {0,...,6}{\draw[ink!22,very thin] (\t-.5,-.5)--(\t-.5,5.5) (-.5,\t-.5)--(5.5,\t-.5);}
+  \foreach \k in {0,...,5}{
+    \node[font=\scriptsize,text=ink] at (\k,-1) {\k};
+    \node[font=\scriptsize,text=ink] at (-1,\k) {\k};
+  }
+  \node[font=\small\bfseries,text=ink] at (2.5,6.45) {\title};
+  \ifnum\j=0
+   \foreach \a/\b in {0/5,1/5,2/3,1/4,3/3,4/2,5/1,5/0}
+     \fill[ink] (\a,\b) circle (3pt);
+   \foreach \a/\b in {2/4,3/2}
+     \node[font=\bfseries,text=accent] at (\a,\b) {2};
+  \fi
+  \ifnum\j=1
+   \foreach \a/\b in {2/4,3/4,4/4,3/3,4/3,3/2,4/2}
+     \node[font=\bfseries,text=accent] at (\a,\b) {1};
+  \fi
+  \ifnum\j=2
+   \foreach \a/\b in {0/5,1/5,2/3,1/4,5/1,5/0,2/5,3/5,4/5,5/2,5/3,5/4}
+     \fill[ink] (\a,\b) circle (3pt);
+  \fi
+  \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+\noindent\small
+Each square represents one site, with $x$ increasing rightwards and $y$
+upwards. The outer panels show chips, with one dot for one chip and a
+numeral for two. The middle panel counts extra firings. The shading
+marks the same seven sites throughout.
+\normalsize
+
+\topic{How to count the extra work}
+Write $q(U)$ for the sitewise firing counts needed to stabilize a finite
+nonnegative input $U$, and $|q(U)|$ for their sum. Processing sites in order
+of $x+y$ determines the counts uniquely. Each site fires once per pair
+available from its input and the firings of its two parents. Stabilization
+terminates because beyond the last input row the total arriving cannot
+increase. If it stayed positive forever, eventually all counts would be
+even and the rightmost positive count would halve at every step.
+Consequently we may stabilize each pile first, then stabilize the
+overlay $U$ of the resulting displays. Each separate firing remains legal
+in this order. The extra work is exactly $E=|q(U)|$.
+
+\newpage
+\topic{A staircase exchange}
+Let $s\ge2$ stable displays have corners $(a_i,b_i)$, $0\le i<s$, with
+$a_i$ strictly increasing and $b_i$ strictly decreasing. Write $l=s-1$.
+Display $i$ lies in $x\le a_i,\ y\le b_i$ and omits the corner itself.
+All intervals below contain integers and exclude their right endpoints.
+
+For $0\le i<l$, assume that display $i$ has one chip at every site of
+$\{a_i\}\times[b_{i+1},b_i)$ and display $i+1$ has one at every site of
+$[a_i,a_{i+1})\times\{b_{i+1}\}$. Let $I$ count these prescribed chips
+with multiplicity. Thus $I(a_i,b_{i+1})=2$. Define the staircase $S$
+and its outgoing boundary $O$ by
+\begin{align*}
+ S&=\bigcup_{0\le i<l}[a_i,a_{i+1})\times[b_{i+1},b_0),\\
+ O&=\ind_{[a_0,a_l)\times\{b_0\}}+\ind_{\{a_l\}\times[b_l,b_0)} .
+\end{align*}
+Write $A=|S|=\sum_{i<l}(a_{i+1}-a_i)(b_0-b_{i+1})$ and
+$D=\sum_z\fl{U(z)/2}$, the number of disjoint pairs initially available
+in the overlay. A site of multiplicity four contributes two to $D$.
+
+The one-pass mechanism is the classical burning configuration of
+an Eulerian digraph with sink~\cite[Lemmas 4.1 and 4.2]{burn}.
+Identify all exits from $S$ with one sink. Add an incoming edge
+from the sink for each missing parent, balancing each vertex.
+The interior is acyclic. The burning configuration on it is exactly
+$I$. We give a direct argument to keep track of the individual
+exit sites and of additional chips outside $S$.
+
+\begin{theorem}\label{exchange}
+Put $V=U-I+O$. The extra firing counts and their total satisfy
+\[
+ q(U)=\ind_S+q(V),\qquad E\ge A+D-l .
+\]
+Equality holds precisely when, for every site $z$ with west and south
+neighbours $w$ and $u$, taking outside values to be zero,
+\begin{equation}\label{local}
+ (V(z)\bmod 2)+\fl{V(w)/2}+\fl{V(u)/2}\le1.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Each nonempty row or column of $S$ is an interval. Its first site
+has one chip prescribed by $I$ for the missing predecessor in that
+direction. Thus the number of missing parents of a site of $S$ equals
+its multiplicity in $I$. Visit $S$ in increasing order of $x+y$,
+firing each site once. This is legal, since each parent in $S$ supplies
+one chip. The last site of each row sends one east, and the last of
+each column sends one north, producing exactly $O$. The remaining
+configuration is $V$, proving the identity.
+
+In strip $i$ of $S$, only displays $i$ and $i+1$ can occur. The former
+can contribute only at $x=a_i$, the latter only at $y=b_{i+1}$.
+Thus $U=I$ on $S$, and $O$ lies entirely outside the displays.
+Exactly $l$ initial pairs were removed. Firing the $D-l$ pairs
+already in $V$ leaves the left side of~\eqref{local} at each site.
+This is a legal pass, and it finishes the process exactly when all
+these values are at most one.
+\end{proof}
+
+\newpage
+\topic{The input supplied by one pile}
+Let $M\ge2$ chips start at the origin. A row is the set of sites at
+a fixed $t=x+y$. Its width counts sites receiving any chips, including
+those passing everything on. Let $W+1$ be the greatest such width.
+On row $t$ use the position $d=x-y$ in steps of two.
+
+Inagaki, Khovanova and Luo~\cite{ikl} study powers of two. Their
+Conjecture~7.3 concerns the length of the final descent. Saito~\cite{saito}
+gives a proof using excess above the minimal rows. Norris~\cite[Theorem
+1.3]{norris} gives the all-integer result. We include the needed form
+for clarity. The differences below express the same interior shape
+restriction as successive differences of Saito's rounded excess.
+
+\begin{lemma}\label{pile}
+The last nonempty row is $N=2k-1$ for some $k$. The final $W$ rows
+have widths $W+1,W,\ldots,2$. On the row of this suffix with width
+$r+1$ the arrivals are $\min(r,r+1-|d|)$ for $|d|\le r$ of the allowed
+parity. The stable display has corner $(k,k)$ and both arms of length
+$W$ filled. Every earlier maximum is followed two rows later by
+another maximum. At a maximum the end count is one. Immediately
+after any earlier maximum the end count is two or three.
+\end{lemma}
+\begin{proof}
+Let $q_t(d)$ count firings, extended by zero away from the row.
+Initially $q_0(0)=\fl{M/2}$. For $d\ge0$ of the right parity set
+$p_t(d)=q_t(d)-q_t(d+2)$ and take $p_t(-1)=0$ by reflection when
+$t$ is odd. Subtracting two rounded means gives
+\[
+ q_{t+1}(d)=\fl{\frac{q_t(d-1)+q_t(d+1)}2},\quad
+ p_{t+1}(d)=\fl{\frac{p_t(d-1)}2}+\ce{\frac{p_t(d+1)}2}.
+\]
+Positive differences fill all positions from the centre to an edge
+$R$. After a difference of at least two, every farther difference
+through $R-2$ is at least two. Indeed this holds initially. The
+inward terms fill through $R-1$, and $R+1$ is reached exactly when
+$p_t(R)\ge2$. If $p_{t+1}(d)\ge2$, then $p_t(d-1)\ge2$ or $p_t(d+1)\ge3$.
+For a farther positive position $e$ strictly inside the new edge,
+$d+1\le e-1<R$ and $e+1\le R$. Induction gives $p_t(e-1)\ge2$,
+so both terms at $e$ are positive.
+
+If the edge retreats and some difference exceeds one, $p_t(R-2)\ge2$
+and $p_t(R)=1$, giving $p_{t+1}(R-1)\ge2$ and immediate recovery.
+Otherwise a retreat moves a row of ones inward until extinction.
+The firing width is $R+1$ by summation, feeding $R+2$ sites. Thus
+the last greatest edge starts the final descent. The final firing is
+a singleton at the centre on an even row. Summing the unit differences
+gives firing counts $(r+1-|d|)/2$ on $|d|\le r-1$ just before width
+$r+1$. Adding adjacent counts gives the stated arrivals.
+
+\newpage
+Every reached row has maximum $|d|$ at most $N+1-t$, since it can shrink by
+at most one per step. Hence $x,y\le k$ and $(k,k)$ is empty. On the
+last $W$ rows the endpoints have one chip each, filling both arms.
+At any maximum the end count is one, since two would widen the next
+row. An earlier maximum must therefore recover in two steps. The
+intervening edge must fire and feed one chip to the restored extreme,
+so its count is two or three.
+\end{proof}
+
+\topic{Sharpness for piles on a diagonal}
+Put $s$ piles of $M$ chips on a common diagonal, ordered by increasing
+$x$. Write $g_i$ for the difference of successive $x$ coordinates,
+$0\le i<l=s-1$. The corners are the starting sites translated by
+$(k,k)$. For two piles a gap greater than $W$ makes the arrival
+intervals disjoint on every row. For gaps at most $W$ the arms
+supply precisely the hypotheses of Theorem~\ref{exchange}.
+
+\begin{theorem}\label{sharp}
+Suppose $1\le g_i\le W$ for every $i$. Then
+\[
+ E\ \ge\ \frac{(\sum_i g_i)^2+\sum_i g_i^2}{2}+D-l .
+\]
+Equality holds if and only if at least one of the following holds.
+\begin{enumerate}
+\item Every gap equals $W$ and, after each maximum except the last,
+the next arrival row of one pile has end count two.
+\item $M\in\{4,5\}$ and there are no three consecutive gaps of one.
+\end{enumerate}
+In fact, for $M\in\{4,5\}$ the exact total is
+\[
+ E=A+\sum_{\text{runs}}\binom{r}{2},
+\]
+where $r$ is the number of gaps in a maximal run of ones.
+\end{theorem}
+\begin{proof}
+Substitute $a_{i+1}-a_i=b_i-b_{i+1}=g_i$ in Theorem~\ref{exchange}
+to obtain the area term. Count rows relative to the common starting
+diagonal. An inner corner $C_i=(a_i,b_{i+1})$ is on row $2k-g_i$.
+Both its parents, and all their predecessors, lie outside $S$ and
+outside $O$. Thus $V=U$ at those sites.
+
+\emph{All gaps equal $W$.}
+Only neighbours can share a site, and then only at a maximum.
+Each maximum gives one contact per neighbouring pair. The last
+contacts are the inner corners, removed in $V$. Each earlier contact
+has two children on the next row. Each child lies at one copy's
+inner-facing end and receives its stable digit, zero for edge count
+two and one for three. These children are distinct across contacts.
+Indeed the maxima are two rows apart, and simultaneous contacts are
+$W$ sites apart. If $W=1$ there is only the last maximum, since the
+first row of width two must already end in ones.
+Thus~\eqref{local} holds exactly in case 1.
+
+\newpage
+\emph{A smaller gap $g=g_i\ge2$.}
+On the row before $C_i$ the two copies have width $g+2$.
+The two shared sites are the parents of $C_i$. Their indices in the
+left and right copies, counted from zero, are $(g,0)$ and $(g+1,1)$.
+By Lemma~\ref{pile} the end and next-to-end arrivals are one and
+three respectively. All four digits are one. Hence each parent contains at least one pair in $V$,
+violating~\eqref{local} at $C_i$.
+
+\emph{A unit gap with $W\ge3$.}
+Two rows before $C_i$ each copy has four ones. The three consecutive
+overlaps give at least one pair each in $V$. Both parents of $C_i$
+therefore violate~\eqref{local}.
+
+\emph{A unit gap with $W=2$.}
+This leaves $4\le M\le7$, by direct calculation through eight chips
+and monotonicity of arrivals in $M$. Write $p$ for a starting
+$x$ coordinate. A copy starting at $p$ leaves digits at $p,p+2$ on
+row two and $p+1,p+2$ on row three. For $M=6,7$ it also leaves
+two ones on row one. For odd $M$ the extra chip at each start
+remains there. For consecutive starts $p,p+1$ the row-one
+contact sends to $p+1,p+2$ on row two. Both sites already contain
+at least one chip. Neither is removed in $V$, since a removal on
+row two requires a gap of two whose endpoints are consecutive starts
+in the ordered list. For these sites the intermediate start would be
+$p$ or $p+1$. If either count is odd,~\eqref{local} fails there.
+If both are even, both send into $C_i$ and it fails there instead.
+
+For $M=4,5$ the only initial pairs in $V$ are on row two. They
+come from starts two apart with a start between them. A maximal
+run of $r$ unit gaps beginning at $p$ therefore supplies the $r-1$
+consecutive pairs at $p+2,\ldots,p+r$. On row three the exchange
+removes every original chip except the two extreme ones. To see
+this, each gap uses the right chip of the preceding copy and the
+left chip of the following copy, whether the gap is one or two.
+
+For $r\ge2$ the sites firing on relative row $t=2,\dots,r$
+have $x=p+t,\dots,p+r$. Starting with row two, the interior
+children each receive a pair and the outer children stop as singles. All outputs have $x$ between
+$p+2$ and $p+r+1$ and $y$ at most the starting $y$ of the run plus
+one. Thus they miss the two surviving extremes on row three and
+the outgoing boundary $O$. Distinct runs have disjoint such
+$x$ intervals. The extra cost after the exchange is $\binom r2$
+per run. It equals the initial $r-1$ pairs exactly for $r\le2$.
+\end{proof}
+
+\newpage
+\topic{Deciding equality at first contact}
+Take equal gaps $g\ge2$. Two adjacent arrival strips first meet when a single
+pile first reaches width $g+1$. For 24 chips and gap four the row is
+$(1,5,8,5,1)$. For 28 chips it is $(1,6,10,6,1)$. Both touching ends
+hold one chip. The next entries give following ends $\fl{5/2}=2$ and
+$\fl{6/2}=3$, settling equality for the entire run.
+For two piles the costs are $18$ and $42$ against bounds of $18$
+and $19$ respectively.
+
+\begin{corollary}\label{firstcontact}
+Suppose the single pile reaches width $g+1$. For uniform gap $g\ge2$
+the bound in Theorem~\ref{sharp} is attained exactly when the first
+such arrival row begins with $1,b$ where $b\le5$. At the global
+maximum width, the end counts immediately following its nonlast
+occurrences consist of a block of threes followed by a block of twos,
+either block possibly empty.
+\end{corollary}
+\begin{proof}
+Read each half-row inwards, writing $h=g-|d|$ and retaining
+$1\le h\le g$ of the appropriate parity. Set
+\[
+ B(h)=1+h(h-1)/2,\qquad e_t(h)=q_t(g-h)-B(h).
+\]
+If $q_t(d)=0$ for $|d|\ge g$, the next row $e'=e_{t+1}$ satisfies
+on its parity, writing $e=e_t$,
+\[
+ e'(1)=\fl{e(2)/2},\quad
+ e'(h)=\ce{(e(h-1)+e(h+1))/2}\ (1<h<g),\quad
+ e'(g)=e(g-1)-(g-1).
+\]
+The first formula uses the zero exterior, the middle one uses
+$B(h-1)+B(h+1)=2B(h)+1$, and the last uses reflection at the centre.
+
+Between any nonnegative entry and a later positive entry, every entry
+is positive. Initially only the centre can be nonnegative. For the
+induction, if $e'(i)\ge0$ and $e'(j)>0$ with an entry between them,
+choose a nonnegative parent of $i$ and a positive parent of $j$.
+They exist by the three formulas. For $i<h<j$ on the new parity,
+the parents $h-1,h+1$ lie between the chosen parents, endpoints
+included. The first is nonnegative and the second positive by induction,
+so the ceiling gives $e'(h)>0$.
+
+Suppose the first width-$(g+1)$ row, at time $t$, begins with $1,b$
+where $b\le5$. There were no firings at $|d|\ge g$ before $t$.
+We have $e_{t-1}(1)=0$, and for $g\ge3$ also
+$e_{t-1}(3)=b-5\le0$. For $g=2$ the preceding half-row has only
+$h=1$. Thus every retained entry is nonpositive. This persists, since
+the formulas preserve nonpositivity and $q(g-1)\le B(1)=1$ keeps the
+exterior closed. Hence $W=g$. At each maximum from $t$ onwards
+the following end is $q(g-2)\le B(2)=2$, so it is two
+whenever the maximum recurs, by Lemma~\ref{pile}.
+
+Conversely, equality implies $W=g$ for these gaps by
+Theorem~\ref{sharp}. The first end is one and the following end
+$\fl{b/2}$ is two if the maximum recurs and one otherwise.
+The same forward argument applies at any global maximum followed
+by a two, since the exterior was always closed. This proves the order
+of the two blocks.
+\end{proof}
+
+
+\newpage
+\topic{Gaps beyond the single-pile spread}
+For arbitrary positive gaps cut the list at each gap larger than $W$.
+Compute the bound in Theorem~\ref{sharp} separately within each block,
+using zero for a singleton.
+
+\begin{corollary}
+The sum of the block bounds is a lower bound for $E$. Equality holds
+if and only if each block attains its bound. For $M=4,5$ the exact
+costs in Theorem~\ref{sharp} add over blocks even when equality fails.
+\end{corollary}
+\begin{proof}
+Let the common starting diagonal be $x+y=H$. If the first and last
+starts of a block have $x$ coordinates $p$ and $q$, the initial overlay
+of that block is supported in the band
+\[
+ 2p-H-W\ \le x-y\le\ 2q-H+W .
+\]
+Different blocks have disjoint bands. We may stabilize each block
+before combining them. Hence the extra cost is the sum of the block
+costs plus the cost of stabilizing the combined block outputs.
+This proves the lower bound and necessity.
+
+The exchange within a block leaves its remainder $V$ in the same
+band. Indeed the outgoing boundary lies between the extreme source
+positions in $x-y$. Since its chips are distinct and outside the
+original displays, each pair in $V$ involves two different copies.
+Such pairs lie at least two units inside the band. Every copy except
+the leftmost starts at least two units farther right in $x-y$,
+and symmetrically for the rightmost. Firing these pairs moves each
+chip only one unit sideways. If each block attains its bound, this
+finishes every block and the outputs are disjoint.
+
+For $M=4,5$, the outputs of the contracting triangles stay within
+$p\le x\le q+2$, as do the original chips and the outgoing boundary.
+A cut gap is at least three, separating these strips.
+\end{proof}
+
+\noindent
+For other masses full costs need not add. Put 30 chips at each of
+$(0,7),(1,6),(6,1),(7,0)$. A single pile has $W=4$, so the gap
+of five separates two blocks. The individual, two-pile and four-pile
+firing totals are $111,347,734$. Stabilizing the blocks separately
+thus costs $2(347-2\cdot111)=250$ extra firings, while the true
+extra cost is $734-4\cdot111=290$. The two block outputs share
+five sites, $(j,j)$ for $7\le j\le11$. Their interaction requires
+40 further firings.
+
+\newpage
+\topic{What the correction counts}
+Four piles of four chips at consecutive sites have three gaps of one.
+The staircase contains six sites. The two residual pairs on row two
+feed one common child. Thus the lower bound gives eight extra firings
+and the true count is nine. At the other extreme, for $s$ equally spaced
+piles with gap $W$ in case 1 of Theorem~\ref{sharp}, if there are $h$
+rows of maximum width, then
+\[
+ E=\binom{s}{2}W^2+(s-1)(h-1).
+\]
+Indeed $D=(s-1)h$. The area term grows quadratically in the number
+of piles, even though only neighbouring displays intersect.
+
+\begin{center}
+\begin{tabular}{@{}rcrrrr@{}}
+\toprule
+$M$ & Gaps & $A$ & $D$ & Lower bound & $E$\\
+\midrule
+4 & $1,2$ & 7 & 2 & 7 & 7\\
+4 & $1,1,1$ & 6 & 5 & 8 & 9\\
+8 & $2$ & 4 & 3 & 6 & 7\\
+16 & $4,4$ & 48 & 4 & 50 & 50\\
+28 & $4$ & 16 & 4 & 19 & 42\\
+64 & $6$ & 36 & 7 & 42 & 104\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Scope and checks}
+The exchange uses containment in the specified boxes, empty corners
+and the occupied arms. Equal masses and the common starting diagonal enter the
+classification of equality. The lower bound may be strict by a large
+margin. The proof gives no formula for the full cost in general.
+
+The accompanying \texttt{verify\_staircase.py} compares joint firing counts
+at every site with separate counts plus the exchange and residual counts.
+It checks every list of one to four gaps in $[1,W]$ at each mass from
+2 through 64, extending to nine gaps for masses 4 and 5.
+Of 38,122 arrangements, 1,356 attained equality. These are finite
+checks. The proofs do not depend on the enumeration.
+
+\topic{Provenance}
+This problem arose in experiments on multidimensional binary carrying.
+AI systems from OpenAI, including GPT-6.3 Astra agents, developed the
+arguments and tests and drafted this text. The project supplied the
+grid arithmetic and research setting. Independent human review and
+assessment of originality remain open.
+
+\begin{thebibliography}{4}
+\bibitem{burn} A. E. Holroyd, L. Levine, K. M\'esz\'aros, Y. Peres,
+J. Propp and D. B. Wilson. \emph{Chip-Firing and Rotor-Routing on
+Directed Graphs}. \href{https://arxiv.org/abs/0801.3306}{arXiv:0801.3306}, \S4.
+\bibitem{ikl} R. Inagaki, T. Khovanova and A. Luo.
+\emph{Chip-firing on the Lattice of Nonnegative Integer Points}.
+\href{https://arxiv.org/abs/2601.09125v2}{arXiv:2601.09125v2} (2026).
+\bibitem{saito} Y. Saito.
+\href{https://github.com/retortpasta/inagaki-khovanova-luo-conj-7-3}{\emph{Proof of Inagaki--Khovanova--Luo Conjecture 7.3}}.
+Preprint, 9 December 2026.
+\bibitem{norris} F. Norris.
+\href{https://github.com/12fn/chipfire-bottom-triangle}{\emph{The bottom triangle of the intermediate firing configuration on $\mathbb N^2$}}.
+Preprint, 19 December 2026.
+\end{thebibliography}
+\end{document}

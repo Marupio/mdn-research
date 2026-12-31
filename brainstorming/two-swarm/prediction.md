@@ -1,0 +1,2 @@
+Before the scouts, 22 December. Reproduced the flux check.
+My bet is that two marks can mimic two. Try a field difference divisible by (XYZ)^2 and odd under swapping two letters. The pure second derivatives make three pairs on the walls, but the antisymmetric factor might remove one pair by an exact carry. If that fails, inspect the corners. At each corner both incident faces force a double zero, so the first nonzero source terms there have to satisfy TWO constraints. My stronger guess is that tied lowest orders at all three corners may force a carry.

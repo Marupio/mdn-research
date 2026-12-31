@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One diagonal · Carry notebook</title>
+<style>
+:root{--ink:#16313b;--muted:#4d636a;--paper:#fbfaf5;--line:#cbd4ce;--green:#096359;--rust:#9a3e1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:28px clamp(14px,4vw,42px)}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.09}
+h1{font-size:clamp(34px,5.1vw,54px);margin:14px 0}h2{font-size:29px;margin-bottom:10px}
+p{max-width:740px;margin-bottom:12px}
+.label{font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+header,section{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.options,.stats{display:flex;gap:10px;margin:14px 0}
+button,select{background:transparent;border:1px solid #879e99;color:var(--ink);border-radius:6px;font:600 16px system-ui;padding:10px;cursor:pointer}
+button{flex:1}button:hover{background:#e3eee9}button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #eda45c;outline-offset:3px}
+#stacks{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-variant-numeric:tabular-nums}
+.bin{display:grid;grid-template-rows:25px 138px 32px 24px;background:#f0f1eb;padding:5px 0;border-radius:5px}
+.pile{display:grid;grid-template-columns:repeat(4,1fr);align-self:end;gap:3px;max-width:68px;width:94%;margin:auto auto 0}
+.dot{aspect-ratio:1;border-radius:50%;background:var(--green)}
+.new{background:var(--rust)}.delta{color:var(--rust);font-size:14px;font-weight:650}
+.count{font-size:20px;align-self:end}.dist,small,footer{color:var(--muted);font-size:14px}
+small{display:block;margin:7px 0 10px}.stats>div{flex:1;background:#e2efe8;border-radius:6px;padding:10px 14px;font-size:14px;color:var(--green)}
+.stats b{display:block;font:30px/1.3 Georgia,serif;font-variant-numeric:tabular-nums}
+.stats .changed{background:#f8e7d9;color:var(--rust)}
+#description{border-left:3px solid #d78d64;padding-left:12px}
+summary,a{color:var(--green)}summary{font-weight:600;cursor:pointer}
+details p{margin-top:10px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-size:14px}tr.selected{background:#e2efe8;color:var(--green);font-weight:650}
+select{margin-left:6px}footer{display:flex;flex-wrap:wrap;gap:15px}
+pre{font-size:clamp(12px,3.4vw,17px);line-height:1.45}
+@media(max-width:580px){main{padding-top:18px}.options,.stats{gap:5px}.stats>div{padding:7px;font-size:12px}.stats b{font-size:23px}.bin{grid-template-rows:22px 88px 30px 23px}#stacks{gap:3px}.pile{gap:2px;max-width:41px}.delta,th{font-size:12px}td{font-size:14px}button{padding:9px 3px;font-size:14px}body{font-size:16px}select{margin:6px 0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="label">Carry notebook &nbsp; / &nbsp; One move</div>
+<h1>Same width. Different accuracy.</h1>
+<p>Put 90 counters in one cell. A carry sends 26 to the first five diagonals and the remaining 64 to the sixth. We’ll change only those last seven cells.</p>
+<p><strong>Try “Move eight”.</strong> Watch the two stacks of 24. Can you move eight counters without changing the width?</p>
+</header>
+<section>
+<div class="label">The sixth diagonal</div>
+<div class="options" role="group" aria-label="Choose a rule">
+<button data-rule="C" aria-pressed="true">C · Original</button>
+<button data-rule="A" aria-pressed="false">A · Move eight</button>
+<button data-rule="B" aria-pressed="false">B · Rebalance</button>
+</div>
+<div id="stacks" aria-label="Seven cells on the last diagonal"></div>
+<small>One dot is one counter. Each column is a cell. Bottom labels give signed steps from the centre. Orange dots show counters added relative to C. The numbers above the stacks show changes.</small>
+<div aria-live="polite">
+<div class="stats"><div>Counters<b id="mass"></b></div><div>Squared distances<b id="square"></b></div><div id="fourthBox">Fourth powers<b id="fourth"></b></div></div>
+<p id="description"></p>
+</div>
+<details><summary>See the whole carry</summary>
+<p>The top cell is empty after the move. All six diagonals below it are present at once. Each entry is a count in one cell. Going down left means one up step in the original grid. Going down right means one right step.</p>
+<pre id="grid"></pre></details>
+</section>
+<section>
+<div class="label">Many moves &nbsp; / &nbsp; Computed here</div>
+<h2>What happens after every digit settles?</h2>
+<p>Start with a pile and carry each group of 90. Repeat with eight times the input. That halves the sideways spacing and quarters the layer spacing used to compare the grids.</p>
+<label for="start">Starting counters</label>
+<select id="start"><option value="3">512</option><option value="4">4,096</option><option value="5">32,768</option><option value="6" selected>262,144</option></select>
+<table><thead><tr><th>Rule</th><th>First error</th><th>Finer error</th><th>Reduction</th></tr></thead>
+<tbody id="results"></tbody></table>
+<small id="scale"></small>
+<p>The errors shrink by roughly 4, 16 and 64 at the finest step. Only the placement of the last 64 counters changed.</p>
+<details><summary>What does the error measure?</summary>
+<p>Imagine a heat pulse spreading from the origin. We ask three questions about its spread, giving progressively more weight to the outside. Each question is an average that ideal heat flow would preserve. We report the largest absolute error among the three. The arithmetic stays exact. This does not show that each digit measures temperature.</p>
+<p>For each counter on diagonal n with sideways label d, plot x = hd and t = h²n, where h is the inverse cube root of the initial count. Start with H₀ = 1 and H₁ = x. Use Hⱼ₊₁ = xHⱼ − jtHⱼ₋₁. Average H₄/24, H₆/720 and H₈/40320 over the final counters. The initial averages are zero. Integer totals are calculated before scaling. The table rounds the displayed values.</p></details>
+</section>
+<footer><a href="one-row.md">Read the calculation</a><a href="checkerboard.html">Try the eight-counter carry</a><a href="README.md">Notebook</a></footer>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const rows={A:[2,1,20,18,20,1,2],B:[1,6,9,32,9,6,1],C:[2,0,24,12,24,0,2]};
+const common=[[0],[1,1],[0,0,0],[1,1,1,1],[0,9,0,9,0],[1,0,0,0,0,1]];
+const note={
+ C:'These stacks are our starting point. The two stacks of 24 sit two steps either side of the centre. Try A next.',
+ A:'Four counters leave each stack of 24. Six land in the middle and two go out to distance four. The squared distances lose 8 × 4 and gain 2 × 16. They balance. The fourth powers rise by 384.',
+ B:'This move changes the stacks even more. Both measurements agree with C again. It takes a sixth power to see the difference.'};
+let current='C';
+const cache=new Map();
+function choose(key){
+ current=key;
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rule===key)));
+ const tray=byId('stacks');
+ tray.replaceChildren();
+ let m=0,s=0,f=0;
+ rows[key].forEach((w,i)=>{
+  const d=2*i-6,delta=w-rows.C[i];
+  m+=w;s+=w*d**2;f+=w*d**4;
+  const bin=document.createElement('div');
+  bin.className='bin';
+  bin.innerHTML='<span class="delta">'+(delta>0?'+'+delta:delta||'')+'</span><div class="pile" aria-hidden="true"></div><b class="count">'+w+'</b><span class="dist">'+(d>0?'+'+d:d)+'</span>';
+  const pile=bin.querySelector('.pile');
+  for(let k=0;k<w;k++){
+   const dot=document.createElement('span');
+   dot.className=k<Math.max(0,delta)?'dot new':'dot';
+   pile.append(dot);
+  }
+  tray.append(bin);
+ });
+ byId('mass').textContent=m;byId('square').textContent=s;byId('fourth').textContent=f.toLocaleString('en-US');
+ byId('fourthBox').classList.toggle('changed',key==='A');
+ byId('description').textContent=note[key];
+ byId('grid').textContent=[...common,rows[key]].map((line,j)=>'  '.repeat(6-j)+line.map(w=>String(w).padStart(2)).join('  ')).join('\n');
+ table();
+}
+function evaluate(key,power){
+ const id=key+power;
+ if(cache.has(id))return cache.get(id);
+ const steps=[];
+ [...common,rows[key]].forEach((row,n)=>row.forEach((v,i)=>{if(v)steps.push([n,2*i-n,v])}));
+ const M=8**power,bands=Array.from({length:7},()=>new Map());
+ bands[0].set(0,M);
+ let mass=0,last=0,totals=[0n,0n,0n];
+ for(let n=0;n<=last;n++){
+  const band=bands[n%7];
+  for(const [d,count] of band){
+   const q=Math.floor(count/90),a=count%90;
+   if(q)for(const [k,z,w] of steps){
+    const target=bands[(n+k)%7];
+    target.set(d+z,(target.get(d+z)||0)+q*w);
+    last=Math.max(last,n+k);
+   }
+   if(!a)continue;
+   mass+=a;
+   const D=BigInt(d),N=BigInt(n);
+   let prev=1n,h=D;
+   for(let j=1;j<8;j++){
+    [prev,h]=[h,D*h-BigInt(j)*N*prev];
+    if(j===3||j===5||j===7)totals[(j-3)/2]+=h*BigInt(a);
+   }
+  }
+  band.clear();
+ }
+ if(mass!==M)throw Error('Mass check failed');
+ const E=Math.max(...totals.map((x,i)=>Math.abs(Number(x))/(M*2**(power*(4+2*i))*[24,720,40320][i])));
+ cache.set(id,E);
+ return E;
+}
+function table(){
+ const power=Number(byId('start').value);
+ const body=byId('results');
+ body.replaceChildren();
+ for(const key of ['A','B','C']){
+  const first=evaluate(key,power),second=evaluate(key,power+1);
+  const tr=document.createElement('tr');
+  tr.classList.toggle('selected',key===current);
+  for(const value of [key,first.toExponential(2),second.toExponential(2),(first/second).toFixed(2)+'×']){
+   const td=document.createElement('td');td.textContent=value;tr.append(td);
+  }
+  body.append(tr);
+ }
+ byId('scale').textContent='From '+(8**power).toLocaleString('en-US')+' to '+(8**(power+1)).toLocaleString('en-US')+' counters. The highlighted line is the selected carry. The notation 1e−6 means one millionth.';
+}
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.rule)));
+byId('start').addEventListener('change',table);
+choose('C');
+</script>
+</body></html>

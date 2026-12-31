@@ -1,0 +1,147 @@
+The binary 3D front seeded by 12 at unity
+Scratch derivations and finite checks
+
+A_n(x) counts incoming units. s_n(x) = A_n(x) mod 2 is the settled digit.
+M_n and D_n are their layer totals. Each processed site keeps s forever.
+The statements below about angles concern occupied incoming sites.
+
+1. The axes, fixed slabs and limiting directions
+
+On a pure axis the only contributing parent is its predecessor on that
+axis. Thus A_n(n,0,0) = floor(12/2^n). The face z=0 carries as an
+autonomous 2D binary system, which finishes for every finite nonnegative
+seed (see research/carry_geometry/README.md). Once z=k-1 has supplied
+its last input, the remaining front on z=k is a finite 2D problem of the
+same type. Induction shows that each fixed slab z<=k eventually empties.
+
+Let p=(x,y,z)/n be the direction of a site on layer n and let
+H(p)=-sum_i p_i ln(p_i), with 0 ln 0 taken to be zero. The set of limiting
+directions of occupied cells is exactly the closed region H(p)>=ln 2.
+
+Upper bound. Temporarily allow each parent to send half its value in all
+directions, even if the value is odd. This dominates the integer process.
+Its contribution from one unit at unity to v on layer n is
+
+    G_n(v) = n! / (v_1! v_2! v_3! 2^n).
+
+At p=v/n, the multinomial coefficient is at most exp(n H(p)). This
+follows by bounding the probability of those counts in n trials with
+probabilities p_i by one. So on a closed region where H<ln 2, bounded
+away from ln 2, even the upper bound 12 G_n becomes less than one
+uniformly. Every integer arrival there is eventually zero.
+
+Lower bound. For rational p with H(p)>ln 2, choose s a multiple of its
+denominators. Stirling's formula gives log G_s(sp)/s -> H(p)-ln 2.
+Choose s with G_s(sp)>2. For this fixed block of s steps, the per-cell
+error of the divisible model relative to exact carries is at most
+C_s = sum_{i=1}^s (3/2)^i, independent of the input size. Each step adds
+at most 3/2 from rounding the three parents and amplifies the previous
+maximum error by at most 3/2. For an integer B large enough we therefore
+have B G_s(sp) - C_s >= 2B. A pile of B delivers at least two copies of
+B at displacement sp after s steps.
+
+Such piles are available. In nine steps 12 at unity delivers 27 at
+(3,3,3), at least twice 12. Monotonicity and superadditivity give at
+least 12*2^k at (3k,3k,3k). Once B is available, repeat the s-step block
+to grow exponentially on a ray parallel to p. At intermediate phases some
+descendant within those s steps remains occupied, since the block has an
+occupied endpoint. The initial offset and these bounded displacements
+disappear upon division by the layer number. Rational interior
+directions are dense in the claimed closed region, giving all boundary
+directions by taking limits. This also gives convergence of the sets of
+directions in Hausdorff distance: for any precision choose a finite
+interior net and use its finitely many blocks. The claim allows holes at
+individual lattice sites and makes no claim about growth on boundary rays.
+
+At fixed first component a, entropy is greatest at p=(a,(1-a)/2,(1-a)/2).
+The larger root of H(p)=ln 2 is 0.7729078047806518... . It is the limit
+of max(x/n) over occupied cells on each layer. The face midpoint
+(1/2,1/2,0) is an accessible limiting direction even as the minimum
+occupied z tends to infinity. An exact small off-axis check: a pile of
+27 sends 84 to (8,8,2) after eighteen steps, enough for at least three
+copies of 27. Each block can thus be repeated.
+
+2. What the central incoming value measures
+
+Set r=2/3 and W_n=r^n M_n. The identity
+    W_(n+1) = W_n - r^n D_n
+is exact. Consequently L = lim W_n exists. For the seed 12 it is
+positive by the capacity certificate in research/carry_geometry/README.md.
+The future settled digits have total weight bounded by r^n K_n, where
+K_n=sum_{j>=0} r^j binom(n+j+2,2). Thus
+    r^n(M_n-K_n) <= L <= r^n M_n.
+At n=90 this yields 3.516275139377 < L < 3.516275139380. Assigning each
+axis the real value r makes a forward carry preserve the chosen reading
+because 3r=2. The infinite real sum of just the settled digits under this
+reading is 12-L. In the compatible finite-window arithmetic the settled
+digits represent 12 exactly. Real evaluation at (r,r,r) and finite-window
+convergence give different limiting operations. No scalar evaluation is
+needed to perform any MDN carry.
+
+More precisely, for n divisible by three and c=(n/3,n/3,n/3),
+
+    A_n(c)/G_n(c) -> L.
+    A_n(c)/M_n ~ 3 sqrt(3) / (2 pi n) when L>0.
+
+Proof. P_n(v)=r^n G_n(v) is the trinomial distribution with equal axis
+probabilities. The normalized evolution convolves with this random walk
+kernel after subtracting the settled digits. Unrolling the recurrence at c,
+
+    r^n A_n(c) = 12 P_n(c)
+      - sum_{j<n} r^j sum_y s_j(y) P_(n-j)(c-y).
+
+Treat probabilities outside a layer's reachable positions as zero. For
+fixed j,y the ratio P_(n-j)(c-y)/P_n(c) tends to one, by cancellation in
+the factorials. The maximum probability on any layer is at balanced
+counts (moving one unit from a larger to a smaller coordinate increases
+the coefficient when their difference exceeds one). Stirling gives this
+maximum at most C/(m+1) on layer m, and P_n(c) is asymptotic to
+3 sqrt(3)/(2 pi n). Thus the probability ratio is uniformly bounded by
+a constant times (n+1)/(n-j+1), at most a constant times j+1. Since
+D_j <= binom(j+2,2), sum (j+1) r^j D_j converges. Divide the exact
+recurrence by P_n(c) and pass to the limit under the summable bound.
+The result is 12 - sum_j r^j D_j = L. Dividing by W_n gives the
+second statement. This interpretation concerns incoming counts. A
+single permanent binary digit at c records only their parity.
+
+The spread of the bulk follows from the same kernel identity. Sample a
+site with probability proportional to its incoming amount and centre
+its position at (n/3,n/3,n/3). Dividing by sqrt(n) gives the same limiting
+Gaussian on the layer plane as the equal-probability three-way walk.
+Indeed each fixed (j,y) term of the kernel identity has that limit by
+the multinomial central limit theorem. For a bounded continuous test
+function the entire tail j>J is bounded by its maximum absolute value
+times sum_{j>J} r^j D_j, uniformly in n. The common Gaussian coefficient
+is L. Dividing by W_n removes it. In particular a band of width
+proportional to sqrt(n), with a suitable constant, contains any fixed
+fraction strictly below 100% in the limit. At n=90 a radius of 9 in
+the largest coordinate difference from (30,30,30) contains 93.29%.
+
+3. A bounded family of ribbons of unbounded initial length
+
+Describe a front by q, the number of pairs firing at each site. The next
+q at a child is floor( (sum of its parents' q)/2 ). A projected strip on
+layer n has h=x-y; it repeats across z. Put u(0..3)=(1,2,2,1), zero
+outside. An infinite strip of this profile is invariant because the new
+value at h is floor((u(h-1)+u(h)+u(h+1))/2) = u(h).
+
+On layer zero cut this strip to the finite rows 0<=z<=b with b>=1.
+The resulting q front returns after three layers shifted by (1,1,1).
+Each phase dispatches 3(b+1) pairs, so the recurrent incoming front has
+9(b+1) arrivals. Every incoming cell is at most 5, since its resulting q
+is at most 2. Translating the initial finite seed puts every coordinate
+in the nonnegative orthant if desired.
+
+Finite certificate for all lengths. Across three steps z advances by
+between 0 and 3, and h changes by at most 3. To compare an output with
+the claimed translation, a cell can see only the mask of rows in
+[z-3,z], their parities, and the four-column profile. The target reads
+the mask at z-1, so exactly the same local data determines equality.
+For b>=6, the two ends are separated. Increasing b by 2 leaves both
+endpoint masks and parities unchanged and inserts two interior rows,
+each with pair weight 3 at every phase. ribbon_probe.py verifies the
+complete q grids and layer sums for b=1 through 8, covering the short
+overlaps and both end parities; this locality argument extends the
+equalities to every larger b. By monotonicity a finite seed whose pair
+grid fits under such a ribbon has bounded frontier mass for all time.
+This does not settle the question for a general finite seed capped at 11.

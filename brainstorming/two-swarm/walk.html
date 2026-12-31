@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sixth reading · MDN field notes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#162f34;font:17px/1.5 system-ui,sans-serif}
+main{width:min(920px,94%);margin:auto;padding:30px 0}h1,h2,.math{font-family:Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(38px,6vw,66px);margin:12px 0 16px;letter-spacing:-.035em}h2{font-size:30px;margin:10px 0}
+p{margin:10px 0;max-width:75ch}.tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:750}
+.pair,.lab{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+section,.panel{border:1px solid #c9d2cb;padding:20px;background:#fffefa;border-radius:12px}
+.math{font-size:clamp(21px,3.8vw,31px);margin:8px 0}
+.a,.b{border-left:5px solid #087870}.b{border-left-color:#b44b28}
+small,.small{font-size:14px;color:#455f61}a{color:#096a64}button{background:#124e50;color:white;border:0;border-radius:7px;cursor:pointer;font:inherit;font-weight:600;padding:9px 15px}button:hover{background:#1c6366}
+table{border-collapse:collapse;width:100%;text-align:left;margin:12px 0}td,th{padding:10px 4px;border-bottom:1px solid #d7ddd7}th{font-weight:600;font-size:14px}
+td{color:#08675f}td.hot{color:#ae401c;font-weight:700}
+label{display:flex;justify-content:space-between;align-items:center;font-weight:600}input{width:100%;accent-color:#116660;cursor:pointer}
+output{font-variant-numeric:tabular-nums}svg{width:100%;display:block;max-height:290px;margin:10px auto}
+#status{background:#e3efeb;padding:12px;border-radius:6px;font-weight:600}#status.hot{background:#fce2cf;color:#913916}
+details{padding:16px 0;border-top:1px solid #bacac5}summary{cursor:pointer;font-weight:bold}footer{margin:24px 0}
+@media(max-width:700px){.lab{grid-template-columns:1fr}.pair{gap:7px}section,.panel{padding:12px}.pair .math{font-size:clamp(16px,4.7vw,25px)}.tag{font-size:10px}body{font-size:16px}.pair .panel{padding:8px}}
+</style></head><body><main>
+<div class="tag">MDN field notes &nbsp; / &nbsp; inverse problems &nbsp; / &nbsp; 01</div>
+<h1>The sixth reading</h1>
+<p>Imagine trying to locate two heaters by looking at the walls. Here the field is a whole digit grid. The source is another grid computed from it. An address like X²Z counts two X steps and one Z step inside the source. It names a digit position, with no physical distance attached.</p>
+<div class="pair">
+<div class="panel a"><div class="tag">Source A</div><div class="math" id="a"></div></div>
+<div class="panel b"><div class="tag">Source B</div><div class="math" id="b"></div></div>
+</div>
+<p>The counts above are piles before carrying. On the plane with no Z steps, A has an XY pile and B is empty. So the sources really differ. Now read the <b>fields</b> that produced them.</p>
+<div class="lab">
+<section>
+<div class="tag">01 &nbsp; / &nbsp; Compare the walls</div>
+<h2>What agrees?</h2>
+<p class="small">Each entry compares two complete grids. The XY wall is the plane with zero Z steps. Its inward slope looks in the Z direction.</p>
+<table><thead><tr><th>Wall</th><th>Field</th><th>Inward slope</th></tr></thead>
+<tbody><tr><th>YZ</th><td>Same</td><td>Same</td></tr>
+<tr><th>XZ</th><td>Same</td><td>Same</td></tr>
+<tr><th>XY</th><td>Same</td><td id="last">Unread</td></tr></tbody></table>
+<button id="read">Read the last slope</button>
+<div id="answer" aria-live="polite"></div>
+</section>
+<section>
+<div class="tag">02 &nbsp; / &nbsp; Limit the digits</div>
+<h2>Can we still tell?</h2>
+<label for="scale">Doublings <output id="times"></output></label>
+<input id="scale" type="range" min="0" max="6" value="0">
+<label for="depth">Last visible layer <output id="limit"></output></label>
+<input id="depth" type="range" min="4" max="13" value="6">
+<div id="screen" hidden>
+<svg id="grid" viewBox="0 0 292 270" role="img" aria-label="Settled slope difference on the XY plane"></svg>
+<div id="status" aria-live="polite"></div>
+<p class="small" id="out"></p>
+<p class="small">Each square is one digit of the slope difference A minus B. Orange is 1, pale is 0. Blank space lies beyond the cutoff. A layer counts X and Y steps together.</p>
+</div>
+<p id="hint">Read the last slope, then double both sources once. Keep the cutoff at layer 6. Watch what happens to the difference.</p>
+</section>
+</div>
+<details open><summary>Why five readings agree</summary>
+<p>Before doubling, start with the field difference 6X²Y²Z. Every term contains all three letters. No wall sees it. An inward slope can remove one letter. Even then an X and a Y survive. Only Z can disappear.</p>
+<p>On the XY plane the scaled inward derivative counts each removal of Z twice. This gives 12X²Y². Each pair at one position sends one copy in each forward direction. Two rounds move 12 copies to counts 3, 6, 3 on layer 6. Settling leaves the two end digits odd.</p></details>
+<details><summary>Where the two sources come from</summary>
+<p>To compute a source, add the three mixed second derivatives and subtract the three pure second derivatives. On 6X²Y²Z this gives</p>
+<p class="math">24XYZ + 12XY(X+Y) − 12(X²+Y²)Z.</p>
+<p>Use one reverse carry X+Y+Z = 2 inside the positive part. It becomes 24XY + 12XYZ. The subtracted part is source B. This calculation gives their difference. The <a href="README.md">research note</a> supplies both integer fields separately.</p></details>
+<footer class="small"><a href="README.md">Proof, checks and open questions</a> · Exact finite signed grids. The six-reading result assumes complete faces. The cutoff is a separate experiment.</footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+let openSlope = false;
+function render(){
+  const k = Number(el('scale').value), n = Number(el('depth').value), m = 2**k;
+  el('times').textContent = k+' (×'+m+')';
+  el('limit').textContent = n;
+  el('a').textContent = 24*m+'XY + '+12*m+'XYZ';
+  el('b').textContent = 12*m+'X²Z + '+12*m+'Y²Z';
+  el('read').textContent = openSlope?'Cover the last slope':'Read the last slope';
+  el('last').textContent = openSlope?'Different':'Unread';
+  el('last').className = openSlope?'hot':'';
+  el('answer').innerHTML = openSlope?'<p>Subtract the two complete slopes. The difference begins as one pile.</p><div class="math">'+12*m+'X²Y²</div><p>Doubling this pile sends one copy of it a step along X and another a step along Y. Try increasing the last visible layer to catch up.</p>':'';
+  el('screen').hidden = !openSlope;
+  el('hint').hidden = openSlope;
+  if(!openSlope)return;
+  const counts = Array.from({length:n+2},()=>Array(n+2).fill(0));
+  counts[2][2] = 12*m;
+  const side = 226/(n+1);
+  let svg = '<g font-family="system-ui" text-anchor="middle" fill="#244946" font-size="11">';
+  let hits = 0;
+  for(let d=0; d<=n; d++){
+    for(let i=0; i<=d; i++){
+      const j=d-i, digit=counts[i][j]%2, carry=Math.floor(counts[i][j]/2);
+      counts[i+1][j]+=carry; counts[i][j+1]+=carry;
+      hits+=digit;
+      const x=32+i*side, y=7+(n-j)*side;
+      svg+='<rect x="'+x+'" y="'+y+'" width="'+(side-1)+'" height="'+(side-1)+'" rx="2" fill="'+(digit?'#b74821':'#e0ebe6')+'"><title>X '+i+', Y '+j+', digit '+digit+'</title></rect>';
+      if(digit)svg+='<text x="'+(x+side/2)+'" y="'+(y+side/2+4)+'" fill="white">1</text>';
+    }
+    svg+='<text x="'+(32+(d+.5)*side)+'" y="246">'+d+'</text><text x="21" y="'+(11+(n-d+.5)*side)+'">'+d+'</text>';
+  }
+  el('grid').innerHTML=svg+'<text x="145" y="264">X steps →</text><text transform="translate(9,121) rotate(-90)">Y steps →</text></g>';
+  const out=counts.map((v,i)=>v[n+1-i]).reduce((x,y)=>x+y,0);
+  el('status').className=hits?'hot':'';
+  el('status').textContent=hits?'Different in view. First 1 on layer '+(6+k)+'.':'Identical in view. First 1 on layer '+(6+k)+'.';
+  el('out').textContent=out+' copies pass to layer '+(n+1)+'. Their positions stay in the outgoing row. No incoming carries.';
+}
+el('read').onclick=()=>{openSlope=!openSlope;render()};
+for(const id of ['depth','scale'])el(id).oninput=render;
+render();
+</script></body></html>

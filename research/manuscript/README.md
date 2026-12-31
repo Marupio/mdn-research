@@ -7,20 +7,46 @@ starts with the numbers written in four cells and follows the carries by hand.
 [Editable guide source](carrying_eight_engineers_guide.tex)
 
 The [binary carrying paper](../../output/pdf/travelling_carry_fronts.pdf)
-classifies nonnegative origin piles in every dimension. In three directions
-eight through eleven give a translating front. Twelve is the first seed
-whose incoming mass grows exponentially. The appendix illustrates the
-directional tenth, its mixed product, and the fractal display of one third.
+classifies nonnegative origin piles in every binary dimension. In three
+directions eight through eleven travel, and twelve starts exponential growth.
+The second draft proves that the least peak of any finite traveller is 15,
+determines the arrival directions and Gaussian bulk for twelve, and bounds
+the distance of every exponentially growing finite seed from each lower
+coordinate face. The second draft leaves the leading constant open.
+
+**Before the next revision**, [review the proposed constant and decide whether
+to incorporate it](travelling_carry_fronts_audit.md#next-revision).
+The manuscript still contains the original bounds.
+
 [LaTeX source](travelling_carry_fronts.tex) ·
 [Proofs and numerical certificates](../carry_geometry/README.md) ·
-[Manuscript audit](travelling_carry_fronts_audit.md)
+[Manuscript audit](travelling_carry_fronts_audit.md) ·
+[Face-retreat proof](../carry_geometry/face_retreat.md)
+
+The first-draft source and PDF, including the decimal fractions appendix,
+are preserved together at Git checkpoint `604a497`. For a side-by-side
+reading, extract the first PDF into the build directory with these commands.
+
+```bash
+mkdir -p build/binary-carry-paper
+git show 604a497:output/pdf/travelling_carry_fronts.pdf > build/binary-carry-paper/first-draft.pdf
+```
+
+The [minimal cycle and embedded 15](../carry_geometry/minimum.txt) and
+[ribbon construction](../carry_geometry/exterior_proof.txt) give additional
+examples of finite travelling fronts. The figure commands below use Matplotlib
+and NumPy. Both paper figures are included in the repository.
 
 To reproduce the thresholds and compile the paper, run from the repository root
-with Python 3 and a LaTeX distribution that includes TikZ.
+with Python 3 and a LaTeX distribution including the packages in the source.
 
 ```bash
 python3 research/carry_geometry/carries.py
 python3 -m unittest discover -s research/carry_geometry -v
+python3 research/carry_geometry/check_cycle.py
+python3 research/carry_geometry/exploding_twelve.py
+python3 research/carry_geometry/check_face_retreat.py
+python3 research/carry_geometry/ribbon_probe.py
 mkdir -p build/binary-carry-paper
 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build/binary-carry-paper research/manuscript/travelling_carry_fronts.tex
 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build/binary-carry-paper research/manuscript/travelling_carry_fronts.tex

@@ -1,0 +1,19 @@
+% Standalone passage. Requires only standard LaTeX math.
+A finite multidimensional number in radix ten is represented by an integer
+array with finitely many occupied cells. In two directions, a carry removes
+ten units from one cell and adds one unit to each of its right and upper
+neighbours. Two arrays represent the same number when finitely many carries
+and reverse carries connect them. Unity is one unit at the origin. Write
+\(X\) and \(Y\) for one unit at the two forward neighbours. Addition adds
+entries at like positions. Multiplication adds the positions of each pair
+of entries and accumulates the products of their coefficients.
+
+\emph{Example (proved).} Place one unit a step left of unity, at \(X^{-1}\).
+Ten copies carry to \(1+X^{-1}Y\). To cancel the extra digit after
+multiplication by ten, extend the original entry to
+\(L_2=X^{-1}-X^{-2}Y\). Then
+\[
+  10L_2=(1+X^{-1}Y)-(X^{-1}Y+X^{-2}Y^2)=1-X^{-2}Y^2 .
+\]
+The final negative digit is part of the finite product. Reflecting both
+coordinates gives the corresponding entry along \(Y\).

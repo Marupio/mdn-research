@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two ways forward · Binary MDN circle</title>
+<style>
+:root{--foreground:#14333b;--muted-foreground:#526a71;--background:#fffefa;--line:#cad9d5;--viz-series-1:#00685a;--viz-series-2:#bc501f;--paper:#f7f6ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--foreground);font:17px/1.45 Lato,Arial,sans-serif}
+main{max-width:1130px;margin:auto;padding:22px 26px 48px}
+a{color:var(--viz-series-1)}
+header,footer,.line,.choices,.group,.keys{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.line,.choices{justify-content:space-between}
+header,footer{font-size:14px}
+header{border-bottom:1px solid var(--foreground);padding-bottom:12px}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:25px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font:400 30px/1.12 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(38px,5vw,58px);margin:22px 0 11px}
+h2{font-size:clamp(24px,2.8vw,31px)}
+h3{font-size:22px}
+.lead{font-size:19px;max-width:940px}
+.small,figcaption{font-size:15px;color:var(--muted-foreground)}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:var(--viz-series-1);font-weight:800}
+button,select,input{font:inherit;color:inherit;accent-color:var(--viz-series-1);min-width:0}
+select,button{border:1px solid #afc4bd;border-radius:7px;padding:7px 11px;min-height:40px;background:var(--background);max-width:100%;font:600 15px Lato,Arial,sans-serif}
+button,select,input[type=range]{cursor:pointer}
+button:hover,select:hover{background:#e5f4ec}
+button.primary{background:var(--viz-series-1);border-color:var(--viz-series-1);color:white;min-width:75px}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #ce8534;outline-offset:3px}
+.choices{margin:20px 0 12px}
+.choices label{display:flex;align-items:center;gap:8px;font-size:15px;flex-wrap:wrap}
+.work{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.panel{padding:20px;border:1px solid var(--line);background:var(--background);border-radius:14px;min-width:0}
+.cut{margin-top:16px}
+.stack{display:grid;gap:12px;align-content:start;min-width:0}
+svg{display:block;width:100%;font-variant-numeric:tabular-nums}
+[data-path]{height:404px}
+[data-wheel]{height:209px}
+.rail{display:grid;align-items:center;gap:12px;grid-template-columns:auto auto 1fr}
+.rail input{width:100%;margin:0}
+.rail label{font-variant-numeric:tabular-nums;font-size:15px;min-width:47px}
+.trace{color:var(--viz-series-1)}
+.swap{color:var(--viz-series-2)}
+code,.digits{font:500 14px/1.42 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.keys{justify-content:space-between;gap:8px 15px}
+.keys span{min-width:0;overflow-wrap:anywhere}
+.word{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:baseline}
+.word i{font:italic 22px Georgia,serif}
+.center{text-align:center}
+.timebox{display:grid;grid-template-columns:minmax(210px,320px) 1fr;gap:24px;align-items:center}
+.tiles{display:grid;gap:5px;width:100%;margin:auto}
+.tiles button{padding:2px;aspect-ratio:1;min-height:0;font-size:15px}
+.tiles button span{display:block;font-size:12px;font-weight:400}
+.tiles .on{background:var(--viz-series-1);color:white}
+.tiles .origin{border:2px solid var(--foreground)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:center}
+.three svg{height:265px}
+.three output{font:14px ui-monospace,monospace}
+#comparison-step{width:100%;margin:0}
+@media(max-width:820px){
+ main{padding:16px}
+ .work{grid-template-columns:1fr}
+ [data-path]{height:360px}
+ .timebox{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ main{padding:14px 10px 30px}
+ .panel{padding:13px 10px}
+ .three{grid-template-columns:1fr}
+ .keys{justify-content:start}
+ .tiles{gap:3px}
+ .tiles button span{font-size:10px}
+ .group{gap:7px}
+}
+</style>
+</head>
+<body>
+<main id="mdn-time">
+<header><span class="label">Binary MDN circle</span><a href="velocity.html">Back to the row velocities</a></header>
+<h1>Two ways forward</h1>
+<p class="lead">Start at (1, 0). Keep the turn fixed and change the clock. One route adds X to time, then Y. A second goes Y first. The third takes two ordinary ticks. All three visit different points on their first step. They meet on their second.</p>
+<div class="choices">
+  <label>Time steps <select data-pattern>
+    <option value="xy">Alternate X, Y</option><option value="yx">Alternate Y, X</option>
+    <option value="x">X only</option><option value="y">Y only</option>
+    <option value="one">Unit steps</option><option value="manual" disabled>My steps</option>
+  </select></label>
+  <label>Turn per unit <select data-rate>
+    <option value="single">110</option><option value="mixed">Mixed (1, −2, 3, −1)</option>
+  </select></label>
+  <label>Point layers <select data-depth>
+    <option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option>
+  </select></label>
+</div>
+<div class="work">
+  <figure class="panel stack">
+    <h2>Three routes through time</h2>
+    <div class="keys small">
+      <span class="trace">● Chosen &nbsp;<b data-actual></b></span>
+      <span class="swap">◆ X and Y swapped &nbsp;<b data-reflected></b></span>
+      <span>□ Unit ticks &nbsp;<b data-normal></b></span>
+    </div>
+    <svg role="img" data-path></svg>
+    <div class="rail">
+      <button class="primary" type="button" data-play>Play</button>
+      <label for="moment">Step <span data-k></span></label>
+      <input type="range" min="0" max="16" step="1" value="1" data-step id="moment">
+    </div>
+    <div class="group">
+      <span class="small">Next step</span>
+      <button data-add="1">+X</button><button data-add="2">+Y</button>
+      <button data-add="0">+1</button><button data-add="4">+XY</button>
+    </div>
+    <figcaption>Height counts choices. A dark dot marks an exact meeting with ordinary time. Lines join successive samples. Choose a step to replace the rest of the route, up to 64 steps. Drag back to zero to start your own.</figcaption>
+  </figure>
+  <section class="panel stack">
+    <h2>From above</h2>
+    <svg role="img" data-wheel></svg>
+    <div class="digits center" data-phases></div>
+    <p class="small">Each fraction is a row clock’s position in its cycle. The arrows add the hands tip to tail. Their lengths are a drawing choice. The view includes clocks that respond to at least one of 1, X and Y. Other time cells can activate additional clocks outside this projection.</p>
+    <h3>Time and point on the chosen route</h3>
+    <div class="keys small"><strong>Full time edge readings</strong><span>X &nbsp;<b data-east></b></span><span>Y &nbsp;<b data-north></b></span></div>
+    <div class="small" data-ones></div>
+    <div class="word"><i>T</i><code data-t></code><i>A</i><code data-a></code><i>B</i><code data-b></code></div>
+    <strong aria-live="polite" data-match></strong>
+    <p class="small">T is one MDN. The point is two entire MDNs. Each group of digits runs from the X end of a diagonal to the Y end. Only the time layers that can affect the visible point appear here.</p>
+  </section>
+</div>
+<section class="panel cut timebox">
+  <svg id="whole" style="height:258px" role="img"></svg>
+  <div class="stack">
+    <h2>Count the lights to tell the time</h2>
+    <p>Every step here adds a single 1 somewhere in T. A binary carry consumes two 1s and creates two neighbours. The complete settled grid records the number of steps, even when the point looks home.</p>
+    <p class="keys"><span class="trace">● <b id="inside"></b> visible</span><span class="swap">◆ <b id="outside"></b> beyond</span><strong id="total"></strong></p>
+    <p class="small">This is the entire finite time grid, including digits beyond the selected point resolution. Unity is at bottom left. The diagonal separates the time layers used for A and B. Try eight unit steps with five point layers, then add a layer.</p>
+  </div>
+</section>
+<section class="panel cut timebox">
+  <div class="tiles" id="cells"></div>
+  <div class="stack">
+    <h2>Use the whole time grid</h2>
+    <p>Click a cell to add one copy to time. Unity sits at bottom left. X runs right and Y runs up. Click unity twice from zero. Watch the 1 disappear as the two neighbours light up. That is the carry 1 + 1 = X + Y.</p>
+    <p>Read each edge of the time grid as a binary number, unity first. An X step adds 2 to the horizontal reading. A Y step adds 2 to the vertical one. An ordinary tick adds 1 to each. Their average counts the steps for these three choices.</p>
+    <p>Now try <b>+XY</b> with five or more point layers. This adds one interior cell. Both edge readings stand still while B changes.</p>
+    <p id="capacity"></p>
+    <p class="small">The counts cover all finite sums of the indicated increments. For both rates here, a change in time first affects B two diagonals farther out. The edge readings include all places, even those beyond the displayed digits.</p>
+  </div>
+</section>
+<section class="panel cut stack">
+  <h2>Three familiar spirals</h2>
+  <p>Each trace places a complex number on a horizontal plane and raises it as a parameter changes. Move the slider to compare the tips. Each panel uses its own scale.</p>
+  <div class="three">
+    <figure>
+      <h3>One rotating arrow</h3>
+      <svg id="phasor" role="img" aria-label="Constant magnitude through three rotations"></svg>
+      <output id="phase-out"></output>
+    </figure>
+    <figure>
+      <h3>Negative x raised to x</h3>
+      <svg id="negative" role="img" aria-label="Complex values of x to the x with argument pi, from x minus four to minus 0.01"></svg>
+      <output id="negative-out"></output>
+    </figure>
+    <figure>
+      <h3>Zeta terms 2 to 13</h3>
+      <svg id="zeta" role="img" aria-label="Sum of twelve terms with real part 1.5, imaginary part zero to 24"></svg>
+      <output id="zeta-out"></output>
+    </figure>
+  </div>
+  <label for="comparison-step" class="small">Fraction of each interval <output id="fraction"></output></label>
+  <input id="comparison-step" type="range" min="0" max="100" value="77">
+  <p class="small">Left, a fixed-length arrow makes three turns. Middle, choose argument π for x &lt; 0. Its phase is πx and its length is |x| raised to x. Right, add twelve arrows of lengths n<sup>−1.5</sup> rotating at rates −log n. The constant term 1 and the tail beyond 13 are omitted. This is a partial sum, far from the critical line.</p>
+</section>
+<footer><a href="time.md">How many moments can one point tell apart?</a><span>Two-direction binary forward grids</span><a href="rows.html">The row clocks</a></footer>
+</main>
+<script src="velocity.js"></script>
+<script src="time.js"></script>
+<script src="time-view.js"></script>
+<script>
+const id=s=>document.getElementById(s)
+const superscripts='⁰¹²³⁴⁵'
+let visibleTime
+function drawWhole(){
+  const {full,depth}=visibleTime,svg=id('whole'),w=svg.clientWidth,h=svg.clientHeight
+  const side=Math.max(full.layers.length,depth+1),size=Math.min(w,h)/(side+1)
+  const ox=(w-(side-1)*size)/2,oy=(h+(side-1)*size)/2
+  const out=[]
+  let inside=0
+  for(let d=0;d<side;d++)for(let j=0;j<=d;j++){
+    const x=ox+(d-j)*size,y=oy-j*size
+    const on=full.layers[d]?.[j]==='1',r=(on?.37:.12)*size
+    if(on&&d<depth)inside++
+    if(on&&d>=depth)out.push('<path d="M'+x+' '+(y-r)+' l'+r+' '+r+' l-'+r+' '+r+' l-'+r+' -'+r+' Z" fill="#bc501f"/>')
+    else out.push('<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(on?'#00685a':'#ccd7d3')+'"/>')
+  }
+  out.push('<line x1="'+(ox-size/2)+'" y1="'+(oy-depth*size)+'" x2="'+(ox+depth*size)+'" y2="'+(oy+size/2)+'" stroke="#526a71" stroke-dasharray="3 3"/>')
+  svg.setAttribute('viewBox','0 0 '+w+' '+h)
+  svg.setAttribute('aria-label',full.ones+' occupied time cells, '+inside+' in view.')
+  svg.innerHTML=out.join('')
+  id('inside').textContent=inside
+  id('outside').textContent=full.ones-inside
+  id('total').textContent=full.ones+' total'
+}
+function inspect({chosen,k,n,step}){
+  const depth=n-2,cells=mdnTime.offset(depth),total=2**cells
+  visibleTime={full:chosen.full,depth}
+  drawWhole()
+  const tiles=id('cells')
+  if(tiles.children.length!==cells){
+    tiles.style.gridTemplateColumns='repeat('+depth+',1fr)'
+    tiles.style.maxWidth=depth*72+'px'
+    tiles.replaceChildren()
+    for(let i=0;i<cells;i++){
+      const [x,y]=mdnTime.indices[i],cell=document.createElement('button')
+      cell.type='button'
+      cell.dataset.cell=i
+      cell.style.gridColumn=x+1
+      cell.style.gridRow=depth-y
+      cell.addEventListener('click',()=>step(i))
+      tiles.append(cell)
+    }
+  }
+  Array.from(tiles.children).forEach((button,i)=>{
+    const d=chosen.p.time[i],name=mdnTime.label(i)
+    button.innerHTML=d+'<span>'+name.replace(/\^(\d)/g,(_,p)=>superscripts[p])+'</span>'
+    button.setAttribute('aria-label','Add '+name+' to time. Current digit '+d)
+    button.className=(d?'on ':'')+(i?'':'origin')
+    button.disabled=k>=64
+  })
+  id('capacity').textContent='At '+n+' layers ordinary ticks can reach '+2**depth+
+    ' visible points. Independent X and Y steps can reach '+(4**(depth-1)).toLocaleString('en-US')+
+    '. With all '+cells+' time cells you can reach '+total.toLocaleString('en-US')+'.'
+}
+mountTime(id('mdn-time'),inspect)
+new ResizeObserver(drawWhole).observe(id('whole'))
+</script>
+<script src="waves.js"></script>
+</body>
+</html>

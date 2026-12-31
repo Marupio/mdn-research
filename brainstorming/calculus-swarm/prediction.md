@@ -1,0 +1,3 @@
+# Before opening the scouts' reports
+
+Use David's complex digits as exactly two independent integer grids. With X+Y+Z=2 take the carry-preserving derivatives along X minus Z and Y minus Z. Prediction: the harmonic real grid XY cannot be the real part of a complex analytic polynomial on this grid, since its required conjugate has half-integer coefficients. For each 2-power n, the imaginary part of (X+iY)^n divided coefficient by coefficient by n should require that entire n as a multiplier to recover an integral conjugate. Try to classify the cost for every homogeneous degree, and the earliest triangular window that witnesses the failure. Control: the one-grid native turn passes its 136-cell check again.

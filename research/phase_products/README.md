@@ -107,6 +107,15 @@ The [proof](PROOFS.md) shows that these are exact minimal periods, not
 guesses from the table. It also proves that no further layer needs a longer
 period for these particular products.
 
+For an observation test, choose an unknown depth from 20 through 519. A sweep
+with the fixed −4…5 convention produced ten distinct central 7×7 windows of
+`F`, with exactly 50 depths per window. For `FL` it produced 100 windows
+with five depths apiece. For `F²` each of the 500 depths gave a different
+window. Thus publishing a square window can resolve every ambiguity about
+the depth within this range. For an unrestricted depth, phase repetition
+prevents this conclusion. Fable checked the scope of the inference after
+seeing the counts.
+
 The Positive-policy windows tested in the backend follow the same candidate
 periods. That finite observation is separate from the theorem for the fixed
 digit convention. Positive displays can move carries differently farther

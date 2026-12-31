@@ -1,0 +1,16 @@
+B layer 2 = 000   A layer 3 = 0000
+B layer 2 = 011   A layer 3 = 0011
+B layer 2 = 101   A layer 3 = 1111
+B layer 2 = 110   A layer 3 = 1100
+000 011 changed 011 squared chord layers 4 to 6 00101 000110 0000101
+000 101 changed 101 squared chord layers 4 to 6 10001 001100 1010101
+000 110 changed 110 squared chord layers 4 to 6 10100 011000 1010000
+011 101 changed 110 squared chord layers 4 to 6 10100 011000 1111000
+011 110 changed 101 squared chord layers 4 to 6 10001 001100 1000001
+101 110 changed 011 squared chord layers 4 to 6 00101 000110 0001111
+All six squared chords agree through eight layers with C++ multiplication.
+1 layers: 2 groups
+2 layers: 4 groups
+3 layers: 16 groups
+4 layers: 128 groups
+All 8,128 pairs have the predicted first occupied layer of the squared chord.

@@ -1,0 +1,347 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,tgpagella,microtype,booktabs,fancyhdr,xcolor,embedfile}
+\usepackage[scale=.93]{tgheros}
+\usepackage[letterpaper,hmargin=1.04in,top=.96in,bottom=.94in,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{173438}\definecolor{lake}{HTML}{096967}
+\definecolor{shade}{HTML}{E2F0EF}
+\usepackage[colorlinks,urlcolor=lake,linkcolor=lake]{hyperref}
+\hypersetup{pdftitle={One forward walk at every resolution of the binary MDN circle}}
+\color{ink}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{lake}BINARY MDN CIRCLE}
+\fancyhead[R]{\small\sffamily\color{lake}Working paper\quad / \quad 21 December 2026}
+\fancyfoot[L]{\small\sffamily MDN research\quad / \quad For mathematical review}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.4pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\linespread{1.05}\raggedbottom
+\newcommand{\parthead}[1]{\pdfbookmark[1]{#1}{p\thepage}{\LARGE\bfseries #1\par}}
+\newcommand{\sub}[1]{\par\addvspace{10pt}{\large\sffamily\bfseries\color{lake}#1\par}\nobreak}
+\newcommand{\boxtext}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cy}[1]{C_{#1}}
+\begin{document}
+\embedfile[filespec=binary-circle-walk.tex,desc={Manuscript source}]{research/manuscript/mdn_programme/circle/binary-circle-walk.tex}
+\embedfile[filespec=walk.py,desc={Finite walk generator}]{research/manuscript/mdn_programme/circle/walk.py}
+\embedfile[filespec=check.py,desc={Finite counter tests}]{research/manuscript/mdn_programme/circle/check.py}
+\parthead{One forward walk at every resolution\texorpdfstring{\\}{ }of the binary MDN circle}
+{\sffamily David Gaden's multidimensional number project\quad / \quad Proposed proof}
+
+Two whole grids make a point. Each grid is a binary multidimensional
+number (MDN), with two units at a square carrying one to the right and
+one up. We look at pairs $(A,B)$ satisfying $A^2+B^2=1$. A camera of
+depth $n$ shows the first $n$ diagonals of both grids. A \emph{dot} is
+the view of at least one exact point. A pair passing only the visible
+part of the equation may fail to extend.
+
+Can one list of forward turns visit every dot exactly once before
+the first repeat, however deep we set the camera? The list must begin
+the same way even if we choose the depth afterwards. For example, at
+depth two $(1,X)$ appears to pass because $X^2$ is out of view.
+But the second coordinate of a genuine point with this orientation
+must vanish on layer one, as we show next.
+
+\sub{Try the first sixteen stops}
+Start at $(1,0)$ and count it as stop one. The turn $Q$ maps $(A,B)$ to
+$(-B,A)$. The turns $L,R$ are specified on page 3. Use the following
+fifteen presses, with time running from left to right.
+\[
+       Q\,Q\,Q\quad L\quad Q\,Q\,Q\quad R\quad Q\,Q\,Q\quad L\quad Q\,Q\,Q
+\]
+Undo the net quarter-turns just to read the three cells of $B$ on
+diagonal two, in order $X^2,XY,Y^2$. The blocks of four stops show
+\[
+\begin{array}{c@{\qquad}cccc}
+\text{Stops}&1\text{--}4&5\text{--}8&9\text{--}12&13\text{--}16\\
+\text{Word}&000&110&101&011
+\end{array}
+\]
+The middle ones in $110+011$ carry to the next diagonal. They
+disappear from this view and remain part of the point. Each block
+displays all four compass orientations.
+
+\boxtext{\textbf{Theorem (proposed).}
+Let $d_1=2$ and $d_n=4\cdot 2^{\sum_{r=2}^{n-1}r}$ for $n\ge2$.
+One infinite word on the fixed turns of page 3 has the following property
+for every $n$. Its first $d_n$ stops visit all depth-$n$ dots once each.
+It first uses $L,R$ at presses 4 and 8. For $n\ge4$ the single new turn
+visible at depth $n$ first occurs at press $d_n/2$ and occurs just once in
+the first $d_n-1$ presses. These delays are maximal, with $L$ ordered
+before $R$.}
+
+\sub{Why a separate tour at each depth is insufficient}
+At depth four, four successive positions along the $L$ counter are
+distinct. The third already repeats the first at depth three. The proof
+below reduces the MDN calculation to cyclic counters, then builds cycles
+whose initial paths survive every enlargement.
+
+\newpage
+\parthead{1. Which views come from points?}
+Write $X^xY^y$ for the cell $(x,y)$ with $x,y\ge0$. Layer $r$ means
+$x+y=r$. We add coefficients and multiply by convolution, replacing
+$2$ by $X+Y$ at each site. For any integer entry $v$ leave the digit
+$v-2\lfloor v/2\rfloor$ and send $\lfloor v/2\rfloor$ both ways.
+A sweep below layer $n$ retains the entire unswept boundary in a finite
+calculation. Only the camera ignores it.
+
+\sub{The forward ring}
+For depth $n$ take the quotient of $\mathbb Z[X,Y]$ by
+$(2-X-Y,(X,Y)^n)$. The sweep gives unique binary digits. Indeed the
+output is unchanged by adding a shifted multiple of the exchange:
+at that square the outgoing carries change by exactly the amount that
+cancels the additions at the two children. Terms beyond the cutoff
+cannot enter. Conversely sweeping uses only those relations. Compatible
+outputs for all $n$ define the ring $\mathcal R$ of forward grids.
+
+Write $\nu$ for the first occupied layer, with $\nu(0)=\infty$. The first
+possible layer of a product multiplies the two leading words as homogeneous
+polynomials over $\F$. Carries go strictly later. Thus orders add,
+and $\nu(2U)=1+\nu(U)$ for $U\ne0$. Any grid with origin one is a unit,
+by the geometric series for its positive-order difference from one.
+
+Reducing modulo 2 sends $Y$ to $X$ and gives $\F[[X]]$. Explicitly,
+a binary grid maps to the sequence of layer parities. Every even layer
+word is divisible by $X+Y$ over $\F$. Lift its quotient to integer
+coefficients. Subtracting $(X+Y)$ times this lift leaves even coefficients.
+Doing this on all layers gives an exact multiple of 2 in $\mathcal R$.
+The converse follows by reduction. This also proves the kernel assertion.
+
+\sub{A freely chosen second coordinate}
+Exactly one origin digit is one. Orient it to $A$. Modulo 2 the equation
+gives $(A+B-1)^2=0$, hence $A+B=1+2C$ in $\mathcal R$.
+Squaring gives $AB=2C(1+C)$. Since $A$ is a unit, write
+\[
+      B=2T,\qquad A=1+2D,\qquad D+D^2=-T^2 .
+\]
+The origin forces $T$ to start above layer zero. Thus $B$ vanishes on
+layers zero and one and has even parity thereafter.
+
+Conversely any such $B$ gives a unique $T$. Starting at zero, iterate
+$D\gets -T^2-D^2$. On zero-origin inputs this gains a layer of agreement
+by the difference of squares. The resulting root is unique there.
+The other root $-1-D$ negates $A$. Call the zero-origin choice for $D$
+the principal branch. For two choices of $B$ agreeing below layer $r\ge2$,
+the $T$'s agree below $r-1$, their squares below $r$, and the two principal
+$D$'s below $r$ since $1+D+D'$ is a unit. Hence $A$ agrees below $r+1$.
+Filling unseen $B$ layers with zero always works.
+
+\newpage
+\parthead{2. From grids to cyclic counters}
+Use circle multiplication
+\[
+ (A,B)(C,D)=(AC-BD,AD+BC).
+\]
+This gives a commutative group with inverse $(A,-B)$ and quarter-turn
+$Q=(0,1)$. On the principal branch $A-1$ starts at layer three or later,
+by the iteration on page 2. Products and inverses stay on that branch.
+The four translates by powers of $Q$ are already distinct at depth two:
+$1$ and $-1$ differ by $2=X+Y$. At depth one only the choice of the
+occupied origin remains.
+
+\sub{The turns}
+Read each word from $X^r$ to $Y^r$. For a principal turn prescribe the
+indicated layer of $B$, put all other $B$ digits to zero and determine
+$A$ as on page 2.
+\[
+\begin{array}{ccl}
+\toprule
+\text{Turn}&r&\text{Word}\\ \midrule
+L&2&110\\
+R&2&011\\
+N&3&1100\\
+Z_r\ (r\ge4)&r&11\text{ followed by }r-1\text{ zeros}\\
+\bottomrule
+\end{array}
+\]
+There are $r$ independent bits on each layer $r\ge2$ by even parity.
+Page 2 therefore gives the stated $d_n$. Write $C_q$ for a cyclic counter
+of period $q$. After removing $Q$, the principal addresses at depth
+$n=m+2$ are
+\[
+ G_1=C_2^2,\qquad G_m=F_m\times C_2,\qquad
+ F_m=C_{2^m}^2\times\prod_{k=2}^{m-1} C_{2^k}
+ \quad(m\ge2),
+\]
+with the product written in descending order of $k$ (empty for $m=2$). The button order is $L,R,N,Z_4,\ldots$.
+
+\sub{Why these addresses are exact}
+For principal turns whose $B$ starts at layer $r$ or later,
+multiplication adds the layer-$r$ words modulo two. Squaring a turn
+replaces $B$ by $2AB$, taking its first word $b$ to $(X+Y)b$ one
+layer later. In cells this is $b0$ added to $0b$ modulo two. It is
+injective. A turn starting at $r<n$ therefore has visible period
+$2^{n-r}$, since a zero $B$ prefix forces the principal $A$ prefix to
+equal one.
+
+At layer two the two words form a basis. From layer $r-1$ the doubled
+basis gives $r-1$ independent words at $r$. Each has even parity
+separately in the odd and even positions because the old word had even
+total parity. The new adjacent pair changes both parities, completing
+a basis. We can thus correct any desired principal prefix one layer at
+a time, leaving earlier layers fixed. The product of the periods is
+$d_n/4$, so the addresses are unique. Projection simply reduces old
+counts by their earlier periods and drops invisible turns.
+
+\newpage
+\parthead{3. A cycle that can grow}
+Here $m$ counts the factors of $F_m$. A letter increments its own counter by one. A cycle word includes
+its last return edge. We count the position before each press.
+For each $m\ge3$ construct a cycle $H_m$ through every element of $F_m$
+once, starting at zero. Require its last edge to use the last counter
+and its total counts divided by their respective periods (the
+\emph{wraps}) to be odd precisely for $L,R$. Remove the last letter
+to obtain $P_m$.
+
+\sub{A seed on three counters}
+Let $P$ be $(LRLL)^4$ with the final $L$ deleted. Let $S$ exchange
+$L$ and $R$ throughout $P$. Set
+\[
+                 H_3=\big[(P\,N)^2(S\,N)^2\big]^4 .
+\]
+The first four positions cover $G_1$. The sixteen positions of $P$
+cover $C_4^2$. Indeed the sum modulo four specifies the phase within
+$LRLL$, and the $R$ count advances by one per copy. The first two
+$P$ paths in distinct $N$ slices cover $G_2$ in 32 positions.
+
+On $F_3=C_8^2\times C_4$ a bracket moves by $(30,30,4)$, or
+$(-2,-2,0)$. Fix an $N$ slice. The sum modulo four still gives the
+phase in $P$, and $L-R$ modulo eight distinguishes the four copies of
+$LRLL$ at that phase since it advances by two. Both tests are invariant
+under the bracket translation. Thus a given phase and copy appears at
+four different translates, exhausting the 64 positions in the slice.
+Exchanging coordinates gives the same proof for $S$. The cycle closes
+by $N$ with wraps $(15,15,4)$.
+
+\sub{How to get the next cycle}
+Double every period of $F_m$ to get $D$, then append a counter $z$
+of period four. This gives $F_{m+1}$. Call the $2^m$ elements of $D$
+above old zero \emph{labels}. Each coordinate is zero or half a period.
+Let $i$ be the last old button, now of period eight, with increment
+$e_i$. Let $W$ be the label toggling $L,R$ and set $T=W+4e_i$.
+
+In $D$, $H_m$ moves by $W$ by wrap parity, so $P_m$ moves by
+$W-e_i$. From each label $k$ in slice $z=0$ run
+\[
+             (P_m\,z)^3 .
+\]
+The endpoint in slice three is $k+T+e_i$, as $3(W-e_i)=T+e_i$.
+The three paths before their $z$ presses cover slices zero, one and
+two exactly once as $k$ varies. Each old position occurs once per
+path, and translation by the labels supplies all its lifts. Within
+each slice the offset from earlier copies is fixed.
+
+\boxtext{It remains to join the paths using slice three. We need a cycle
+on $D$ entering each label by $i$, with odd wraps exactly on $L,R$,
+such that adding $T$ advances halfway around its cyclic list of labels.}
+
+\newpage
+\parthead{4. Constructing the joining cycle}
+Separate $D$ into its outer counters followed by $j$ of period 16 and
+$i$ of period 8. Let $M$ be the number of outer addresses. For $m=3$
+only $L$ is outer, $M=16$ and $j=R$.
+
+\sub{Tour of the outer addresses}
+Begin with $L$ repeated its period. For each further outer counter $a$
+of period $q$, replace every existing letter $b$ by $a^{q-1}b$.
+This visits all $q$ values of $a$ at each old position. It closes
+because $q$ divides the previous length. The new counter wraps
+$(q-1)$ times the previous length divided by $q$. The quotient is one
+for $R$ when present, and even thereafter. Thus only $L$ and, when
+present, $R$ have odd wraps. The word has identical halves since each
+substitution preserves that property.
+
+\sub{Filling the two remaining counters}
+Start $(i,j)=(0,3)$ at outer zero. Replace each outer letter by a row
+of 128 presses. Repeat the indicated word sixteen times, replacing
+only the very last $j$ by that outer letter.
+\[
+\begin{array}{lcc}
+\toprule
+\text{Outer row }h&\text{Eight presses}&\text{Label times in an unshifted row}\\
+\midrule
+0\le h<M/2&i^5j^3&57,\ 61,\ 121,\ 125\\
+M/2\le h<M&i\,j^2i^4j&13,\ 57,\ 77,\ 121\\
+\bottomrule
+\end{array}
+\]
+The sum of the two counts relative to the start modulo eight gives
+the phase. At a fixed phase $j$ advances by three per repetition
+modulo 16. So every row covers all 128 pairs. Row $h$ starts at
+$(0,3-h)$ since the last $j$ was replaced. This closes as $16\mid M$.
+There are $10M$ wraps of $i$ and $3M-M/16$ of $j$. The latter is
+odd precisely for $M=16$, when $j=R$.
+
+Only an outer label can contain full labels. Then $8\mid h$ by summing
+outer coordinates modulo eight. First use $j=3$ at row start. Only
+phases 1 and 5 can have sum divisible by four. At repetition $r$
+starting from zero, the $j$ values there are $3+3r,3+3r$ for the first
+word and $3+3r,5+3r$ for the second. Setting these to zero modulo
+eight gives the times above and the following ordered pairs $(i,j)$.
+\[
+\begin{array}{lcccc}
+\text{First half}&(4,8)&(0,8)&(4,0)&(0,0)\\
+\text{Second half}&(0,8)&(4,8)&(0,0)&(4,0)
+\end{array}
+\]
+Each visit follows $i$. A shift by eight in $j$ translates the list.
+Rows $h$ and $h+M/2$ differ on the outer counters by half the total
+counts, toggling exactly the odd wraps. The $j$ shift $-M/2$ toggles
+$j$ exactly when its wraps are odd. The table toggles $i$.
+Consequently the ordered label lists are paired by $T$, proving the
+three required properties of this cycle $C$.
+
+\newpage
+\parthead{5. Joining the paths and reading the walk}
+In slice three translate $C$ by $e_i$. A path from label $k$ enters at
+$k+T+e_i$. Follow the translated cycle until just before the next
+translated label $k'+e_i$. Its predecessor is $k'$, since the incoming
+press was $i$. Replace that press by $z$, returning to slice zero at
+$k'$. In the label list the index advances by
+\[
+                    2^{m-1}+1 \pmod {2^m}.
+\]
+This advance is odd, giving one cycle. Starting at zero therefore uses
+every path and every cut piece exactly once and closes on $z$.
+
+If $c$ counts the letters of $H_m$, the new old-button counts are
+those of $C$ plus $2^m(3c-4e_i)$. Each path loses three closing $i$'s
+and the joining cycle loses one incoming $i$ per label. Each component
+of the correction is divisible by twice its period in $D$, since the
+old $i$ period was four and $4\mid 2^m$. The $z$ count is $4\cdot2^m$.
+The wrap condition therefore persists.
+
+\sub{One infinite word}
+The first two copies of $P_m$, separated by one $z$, cover
+$G_m=F_m\times C_2$ once after projection. Also $P_m$ is a literal
+prefix of $P_{m+1}$. Take their increasing union and insert three
+$Q$'s before each principal press. Each group of four stops supplies
+all compass positions. The seed gives the first two principal depths,
+and $Q$ alone handles depths one and two. Every stop uses finitely
+many exact turns.
+
+The new button at depth $m+2$ first occurs at full press
+$4|F_m|=d_{m+2}/2$ for $m\ge3$. It occurs just once before that
+depth's last required stop. The seed gives the corresponding first
+uses of $L,R,N$ at $4,8,64$. With the prescribed panel, omitting
+the last visible button reaches at most half the dots at depths $n\ge3$, and $Q$ alone
+reaches four. An invisible press would repeat a dot. This proves the
+claimed maximal delays. \hfill$\square$
+
+\sub{What the checks establish}
+The finite generator and counter tests attached here check cycles
+through $H_5$. A separate project calculation checks all 65,536
+six-layer views on the MDN grids. The initial-block condition matters.
+At depth three, the stops after 3,074 and 3,080 presses coincide in
+the aligned block starting after 3,072 presses.
+
+{\small\textbf{Context.} For a single product of at least three directed
+cycles see \href{https://deductivepress.ca/dmorris/papers/CurranWitte.pdf\#page=31}{Curran and Witte, Theorem 9.1}.
+For the return permutation after reconnecting marked edges see
+\href{https://arxiv.org/pdf/2605.04734v3\#page=10}{Park, Lemma 5.1}.
+The question here adds simultaneous prefixes and maximal delays.
+Priority remains open.
+
+\textbf{Provenance.} David Gaden developed the MDN arithmetic and original
+tools. AI developed this construction, proposed proof, draft and checks.
+No independent mathematical review is claimed.}
+\end{document}

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What actually turned? · A field guide to MDNs</title>
+<style>
+:root{--ink:#192d38;--muted:#455d68;--teal:#00675c;--gold:#a63f17;--line:#ced9d9;--paper:#faf9f4;--tint:#e1f0ea}
+*{box-sizing:border-box} body{background:var(--paper);color:var(--ink);font:18px/1.56 system-ui,sans-serif;margin:0}main{max-width:845px;margin:auto;padding:28px clamp(14px,5vw,46px) 68px}
+header,nav,.bar,.pair{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{justify-content:space-between;font:600 12px/1.5 system-ui;letter-spacing:.105em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px}
+nav{margin:16px 0 30px;font-size:14px;gap:4px}
+nav a{border-radius:6px;text-decoration:none;padding:6px 9px;color:var(--muted)}
+nav a[aria-current]{color:white;background:var(--ink)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;font-weight:normal;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,47px);margin:.5em 0 .3em}h2{font-size:30px;margin:1.1em 0 .4em}h3{font-size:23px}
+p{margin:.75em 0 1em}strong{color:var(--teal)}a{color:var(--teal);text-underline-offset:3px}
+button,select{font:600 15px system-ui;padding:11px 15px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);cursor:pointer}
+button:hover,nav a:hover{background:var(--tint);color:var(--teal)}
+button.main,button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.lab{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(12px,3vw,24px);margin:24px 0}
+.math,.eq{font-family:Georgia,serif;font-variant-numeric:lining-nums}.eq{color:var(--teal);font-size:clamp(19px,3.4vw,25px);background:var(--tint);border-radius:6px;line-height:1.45;overflow-wrap:anywhere;padding:12px 16px;margin:16px 0}
+.note,figcaption,.bar,.caption{font-size:15px;color:var(--muted);line-height:1.5}
+.bar{justify-content:center}.pair{justify-content:space-around;margin:20px 0 8px;text-align:center}
+.pair>div{width:46%;min-width:218px}.pair svg{display:block;margin:auto;width:100%;max-width:235px}
+.pair b{font:normal 24px Georgia,serif}.caption{margin:0 auto 10px}.ink{color:var(--gold)}
+.figure{width:100%;display:block;margin:8px auto}
+details{margin:20px 0;border-block:1px solid var(--line);padding:12px 0}summary{cursor:pointer;color:var(--teal);font-weight:600}details p{font-size:17px}
+.next{margin-top:32px;display:block;border-top:1px solid var(--line);padding-top:14px;text-align:right;font-weight:600}
+table{width:100%;font-size:16px;text-align:left;border-collapse:collapse;margin:22px 0}th,td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted)}.stand{border-left:4px solid var(--gold);padding-left:16px}
+@media(max-width:545px){body{font-size:17px}.pair>div{width:100%}nav a{padding:7px 8px}header{font-size:10px}td,th{font-size:14px}}
+@media print{article[hidden]{display:block}nav,button,.next{display:none}article{break-before:page}.lab{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><span>MDN field notes</span><span>21 December 2026</span></header>
+<nav aria-label="Chapters">
+<a href="#turn">1 · The turn</a><a href="#square">2 · Two digits</a><a href="#heat">3 · The zig-zag</a><a href="#calculus">4 · Calculus</a><a href="#faces">5 · The faces</a><a href="#source">6 · Sources</a>
+</nav>
+<article id="turn">
+<h1>What actually turned?</h1>
+<p>Start with a vector pointing one unit right and one unit down. Turn it a quarter of a revolution counterclockwise. It now points right and up.</p>
+<div class="eq">(1, −1) → (1, 1) → (−1, 1) → (−1, −1) → (1, −1)</div>
+<p>Each time we use the same recipe. Put the second component first, change its sign, then put the old first component second. For any pair <span class="math">(a, b)</span> this gives <span class="math">(−b, a)</span>. Apply it twice and get <span class="math">(−a, −b)</span>.</p>
+<h2>Now put the same pair inside a grid</h2>
+<p>One positive digit at the origin is called 1. Call its right neighbour X and its upper neighbour Y. The binary carry allows two at the origin to become one at each neighbour. So X + Y = 2.</p>
+<p>Imagine the two neighbours as a common part plus opposite deviations. Their common part is 1 because their sum is 2. Give the deviation a short name, <em>s</em>.</p>
+<div class="eq">s = X − 1 &nbsp; &nbsp; X = 1 + s &nbsp; &nbsp; Y = 1 − s</div>
+<p>So our starting pair (1, −1) also tells us how to build Y. Take one copy of 1 and subtract one copy of s. The next pair (1, 1) builds X.</p>
+<div class="lab">
+<div class="bar"><button id="back">Start again</button><button id="step" class="main">Turn 90°</button><span id="stepLabel"></span></div>
+<div class="pair">
+<div><div class="caption">Coefficients of 1 and s</div><svg id="arrow" viewBox="0 0 220 220" role="img" aria-label="Pair of coefficients"></svg><b id="coords"></b></div>
+<div><div class="caption">The same number in digit positions</div><svg id="digits" viewBox="0 0 220 220" role="img" aria-label="Signed digit grid"></svg><b id="value"></b></div>
+</div>
+<p id="what" aria-live="polite" class="eq"></p>
+<figcaption>The left axes count copies of two building blocks. The right axes count positional steps. The circle on the left is a drawing aid. No length has been assigned to a grid.</figcaption>
+</div>
+<p class="stand">Look especially at turn two. The arrow has reversed. The digit is back in its starting cell with a minus sign. The cell itself has never travelled around a circle.</p>
+<h2>Is this a complex MDN?</h2>
+<p>For David’s complex digits, take two independently chosen grids A and B. Put the corresponding two counts together in every cell as a + ib. This gives the same object as A + iB when real and imaginary counts carry separately.</p>
+<p>For example, place 1+i at the origin. Multiplying by i gives −1+i in that same cell. Multiplying again gives −1−i. Every cell follows that same local rule. Both components are free to contain any grid.</p>
+<p>Our one-grid experiment borrowed the rule for turning a pair. We picked out two parts <em>within a single integer grid</em>. Call the operation J. Here is the decisive comparison.</p>
+<table><thead><tr><th>Starting object</th><th>After one turn</th><th>After two</th></tr></thead><tbody>
+<tr><td>Y + i0</td><td>0 + iY</td><td>−Y + i0</td></tr>
+<tr><td>Y</td><td>X</td><td>−Y</td></tr>
+</tbody></table>
+<p>In the first row the digit changes channel. In the second row it changes position. Only the first row is multiplication by the imaginary unit in David’s arithmetic.</p>
+<details><summary>Why can’t s just be the imaginary unit?</summary>
+<p>J sends 1 to s. So if J meant multiplication by a particular grid, that grid would have to be s. But X = 1+s and Y = 1−s, so XY = (1+s)(1−s) = 1−s². Thus s² = 1−XY. Meanwhile J applied twice to 1 gives −1. The difference is 2−XY, whose layer one already shows X+Y. Carrying cannot make it disappear.</p>
+<p>We chose the turn. Its square was built in. The discovery was how well that choice can coexist with carrying, reflection and finite precision.</p></details>
+<details><summary>What about a minus sign and the seven symbols?</summary><p>Negating the entire number means negating every count. That works in one or more dimensions. Signed digits are possible in one dimension too. Changing just one digit can give different results depending on which equivalent display you chose.</p>
+<p>The seven-symbol problem imposed an extra restriction. Suppose we start with just 0, ±1, ±i. The origin of 1+i needs two odd counts. A binary carry changes either count by an even amount, so a pure digit can never suffice. Adding, for instance, 1+i and −1+i lets us settle every finite input by giving the real count first choice of sign. With a free pair of signed digits per cell, this restriction is already gone. <a href="../imaginary-swarm/phases/README.md">Termination proof</a></p></details>
+<a class="next" href="#square">Why did one digit become two? →</a>
+</article>
+<article id="square" hidden>
+<h1>Where the second digit came from</h1>
+<p>One turn moved Y to X. Should two steps up therefore turn into two steps right? That would be true if turning a product meant turning each factor. Even ordinary multiplication by i fails that test. Multiplying a product by i once is different from giving both factors their own i.</p>
+<p>We need one more choice to handle the whole grid. Call one step right and one up together T. Thus T = XY. We require a diagonal shift of the input to cause the same diagonal shift of the answer. For example J(T) = T J(1) = T s.</p>
+<h2>Begin at Y²</h2>
+<p>Carry two units at the Y cell. They land at XY and Y². Read that operation backwards to write Y² = 2Y − T. Now turn each part and add.</p>
+<div class="eq">J(Y²) = 2X − T s<br>= 2X − TX + T<br>= X² + XY²</div>
+<p>To check the last line, carry 2X to X² + T. Now we have X² + 2T − TX. The pair at T carries to TX + TY. Cancel TX. The extra TY is precisely XY².</p>
+<p>On the next turn, the same calculation on X² gives −Y² − X²Y. The other digit is TY, so its turn is TX = X²Y. They cancel at X²Y, leaving −Y². <strong>The second digit is what makes the second turn work.</strong></p>
+<details><summary>Where did our pair go for this larger number?</summary>
+<p>Y² = (1−s)² = (2−T) − 2s. Its pair is now (2−T, −2). Turn it to (2, 2−T) and rebuild to get 2+(2−T)s. That is the same answer as above.</p>
+<p>Every finite forward grid can be written uniquely as E + sO, where each of E and O is an integer combination of 1, T, T², … . Keep replacing Y by 2−X, then X² by 2X−T until only single X factors remain. Replacing X by 1+s finishes the job. For uniqueness, on using T=2X−X², the highest X power of E is even and that of sO is odd. They cannot cancel.</p>
+<p>So one could draw a separate ordinary pair of coefficients at each power of T and turn them all. The two lists can only hold diagonal information individually. Two arbitrary MDNs can each hold a full grid. <a href="../imaginary-swarm/turn.md">General argument</a></p>
+</details>
+<h2>Which part was surprising?</h2>
+<p>A layer collects cells the same total number of steps from unity. X² and XY lie on layer two. XY² lies on layer three. This particular J sends each raw digit to its own layer and possibly the next one. Later digits never influence an earlier layer. You can therefore turn a truncated reading without knowing the rest, for the same cutoff.</p>
+<p>But the sideways distance can be enormous. Y⁵ produces X⁵ plus four consecutive marks on layer six. Could a cleverer turn keep everything within a fixed neighbourhood? Our proof argues that <em>any</em> additive turn that squares to negation must sometimes reach arbitrarily far, even after recarrying. <a href="../imaginary-swarm/locality/README.md">Why a fixed radius fails</a></p>
+<p>Decimal also admits an additive turn at every cutoff. The difference is in the extra symmetries. Binary alone lets this construction commute with diagonal shifts and reverse the turn when we exchange X and Y. This statement concerns one grid. Ordinary complex digits work in both bases.</p>
+<details><summary>What else returned in four steps?</summary><p>In the oscillator experiment a tick with feedback A changes a pair (u,v) to (v, Av−u). Start at (0,1) and use X, 0, −X, 0 in that order. The successive pairs are (1,X), (X,−1), (−1,0), (0,1). It comes home, but the halfway state should have been (0,−1) for a quarter-turn. We also changed the rule between ticks. A four-step return alone tells us too little. <a href="../imaginary-swarm/oscillator/README.md">Oscillator</a></p></details>
+<a class="next" href="#heat">What the heat zig-zag was counting →</a>
+</article>
+<article id="heat" hidden>
+<h1>The zig-zag is a list of changes</h1>
+<p>On a uniform bar, call three consecutive temperatures L, C, R. Steady conduction gives 2C = L + R. Rearranging gives C−L = R−C. The rise on the way in equals the rise on the way out. That is why the ordinary graph is a ramp.</p>
+<p>Make each site value a whole MDN and the ramp still works. We changed a second thing. At a + site we used X to weight the left neighbour and Y to weight the right. At a − site we exchanged the weights.</p>
+<div class="eq">2C = XL + YR<br>XC + YC = XL + YR<br>X(C−L) = Y(R−C)</div>
+<p>Try an incoming rise of Y and an outgoing rise of X. The two sides give XY and YX, the very same cell. So the middle balances. The simplest bar is 0, Y, 2. Its two changes are Y and 2−Y = X.</p>
+<p>Now give both changes two extra Y steps. The same comparison works for Y³ and XY². At + we trade one Y for one X. At − we trade back. That is the entire reason for an up-step or a down-step on the graph.</p>
+<h2>Eight changes must add up to eight</h2>
+<p>Imagine the sum of all eight changes as a box of terms. There are only four labels in the example. The height of a dot counts the X letters in that label. Each dot stands for one link on the bar. The graph says nothing about which site is hotter.</p>
+<div class="lab">
+<div class="bar" id="presets"><button>Original</button><button>Swap 5 &amp; 6</button><button>Also swap 3 &amp; 4</button></div>
+<svg class="figure" id="walk" role="img" aria-label="Link label at each of eight positions"></svg>
+<div class="caption">Links run left to right. Switch signs sit between them. The numbers at right count visits to each label.</div>
+<div id="verdict" aria-live="polite"></div>
+</div>
+<p>The local equations force all eight changes to have the displayed labels times the <em>same</em> grid Q. In the original walk Q is just 1. Imagine trying to rescue a changed walk by choosing Q again. On the earliest layer, only the origin bit of Q can contribute. It either copies that pattern or erases it. It cannot move just one digit sideways.</p>
+<details><summary>Why does the last walk need an infinite answer?</summary>
+<p>Each swap replaces one XY² by X³. After two swaps the list sums to 8(1−X+X²). The common correction must therefore undo 1−X+X². Multiply this by 1. The first error is −X. Add X to the trial answer. Now (1−X+X²)(1+X) = 1+X³. The error has retreated to layer three.</p>
+<p>Keep correcting later layers. The factor’s unity digit passes each new correction straight through, so no earlier digit needs changing. There is no finite polynomial inverse, since the highest powers would add under multiplication. Infinite means that we can satisfy every fixed cutoff consistently.</p>
+</details>
+<p>These are directed weights chosen at <em>sites</em>. In the more usual conduction model, each <em>link</em> has one conductance shared by its two endpoints. Simply permuting a fixed collection of those conductances loses this order effect. The experiment does not predict a metal bar with a zig-zag temperature profile.</p>
+<p><a href="../heat-chain/line.html">Original switch experiment</a> · <a href="../heat-chain/proof.md">Why Q is shared</a></p>
+<a class="next" href="#calculus">What do we differentiate? →</a>
+</article>
+<article id="calculus" hidden>
+<h1>Two different uses of a derivative</h1>
+<p>When we write “differentiate a grid”, the first question should be <em>what are we varying?</em> We used two different answers.</p>
+<h2>1. Perturb the input to a formula</h2>
+<p>Take f(z) = z². Add a small formal change εh. The coefficient of ε is 2zh. The input z and disturbance h are both whole grids. The positional steps X and Y have stayed fixed.</p>
+<p>Now ask whether turning a disturbance before applying that response gives the same answer as turning its response afterwards. With ordinary complex numbers the answer is yes because (2z)(ih) = i(2zh). With our operation J it can fail. This was our analogue of the Cauchy–Riemann test.</p>
+<p>Try z = X and h = 1. The response to 1 is 2X, so turning it gives −2Y. Turning 1 first gives s, so its response is 2X(X−1). Subtracting gives 2XY−4. The first term moves to layer three. Carry 4 to X²+2XY+Y². On layer two you see X² and Y². That is where the two answers first disagree.</p>
+<details><summary>How could the fifth power fool the test?</summary>
+<p>For z⁵ the response is multiplication by 5z⁴. Our test compares that slope with its mirror. At z=X the first difference is 5(X⁴−Y⁴), visible on layer four. The surprising half is that no other input can expose it earlier. For any z, both z−mirror(z) and z+mirror(z) have an even origin count, so their product z²−mirror(z)² starts at least two layers out. The next factor z²+mirror(z)² may start one layer out. When z has an odd origin, one of the first two factors actually starts at least two layers out. When z has an even origin, the next factor starts at least two layers out. Either way the product reaches layer four. <a href="../calculus-swarm/intrinsic/README.md">Why the symmetry test works</a></p></details>
+<h2>2. Differentiate the positions themselves</h2>
+<p>Start with the cell X²Y. The ordinary X derivative would remove one X in either of two ways and give 2XY. But applied to the two equal displays X+Y and 2 this rule gives 1 and 0. A derivative that depends on how we wrote the number is unusable here.</p>
+<p>Change X by a formal step t and Y by −t. This keeps the sum fixed. Read the coefficient of t in the changed grid. For X²Y we get</p>
+<div class="eq">(X+t)²(Y−t) = X²Y + t(2XY−X²) + terms in t² and t³.</div>
+<p>That is the operation ∂<sub>X</sub>−∂<sub>Y</sub>. It respects the carry. It measures the response of a formal polynomial, without assigning a length or a numerical value to a shift.</p>
+<details><summary>Why would integration need 126 copies?</summary>
+<p>Even the target X is a problem. We would usually integrate it to X²/2. After rewriting Y as 2−X, the derivative is ordinary differentiation in X and every polynomial must have integer coefficients. Two copies of X can come from X². One cannot.</p>
+<p>For X⁶Y², replace Y by 2−X. This gives 4X⁶−4X⁷+X⁸. Integrating term by term needs 4X⁷/7 − X⁸/2 + X⁹/9. The least common multiple of 7, 2 and 9 is 126. When we accept compatible binary windows instead, division by 7 or 9 can be performed to any depth because the origin digit of an odd multiplier is 1. The half is still a problem. Two copies now suffice. <a href="../calculus-swarm/integration/README.md">Calculation with the outgoing boundary</a></p></details>
+<h2>Two independent changes need three steps</h2>
+<p>Use X+Y+Z = 2. Put a change into X while taking the same amount out of Z. Call that operation U. Do the same for Y instead of X and call it V. In a display rewritten with Z = 2−X−Y these act just like the familiar X and Y derivatives.</p>
+<p>Take XY as a velocity potential. Its derivatives are Y and X. Rotate those two components by a quarter-turn and you get −X and Y. What single grid has those derivatives? The formal stream function (Y²−X²)/2 would, but again the halves fail. Double the potential to 2XY and the stream function Y²−X² works.</p>
+<details><summary>What was the test with orders 1, 2, 4, 8?</summary>
+<p>Now use ordinary complex digits and try to tell whether visible data could come from a polynomial in X+iY. Change X by t, Y by it, and Z by −(1+i)t. Both X+iY and the carry remain fixed. A genuine polynomial in X+iY therefore cannot respond at any order in t.</p>
+<p>Suppose the three visible layers 0, 1, 2 show just X². Its change is 2Xt + t². The linear coefficient 2X carries to layer two, beyond the two layers that the first derivative of this window can certify. The quadratic coefficient is 1, visible immediately. The first derivative missed a defect that the next coefficient sees. No later input layer can change that 1.</p>
+<p>The orders are coefficients of powers of t, with no factorial attached. For a term of degree j in the changing variable, some power-of-two order picks it up with an odd binomial coefficient. Odd survives the binary test. <a href="../calculus-swarm/windows/README.md">Exact extension criterion</a></p></details>
+<a class="next" href="#faces">How the choice of axes changed the Laplacian →</a>
+</article>
+<article id="faces" hidden>
+<h1>Why the edges can look empty</h1>
+<p>Imagine a triangular sheet with a possible mark at every triple of positions that adds up to 3. There is one interior cell, (1,1,1). All the others have at least one index equal to zero. For example (2,1,0) lies on the edge without Z steps.</p>
+<p>Now stack such sheets, starting with layer zero. These are the digits of one three-direction MDN. The edges together form its three faces. A face reading keeps exactly those cells with zero steps in the missing direction. A carry leaving the face never returns.</p>
+<div class="lab">
+<div class="bar" id="sheets"><button>One mark</button><button>Layer 12</button><button>Layer 13</button></div>
+<svg class="figure" id="triangle" role="img" aria-label="Three-index digit layer"></svg>
+<div class="caption">Each corner is a pure power of its letter. Each small grey dot is a zero. A green circle is an interior 1 and an orange square is a face 1.</div>
+<p id="triNote" aria-live="polite"></p>
+</div>
+<h2>What does harmonic mean here?</h2>
+<p>In heat conduction we add second derivatives to test for a source. Our test is a formal analogue on a single grid. The indices count positional steps. They are not spatial sampling locations for a temperature field.</p>
+<p>We have three natural ways to change two directions oppositely. Between X and Z we use U, between Y and Z we use V, and between X and Y we use U−V. Give all three equal treatment by adding their second derivatives. Taking half of that sum simplifies to</p>
+<div class="eq">L = U² − UV + V².</div>
+<p>We call F harmonic if LF is the zero grid. This is a choice of equation. In the preceding stream function example we instead used U² + V², which treats U and V as perpendicular.</p>
+<p>Try L on XYZ. There is no way to remove two X steps, two Y steps or two Z steps. Removing unlike pairs leaves −Z, −Y and −X. They add up to −2. So that lone mark fails the harmonic test.</p>
+<p>Now switch to layer 12. A particular <em>whole</em> grid passes the test exactly. Its first 18 ones are all inside. All its earlier layers are empty. On the next layer four ones meet the bottom edge. We could distinguish it from zero by watching the inside one layer sooner than by watching the faces. The entire harmonic answer includes further layers.</p>
+<p>The earlier statement “12, 24, 48” is a worst-case bound. One hidden layer first becomes possible at 12. Two consecutive hidden layers first become possible at 24, three at 48. A grid beginning at 24 can also reveal itself sooner. Depth 13 means layers 0 through 12 inclusive. <a href="../calculus-swarm/boundary/delay.md">Delay proof</a></p>
+<details><summary>Where did the 60-degree angle enter?</summary>
+<p>Take a short trial polynomial (X+cY)². With the perpendicular Laplacian its result is 2(1+c²). Choosing c = i makes it zero. With the symmetric one we get 2(1−c+c²). Solving this quadratic gives c = (1 ± i√3)/2. These are the points on the ordinary unit circle at ±60°. We have found a convenient coefficient for building solutions. None of X, Y or Z has become imaginary.</p>
+<p>For the +60° choice, c² = c−1 and c³ = −1. A product of expressions A+cB can still be stored as two integer grids, though the multiplication rule for the two slots has changed. In particular B is the coefficient of c, while the usual imaginary part would be √3 B/2.</p>
+<p>Compare (X+iY)², whose second component is 2XY, with (X+cY)³, whose second component is 3X²Y+3XY². The second slot cannot give XY on its own in the first example or X²Y+XY² on its own in the second without introducing a fraction into its partner. This is where powers of two and three enter the <a href="../calculus-swarm/partners.md">general divisibility result</a>.</p></details>
+<details><summary>Where did those particular 18 ones come from?</summary><p>Use the +60° coefficient c above and write w = X+cY. Every positive power of w has zero symmetric Laplacian, by the same quadratic cancellation. Expand (w⁴+8w)³, reduce c² to c−1, and take the negative of the coefficient of c. That single real integer grid is our example. The cells shown here are computed from all four terms w¹² + 24w⁹ + 192w⁶ + 512w³, including the carries. <a href="../calculus-swarm/boundary/README.md">Derivation</a></p></details>
+<a class="next" href="#source">What if there is a source? →</a>
+</article>
+<article id="source" hidden>
+<h1>One mark that never reaches a face</h1>
+<p>Previously we promised the source was zero. Now let the source be unknown. We call the field F, keep exactly the same derivative test, and call the source Q = −LF. In this chapter all face readings are exact. No cutoff is hiding anything.</p>
+<p>Compare an empty field with the single interior mark from the previous chapter. The two fields have identical faces. One has source zero. The other has source two.</p>
+<div class="eq">F = XYZ &nbsp; → &nbsp; Q = X + Y + Z = 2</div>
+<p>All three indices of the field mark are positive. None of the faces can ever see it. Yet the second derivatives remove two different steps at a time and leave three neighbours, equivalent to two at unity. The <strong>field</strong> mark at (1,1,1) and the <strong>source</strong> pile at (0,0,0) belong to different grids.</p>
+<h2>Can one unit hide?</h2>
+<p>There is a field for one unit. Take F = XY. Removing X and Y leaves 1. But that field shows on the Z face. Could another field with the same source hide it? Add two copies of any such hidden field. They would give the same source and face data as XYZ. Subtract XYZ and you get a harmonic grid with three blank faces. With exact data, our harmonic result forces that difference to vanish.</p>
+<p>So the hidden field would have to be half of XYZ. This is impossible for integer grids. Replacing Z by 2−X−Y gives 2XY−X²Y−XY². Two of those coefficients are odd.</p>
+<p>In fact the three face readings tell us the parity of a constant source. Read the three mixed cells XY, YZ and ZX, one on each face. Sum their settled bits modulo two. The pure second derivatives at unity contribute even counts, and higher layers cannot change the answer. Any integer multiple of XYZ’s source can be added without touching a face.</p>
+<h2>What extra observation would help?</h2>
+<p>Think about measuring a wall gradient as well as the wall value. At the X face use the derivative that takes two X steps of variation against one each in Y and Z. Differentiate first, then keep only the zero-X slice. On the empty field we get zero. On XYZ we get 2YZ. That extra measurement can tell them apart.</p>
+<p>Under a promise that all the source copies start in a single cell, all three faces and their slopes suffice to locate it and recover the count. Drop that promise and even exact slopes can coincide. <a href="README.md">Swarm results, assumptions and checks</a></p>
+<details><summary>Two other asides from the earlier experiments</summary>
+<p><b>Right triangles.</b> For integers, a blank binary units place means divisibility by 2. On a two-direction grid X has a blank origin but cannot be twice an integer grid. Twice a grid would have a first pattern built from paired shifts. Euclid’s recipe with inputs 1 and 1+X gives the triple −2X−X², 2+2X, 2+2X+X². Every origin clears. The first and last entries sum to 2, so any common factor must divide 2. The odd coefficient of X² rules out 2. That is the meaning of primitive here. <a href="../imaginary-swarm/pythagoras/README.md">Proof</a></p>
+<p><b>A second use of heat.</b> Another experiment followed counters, taking their sideways displacement as a measure of spread. Send a pair one right and one up. In the next diagonal their sideways positions have changed by +1 and −1. Their average squared displacement increases by exactly 1. This is a chosen observation of a spreading pulse. The zig-zag, in contrast, records the labels of changes along a steady chain. <a href="../carry-operators/start.md">Heat pulse</a></p></details>
+<a class="next" href="#turn">Back to the turning pair ↑</a>
+</article>
+<footer class="note">Finite signed forward grids unless a cutoff is stated. Each layer counts total positional steps, starting at zero. Proofs are research notes awaiting specialist review.</footer>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const green='#00675c',rust='#a63f17',ink='#192d38',pale='#cad6d8';
+function draw(svg,tag,attrs,text){
+ const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs)) e.setAttribute(k,v);
+ if(text!==undefined)e.textContent=text;
+ svg.append(e);
+}
+function line(svg,x1,y1,x2,y2,color=ink,weight=1){draw(svg,'line',{x1,y1,x2,y2,stroke:color,'stroke-width':weight})}
+function label(svg,x,y,str,color=ink,size=14){draw(svg,'text',{x,y,fill:color,'font-size':size,'text-anchor':'middle','dominant-baseline':'central'},str)}
+let turn=0;
+function displayTurn(){
+ const i=turn%4, [a,b]=[[1,-1],[1,1],[-1,1],[-1,-1]][i];
+ const arrow=get('arrow'),grid=get('digits');
+ arrow.replaceChildren();grid.replaceChildren();
+ draw(arrow,'circle',{cx:110,cy:110,r:Math.hypot(54,54),fill:'none',stroke:pale,'stroke-dasharray':'3 3'});
+ line(arrow,18,110,201,110);line(arrow,110,18,110,201);
+ label(arrow,209,110,'1'); label(arrow,110,8,'s');
+ const x=110+a*54,y=110-b*54;
+ line(arrow,110,110,x,y,green,3);
+ draw(arrow,'circle',{cx:x,cy:y,r:7,fill:green});
+ label(arrow,x,y-b*19,'('+a+', '+b+')',green);
+ for(let j=0;j<3;j++)for(let k=0;k<3;k++){
+ const active=j===(i%2)&&k===1-i%2;
+ const cx=45+65*j,cy=174-65*k;
+ draw(grid,'rect',{x:cx-27,y:cy-27,width:54,height:54,rx:4,fill:active?(a===1?green:rust):'#f1f4f3'});
+ label(grid,cx,cy,active?(a===1?'+1':'−1'):'·',active?'white':'#708083',19);
+ }
+ label(grid,44,210,'1');label(grid,110,210,'X');label(grid,8,109,'Y');
+ get('coords').textContent='('+a+', '+b+')';get('value').textContent=['Y','X','−Y','−X'][i];
+ get('stepLabel').textContent=turn+' of 4 turns';
+ get('what').textContent=['1 − s = Y','1 + s = X','−1 + s = −Y','−1 − s = −X','1 − s = Y'][turn];
+}
+get('step').onclick=()=>{turn=turn===4?1:turn+1;displayTurn()};
+get('back').onclick=()=>{turn=0;displayTurn()};
+displayTurn();
+function press(id,choice){[...get(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',choice===i))}
+let preset=0;
+function walk(){
+ const svg=get('walk'),w=svg.clientWidth;if(w<100)return;
+ const signs=['++-+-++','++-++-+','+++-+-+'][preset];
+ const h=[0];for(const s of signs)h.push(h.at(-1)+(s==='+'?1:-1));
+ const counts=[0,0,0,0];for(const v of h)counts[v]++;
+ const step=(w-85)/7,xx=i=>55+i*step,yy=v=>206-51*v;
+ svg.replaceChildren();svg.setAttribute('height','248');
+ for(let j=0;j<4;j++){
+   label(svg,20,yy(j),['Y³','XY²','X²Y','X³'][j]);line(svg,43,yy(j),w-21,yy(j),pale);
+   label(svg,w-9,yy(j),counts[j],rust);
+ }
+ h.forEach((v,i)=>{
+  if(i){line(svg,xx(i-1),yy(h[i-1]),xx(i),yy(v),green,2);label(svg,xx(i)-step/2,22,signs[i-1]==='+'?'+':'−',ink,17)}
+  draw(svg,'circle',{cx:xx(i),cy:yy(v),r:6,fill:green});
+  label(svg,xx(i),230,i+1);
+ });
+ press('presets',preset);
+ const titles=['Finite solution','No solution','Infinite solution only'];
+ const verdicts=['These are the counts from expanding (Y+X)³. Since Y+X is 2, the eight changes add to 8 exactly.','Link 6 now uses X³ instead of XY². The bits remaining on layer three read 1010 in increasing X order. The target 8 reads 1111. The common multiplier cannot repair that.','Link 4 now makes the same trade. The two corrections carry forward, so layer three agrees. The later layers need an endless correction.'];
+ get('verdict').innerHTML='<div class="eq">'+counts.join(' · ')+' &nbsp; '+titles[preset]+'</div>'+verdicts[preset];
+}
+let sheet=0;
+const data=[[101], [102, 103, 108, 109, 201, 204, 206, 209, 301, 308, 402, 406, 602, 604, 801, 803, 901, 902], [105, 107, 202, 203, 205, 207, 208, 209, 302, 304, 308, 402, 406, 408, 409, 501, 506, 507, 508, 602, 603, 701, 704, 705, 1002, 1003, 1102]];
+function triangle(){
+ const svg=get('triangle'),w=svg.clientWidth;if(w<100)return;
+ const d=[3,12,13][sheet],a=Math.min(430,w-44),dx=a/d,dy=dx*Math.sqrt(3)/2;
+ const base=dy*d+28;
+ svg.replaceChildren();svg.setAttribute('height',base+38);
+ draw(svg,'polygon',{points:[w/2,28,(w-a)/2,base,(w+a)/2,base].join(' '),fill:'none',stroke:pale});
+ for(let i=0;i<=d;i++)for(let j=0;j<=d-i;j++){
+   const k=d-i-j,x=w/2+(j-i)*dx/2,y=28+(i+j)*dy,on=data[sheet].includes(100*i+j),r=Math.min(9,dx*.32);
+   if(on&&i*j*k===0)draw(svg,'rect',{x:x-r,y:y-r,width:2*r,height:2*r,fill:rust});
+   else draw(svg,'circle',{cx:x,cy:y,r:on?r:2.5,fill:on?green:'#a6b6b7'});
+ }
+ label(svg,w/2,10,'Z');label(svg,(w-a)/2,base+22,'X');label(svg,(w+a)/2,base+22,'Y');
+ get('triNote').textContent=['Test field XYZ. One mark inside at (1,1,1). All three faces are empty.','A different field, exactly harmonic. No earlier layer has any marks. All 18 marks are inside.','The same harmonic field one layer farther out. There are 23 interior digits and four on the Z face.'][sheet];
+ press('sheets',sheet);
+}
+[...get('presets').children].forEach((b,i)=>b.onclick=()=>{preset=i;walk()});
+[...get('sheets').children].forEach((b,i)=>b.onclick=()=>{sheet=i;triangle()});
+function chapter(){
+ const links=[...document.querySelectorAll('nav a')];
+ const active=links.find(a=>a.hash===location.hash)||links[0];
+ for(const a of links){
+  get(a.hash.slice(1)).hidden=a!==active;
+  if(a===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+ walk();triangle();scrollTo(0,0);
+}
+addEventListener('hashchange',chapter);addEventListener('resize',()=>{walk();triangle()});
+chapter();
+</script></body></html>

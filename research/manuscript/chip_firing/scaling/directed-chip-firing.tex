@@ -1,0 +1,832 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.02in,top=.98in,bottom=.96in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{123E56}
+\definecolor{accent}{HTML}{006957}
+\usepackage[colorlinks,linkcolor=ink,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdfauthor={David Gaden (correspondence)},pdfsubject={Draft for independent mathematical review},pdftitle={A scaling limit for directed integer chip-firing}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Directed chip-firing on the quadrant}
+\fancyhead[R]{\small\color{accent}Scaling limit}
+\fancyfoot[L]{\footnotesize\color{ink}Draft for independent review\quad /\quad 21 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage\enspace/\enspace\pageref*{endpaper}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil#1\right\rceil}
+\newcommand{\topic}[1]{\par\vspace{9pt}\noindent{\large\bfseries\color{ink}#1}\par\smallskip\noindent\ignorespaces}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\usepackage{tikz,embedfile}
+\definecolor{warm}{HTML}{AD4C21}
+\definecolor{shade}{HTML}{EAF4F3}
+\definecolor{grid}{HTML}{D1DEE2}
+\newcommand{\sect}[1]{\pdfbookmark[1]{#1}{sec-\thepage}\topic{#1}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\linespread{1.075}
+\renewcommand{\arraystretch}{1.17}
+\begin{document}
+\embedfile[desc={Self-contained LaTeX manuscript and figure},mimetype={text/plain}]{directed-chip-firing.tex}
+\IfFileExists{reproduce.txt}{\embedfile[desc={Numerical experiment in Python 3, plain text},mimetype={text/plain}]{reproduce.txt}}{}
+\pdfbookmark[1]{The model}{start}
+\noindent{\fontsize{19}{23}\selectfont\bfseries\color{ink}A scaling limit for directed integer chip-firing\par}
+\medskip
+\noindent{\small\sffamily\color{accent}David Gaden\quad /\quad Winnipeg, Canada\quad /\quad
+\href{mailto:dlfgaden@gmail.com}{dlfgaden@gmail.com}\par}
+\medskip
+\noindent\textbf{Abstract.} A pair of chips sends one chip east and one north.
+For a pile of $M$ chips we propose a proof that the rescaled firing
+counts converge to a unique viscosity solution. Integer rounding survives
+in the limit. At smooth points the curvature determines the time
+derivative except at integer curvatures. The argument uses two exact
+discrete evolutions for each such curvature. Maximum width, duration
+and total firings have limiting coefficients on the scales $M^{1/3}$,
+$M^{2/3}$ and $M^{5/3}$, respectively.
+
+\topic{Rounding on the diffusion scale}
+Eight chips at the origin generate the following rows. At time $n$,
+read all sites with $x+y=n$ in the nonnegative quadrant. Each site
+fires once per pair of arriving chips. An unpaired chip stays.
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$n$ & Arrivals & Firings & Chips left\\
+\midrule
+0 & $(8)$ & $(4)$ & $(0)$ \\
+1 & $(4, 4)$ & $(2, 2)$ & $(0, 0)$ \\
+2 & $(2, 4, 2)$ & $(1, 2, 1)$ & $(0, 0, 0)$ \\
+3 & $(1, 3, 3, 1)$ & $(0, 1, 1, 0)$ & $(1, 1, 1, 1)$ \\
+4 & $(1, 2, 1)$ & $(0, 1, 0)$ & $(1, 0, 1)$ \\
+5 & $(1, 1)$ & $(0, 0)$ & $(1, 1)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Only the span of the arrivals is shown on each row. One entry
+counts chips or firings at one site. Put $d=x-y$, so the spacing
+along the row is two. The number $f_n(d)$ of firings at a site obeys
+\begin{equation}\label{disc}
+ f_0(d)=\fl{M/2}\ind_{d=0},\qquad
+ f_{n+1}(d)=\fl{\frac{f_n(d-1)+f_n(d+1)}{2}}.
+\end{equation}
+Use the grid $n+d$ even and zero outside $|d|\le n$. There is no
+external inflow. In row three the central averages are $3/2$.
+Each step loses at most $1/2$ to rounding. Over $M^{2/3}$ steps,
+this can be comparable to the scale of the firing counts themselves.
+
+To see the issue, allow signed comparison arrays on the full parity
+grid. Both $10$ and $10-(n+d)/2$ solve~\eqref{disc} with their own
+initial rows. For the second array the parents of $(1,1)$ have values
+10 and 9, and the new value is 9. Both arrays have zero spatial
+curvature. One has time slope zero and the other has slope $-1/2$.
+After scaling, both slopes persist even as the spatial slope tends to zero.
+
+\medskip
+\topic{What would convergence predict?}
+Increase a large starting pile eightfold. If the proposed limits hold,
+the ratios of the two widths, durations and firing totals approach
+$2$, $4$ and $32$, respectively. Knowing the growth orders alone would
+still allow oscillations in these ratios.
+
+\medskip
+\noindent\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+\textbf{Guide for readers.} Theorem 1 is on page 2. Pages 4 and 5 give
+the discrete comparison and uniqueness arguments. The width bounds
+and numerical test are on pages 7 and 8. Page 9 describes the role
+of AI in the proof and gives source and reproduction details.}}
+
+\newpage
+\sect{Statement}
+Let $M\ge2$ be an integer and set $H=M^{1/3}$. At grid points $t=n/H^2$, $z=d/H$, put
+$u_M(t,z)=f_n(d)/H^2$. Let $L$ be the largest number of receiving
+sites on a row, $N$ the number of nonempty receiving rows including
+the origin and $Q=\sum_{n,d}f_n(d)$. For the example, $(L,N,Q)=(4,6,15)$.
+Define
+\begin{align*}
+ G(t,z)&=(2\pi t)^{-1/2}\exp(-z^2/(2t)),\\
+ F(a,b)&=\min_{j\in\ZZ}\max(a-j,j-b)
+ =\frac{a-b}{2}+\operatorname{dist}\big((a+b)/2,\ZZ\big).
+\end{align*}
+\begin{theorem}\label{limit}
+Through integer masses $M\to\infty$, the functions $u_M$ converge
+locally uniformly on their grids for $t>0$ to a continuous function
+$u$. It is the unique continuous viscosity solution of
+\[
+ F(2u_t,u_{zz})=0,\qquad
+ \max(0,G-t/2)\le u\le G
+\]
+among continuous functions on $(0,\infty)\times\mathbb R$ satisfying
+these bounds and vanishing whenever $t\ge T$ or $|z|\ge D$ for some
+finite $T,D>0$.
+Let $\rho=\sup\{|z|:u(t,z)>0\}$ and $\tau=\sup\{t:u(t,z)>0\}$,
+taking the supremum over all such space-time points. Then
+\[
+ \frac{L}{H}\longrightarrow\rho,\quad
+ \frac{N}{H^2}\longrightarrow\tau,\quad
+ \frac{Q}{H^5}\longrightarrow
+ \frac12\int_0^\infty\int_{\mathbb R}u(t,z)\,dz\,dt .
+\]
+All three limits are finite and strictly positive. In particular,
+$1.086<\rho<1.484$ (Corollary~\ref{width}).
+\end{theorem}
+\noindent
+Test functions are smooth and contacts are two-sided in space and time. At
+a local upper contact, where a test $\phi$ touches the solution
+from above, we require $F(2\phi_t,\phi_{zz})\le0$. At a lower
+contact we require $F(2\phi_t,\phi_{zz})\ge0$. Equivalently,
+\[
+ 2\phi_t\le\fl{\phi_{zz}}\quad\text{at upper contacts},\qquad
+ 2\phi_t\ge\ce{\phi_{zz}}-1\quad\text{at lower contacts}.
+\]
+Indeed $F\le0$ means there is an integer between $a$ and $b$
+inclusive in that order, and $F\ge0$ excludes an integer strictly
+between them in that order. At a smooth point with curvature $1.3$
+the equation forces $u_t=1/2$. At curvature one it permits
+$0\le u_t\le1/2$.
+
+\topic{Why the two inequalities differ}
+For nonintegral curvature the two thresholds coincide. When the
+curvature is an integer $j$, the thresholds differ by one. The two
+affine evolutions on page 1 realize the endpoints for $j=0$.
+The comparison on page 5 addresses why a single profile is nevertheless
+selected by the initial pile and the bounds involving $G$.
+
+\topic{Background}
+Tikhomirov~\cite{mo} asks about the extremes. For the largest
+coordinate $C$ reached and largest $|x-y|$ reached, the theorem
+gives respective limiting coefficients $\tau/2$ and $\rho$ since
+$N-1\le2C\le N-1+L-1$ and the second maximum is $L-1$.
+Inagaki, Khovanova and Luo~\cite{ikl} study the arrival table for
+powers of two. Norris~\cite{norris} lists convergence of the normalized sizes as open. The order bounds and a triangular comparison
+appear in the Open Math Agents source and discussion~\cite{oma}.
+
+\newpage
+\sect{Finite estimates}
+We record the estimates needed to pass from values to supports.
+Throughout, $M\ge2$. The firing counts are symmetric in $d$.
+On the nonnegative half-row set
+$p_n(d)=f_n(d)-f_n(d+2)$ and use $p_n(-1)=0$ by reflection on odd
+rows. Subtracting the rounded averages gives
+\[
+ p_{n+1}(d)=\fl{p_n(d-1)/2}+\ce{p_n(d+1)/2}.
+\]
+Thus $p$ stays nonnegative. The positive entries fill an initial
+interval of the half-row on its parity. Initially there is one entry.
+If the last is at $D$, the ceiling terms cover the positions through
+$D-1$ and the only further possibility is $D+1$. Summing the
+differences proves strict decrease on the positive part of each
+firing half-row. The firing sites therefore form one interval.
+
+Put $A=\fl{M/2}$ and let $P_n(d)=2^{-n}\binom{n}{(n+d)/2}$,
+zero at inaccessible sites. Omitting the floors and bounding
+each rounding error gives
+\begin{equation}\label{kernel}
+ 0\le AP_n(d)-f_n(d)\le n/2.
+\end{equation}
+In particular the process stops, since $\max_d P_n(d)\to0$.
+Let $R$ be the greatest $d$ ever firing. A row reaching this extreme
+feeds all positions from $-R-1$ through $R+1$ in steps of two,
+so $L=R+2$. For integers $0\le a\le R$ we have
+\begin{equation}\label{cap}
+ 2\max_n f_n(a)\ge(R-a)(R-a+1)+2 .
+\end{equation}
+Indeed let $T_j=j(j+1)/2$ for $j\ge0$ and zero otherwise.
+If $f_n(a)\le T_{R-a}$ always, the profile $T_{R-d}$ dominates
+on $d\ge a$ by induction. It starts above the empty exterior
+and is unchanged by the rounded update at $d>a$, because
+$T_{j-1}+T_{j+1}=2T_j+1$ for $j\ge0$ and all three terms vanish
+for $j<0$. In particular the first zero remains zero. This precludes firing at $R$. Integrality
+gives~\eqref{cap}. Since $2(a+1)f_n(a)\le M$ by monotonicity
+and conservation, taking $a=\fl{R/3}$ gives $R=O(H)$.
+
+At an even row with positive central count,
+$f_{n+2}(0)=\fl{(f_n(0)+f_n(2))/2}\le f_n(0)-1$.
+If an even centre at $n\ge2$ is zero then $f_{n-1}(1)=0$, so
+row $n$ has no arrivals. Therefore
+\begin{equation}\label{depth}
+ N\le n+2f_n(0)\qquad(n\ge2\text{ even}).
+\end{equation}
+Taking an even $n$ within two of $H^2$ and using the central binomial
+bound $P_n(0)=O(n^{-1/2})$ in~\eqref{kernel} gives $N=O(H^2)$.
+
+\topic{Upper and lower envelopes}
+For $t>0$ define $U(t,z)$ and $V(t,z)$ by the upper and lower
+limits of $u_M$ over all compatible grid points tending to $(t,z)$
+as $M\to\infty$. Equivalently, take the supremum and infimum in
+balls of radius $1/j$ over masses $M\ge j$ and let $j\to\infty$.
+
+\noindent
+The comparison argument needs bounds near the singular initial row
+and a common finite box containing all firings after scaling. The first
+follows from~\eqref{kernel}. The second follows from the bounds on
+$R$ and $N$. Neither requires a modulus of continuity of $u_M$.
+
+\newpage
+\pdfbookmark[1]{Exact probes at integer curvature}{probes}
+\noindent
+Here $U$ is upper semicontinuous and $V$ lower semicontinuous.
+On any compatible sequence tending to $(t,z)$ with $t>0$, Stirling's formula gives $AP_n(d)/H^2\to G(t,z)$ on the grid. The parity spacing contributes a factor two in the
+local binomial probability, cancelled by $A/M\to1/2$. Hence
+\[
+ \max(0,G-t/2)\le V\le U\le G .
+\]
+Both envelopes vanish for sufficiently large $|z|$ or $t$, uniformly
+in the other coordinate, by the preceding support estimates.
+
+\topic{Exact probes at integer curvature}
+For $j\in\ZZ$ take $c=j/2$ or $(j-1)/2$. The arrays
+\[
+ g_n(d)=b+md+j\,d(d-1)/2+c(n+d),\qquad b,m\in\ZZ,
+\]
+are integral on the parity grid. The mean of their parents exceeds
+the displayed value by $j/2-c$, either zero or $1/2$. Thus they
+solve the rounded recurrence exactly. On each bounded rectangle
+$g/H^2$ approximates any $P=B+Dz+jz^2/2+ct$ with uniform
+error $O(H^{-1})$ by taking $b,m$ nearest to $H^2B$ and
+$HD+j/2-c$. Signed integers are admissible for comparison by
+monotonicity of the floor.
+
+Suppose a smooth test $\phi$ touches $U$ from above at $(t_0,z_0)$
+and $2\phi_t>\fl{\phi_{zz}}$ there. Choose
+$j=\fl{\phi_{zz}}+1$ and $c=(j-1)/2$.
+Match $P$ to the value and spatial derivative of $\phi$ at contact.
+Writing $h=z-z_0$ and $k=t-t_0$, this means
+\[
+ P=\phi(t_0,z_0)+\phi_z(t_0,z_0)h+jh^2/2+ck.
+\]
+Its curvature is strictly larger and its time slope strictly smaller.
+Taylor expansion on a sufficiently small backward rectangle
+$|z-z_0|\le r$, $t_0-r^2\le t\le t_0$ gives
+\[
+ P-U\ge\delta\big((z-z_0)^2+t_0-t\big)
+\]
+for some $\delta>0$. The mixed and pure time quadratic terms
+are absorbed by the strict time gap. Lower $P$ by a small constant
+so that a strict gap still holds on the base and both sides. By
+semicontinuity the sides retain a strict gap slightly past $t_0$.
+
+Use the grid row nearest the base time. Take one column on each
+side, with $d_-$ nearest $H(z_0-r)$ and $d_+$ nearest $H(z_0+r)$. Use each column only at times of matching parity.
+For all large $M$ the scaled probes dominate $u_M$ on the base
+between these columns and on both columns up to a fixed time
+slightly beyond $t_0$. Otherwise compactness would give boundary
+points converging to a violation of the strict gap by the definition
+of $U$. At every interior column both parents are interior or on
+a side column. Monotonicity propagates domination to every row in
+this box. In particular it holds along a sequence realizing $U(t_0,z_0)$,
+even if it approaches from later times, contradicting the lowering.
+
+For a lower test of $V$ violating the required inequality, choose
+$j=\ce{\phi_{zz}}-1$ and $c=j/2$. Now $j<\phi_{zz}$ and
+$c>\phi_t$. Raise the matching polynomial slightly and reverse
+the comparisons. This proves both viscosity inequalities.
+
+\newpage
+\sect{Strict comparison}
+Fix $s>0$. Choose $D,T$ so large that $U,V$ vanish near
+$|z|=D$ and near $t=T$. On the base of
+$K=[s,T]\times[-D,D]$ we have $U-V\le s/2$. If this bound
+fails anywhere in $K$, for sufficiently small $\eta>0$ the function
+\[
+ W(t,z)=U(t,z)-s/2+\eta(z^2-D^2)-\eta(t-s)
+\]
+still exceeds $V$ somewhere, while $W\le V$ on the boundary.
+It is a strict subsolution. For an upper test of $W$ with time
+slope $p$ and spatial curvature $A'$ the test for $U$ has slope
+$p+\eta$ and curvature $A'-2\eta$. Hence
+\[
+ F(2p,A')\le-2\eta,
+ \qquad F(a-h,b+h)=F(a,b)-h .
+\]
+
+For space-time points $X,Y$ maximize
+$W(X)-V(Y)-\alpha|X-Y|^2/2$ on $K^2$.
+As $\alpha\to\infty$, boundedness forces $|X-Y|\to0$.
+Any common limit has positive $W-V$ by semicontinuity and the
+positive diagonal test value. Thus for large $\alpha$ both points
+are interior.
+
+Apply the ordinary two-variable maximum principle for semicontinuous
+functions~\cite[Theorem 3.2 and (3.9)--(3.10)]{cil} to $W$ and
+$-V$ on the interior of $K$, with parameter $1/\alpha$. Time is
+one of the two coordinates. This use of the elliptic theorem is
+valid because the contacts just tested were two-sided in time, and
+the operator ignores the second derivatives involving time.
+This gives a closed upper jet of $W$
+and a closed lower jet of $V$ with common gradient $\alpha(X-Y)$
+and spatial second derivatives $A'\le B'$. The order follows by
+testing the upper matrix bound on two identical spatial unit vectors.
+Indeed, with $I$ the $2\times 2$ identity, the penalty Hessian is
+\[
+ B=\alpha\begin{pmatrix}I&-I\\-I&I\end{pmatrix}.
+\]
+For the two upper jets of $W$ and $-V$, the block diagonal matrix
+of second derivatives is bounded above by $B+\alpha^{-1}B^2$.
+This annihilates $(e_z,e_z)$, where $e_z=(0,1)$. Negating the second
+jet to obtain a lower jet of $V$ therefore gives $A'-B'\le0$.
+
+\noindent
+Closed jets are limits of the corresponding second-order test data
+at nearby points with convergence of function values. The viscosity
+inequalities pass to them by continuity of $F$.
+Writing $p$ for the common time component, monotonicity in the
+second argument now gives
+\[
+ 0\le F(2p,B')\le F(2p,A')\le-2\eta ,
+\]
+a contradiction. Thus $U-V\le s/2$. Sending $s$ to zero gives
+$U=V=u$. This same comparison in both orders proves uniqueness
+in the stated class. Equality of the envelopes gives continuity
+and local uniform convergence on the grids, since otherwise a
+subsequence on a compact set would contradict one of the envelopes.
+
+\topic{Reading the extremes}
+At every point with $u(t,z)>0$ all nearby compatible sites eventually
+fire. This gives the lower limits for $L/H$ and $N/H^2$.
+Both constants are positive by the heat-kernel lower estimate.
+The converse needs more care. Uniform convergence to zero on a
+region does not immediately exclude a site that fires just once.
+Estimates~\eqref{cap} and~\eqref{depth} exclude such outliers at
+macroscopic distances from the support.
+
+\newpage
+\pdfbookmark[1]{Support, work and retained chips}{support}
+\topic{From firing counts to the edge of the pile}
+For the upper width fix $z>\rho$ and $a$ nearest $Hz$.
+We have $\max_n f_n(a)=o(H^2)$. Indeed this follows on compact
+positive time intervals by convergence, and late times are empty.
+For $0\le n\le sH^2$ with $0<s<z^2$, the probability $P_n(a)$
+is largest at the last compatible time for large $M$, since
+\[
+ \frac{P_{n+2}(a)}{P_n(a)}
+ =\frac{(n+2)(n+1)}{(n+2)^2-a^2}\quad(n\ge a).
+\]
+The normalized upper estimate at that time tends to $G(s,z)$,
+which vanishes as $s\downarrow0$. Now~\eqref{cap} gives
+$(R-a)_+^2\le2\max_n f_n(a)$, proving the upper bound as
+$z\downarrow\rho$. For the upper duration take $t>\tau$ and
+an even $n$ nearest $tH^2$. Then $f_n(0)=o(H^2)$.
+Use~\eqref{depth} and take $t\downarrow\tau$.
+
+\topic{Total work}
+The space-time area per site is $2/H^3$. Riemann summation on
+$t\ge s>0$ gives the stated integral for work with factor $1/2$.
+One cell contributes
+$u_M\cdot 2/H^3=2f_n(d)/H^5$ to the Riemann sum.
+Earlier rows contribute at most $(sH^2+1)M/(2H^5)$, and
+$\int_{\mathbb R}u(t,z)\,dz\le1$. This completes the proof.
+\hfill$\square$
+
+\topic{A consequence for the settled chips}
+Let $e_n(d)$ be the remainder, either zero or one, after the site
+fires. Give each final chip weight $1/M$ at its scaled grid point.
+For smooth compactly supported tests $\psi$ the limiting measure
+$\mu$ satisfies
+\[
+ \int\psi\,d\mu=\psi(0,0)+
+ \int_0^\infty\int_{\mathbb R}u(t,z)
+       (\psi_t+\tfrac12\psi_{zz})\,dz\,dt .
+\]
+Indeed writing $\psi_{n,d}=\psi(n/H^2,d/H)$, the sum of the
+changes due to all firings is exactly
+\[
+ \frac1M\sum_{n,d} e_n(d)\psi_{n,d}
+ =\psi(0,0)+\frac1M\sum_{n,d} f_n(d)
+ (\psi_{n+1,d-1}+\psi_{n+1,d+1}-2\psi_{n,d}).
+\]
+The bracket equals $H^{-2}(2\psi_t+\psi_{zz})+o(H^{-2})$
+uniformly. The identity follows by the preceding work estimate
+and Riemann sums. The measures have mass one and common compact
+support. Thus the test identity identifies every subsequential
+weak limit and gives weak convergence. The density is at most
+$1/2$ almost everywhere, since the upper bound obtained by putting
+one chip at every compatible site converges on nonnegative compactly
+supported tests to half the space-time integral.
+
+\topic{Where the profile is smooth}
+In an open region of positive time where $u$ is smooth, integration
+by parts gives density $u_{zz}/2-u_t$. At noninteger curvature the
+equation then gives
+\[
+ \frac{d\mu}{dt\,dz}=\frac{u_{zz}-\fl{u_{zz}}}{2}.
+\]
+At integer curvature the inequalities allow the full range $[0,1/2]$.
+This local interpretation assumes smoothness on the region. The weak
+limit above requires no such regularity.
+
+\newpage
+\sect{Two bounds on the limiting width}
+The following estimates use only the discrete process. Theorem~\ref{limit}
+then turns them into a bracket for a single coefficient.
+\begin{corollary}\label{width}
+With $L$ the maximum number of receiving sites in one row,
+\[
+  1.086 < \left(\frac13+\frac1{\sqrt5}\right)^{-1/3}
+     \le \rho=\lim_{M\to\infty}\frac{L}{M^{1/3}}
+     \le 3\left(\frac14\sqrt{\frac{2}{\pi e}}\right)^{1/3}<1.484 .
+\]
+\end{corollary}
+
+\topic{Upper bound from the largest binomial probability}
+For $1\le a\le R$, the probability ratio on page 6 is at least one
+exactly when $n+2\le a^2$. Thus $a^2$ is a maximizing compatible
+time. Combining~\eqref{kernel} with~\eqref{cap} gives
+\[
+ M P_{a^2}(a)\ge (R-a)(R-a+1)+2.
+\]
+Stirling's formula at displacement one standard deviation gives
+$aP_{a^2}(a)\to\sqrt{2/(\pi e)}$ as $a\to\infty$, including the
+factor two for parity. Now take $a=\fl{R/3}$. As $M\to\infty$,
+$R\to\infty$ and $a(R-a)^2/R^3\to4/27$.
+Multiplying the inequality by $a/M$ and using $L=R+2$ gives the
+upper bound. The same estimate bounds the limit superior without
+assuming convergence, since $M\le NL$ and $N=O(H^2)$ imply $R\to\infty$.
+
+\topic{Lower bound from two moments}
+Each firing increases both the sum of the chips' row indices and
+the sum of their squared displacements by two. Thus, as
+in~\cite[Proposition 3.1]{ikl} for powers of two,
+\[
+ \sum_{n,d}d^2 e_n(d)=2Q=\sum_{n,d}n e_n(d).
+\]
+For $b>0$ this gives $bM=\sum_{n,d}(b+d^2-n)e_n(d)$.
+At $d=0$ only the origin can retain a chip, by symmetry of the
+parents. For $1\le d\le L-1$ the possible times are $d,d+2,\ldots$.
+Drop negative contributions and use at most one chip at each site.
+By convexity, the midpoint value on an interval of length two is at
+most its average, so
+\[
+ \sum_{j\ge0}(b+d^2-d-2j)_+
+ \le \tfrac12\int_{d-1}^\infty (b+d^2-s)_+\,ds
+ \le \tfrac14(b+d^2)^2 .
+\]
+Including the reflected half, for $b\ge4/3$ we get
+\[
+ bM\le b+\tfrac12\sum_{d=1}^{L-1}(b+d^2)^2
+ < \tfrac12\int_0^L(b+x^2)^2\,dx .
+\]
+The integral on $[0,1]$, including its factor $1/2$, exceeds $b$.
+On the remaining unit intervals use left endpoints. Choosing
+$b=L^2/\sqrt5$ gives $M<L^3(1/3+1/\sqrt5)$ for all $M\ge2$.
+This proves the lower bound even for the limit inferior.\hfill$\square$
+\newpage
+\sect{A finite comparison at the same scaled time}
+A direct way to look for a common shape is to compare rows with
+$n/H^2=1/4$. The piles have very different masses. After dividing
+position by $H$ and firing count by $H^2$, the three profiles nearly
+coincide. Only $z\ge0$ is shown, by symmetry.
+
+\begin{center}
+\begin{tikzpicture}[x=8.6cm,y=6.9cm,font=\small\sffamily]
+\foreach \h in {0,0.2,0.4,0.6,0.8}{
+ \draw[grid,thin] (0,\h)--(1.5,\h);
+ \node[left,text=ink] at (0,\h){\h};
+}
+\foreach \x in {0,0.25,0.5,0.75,1,1.25,1.5}{
+ \draw[ink] (\x,0)--+(0,-.012);
+ \node[below=2pt,text=ink] at (\x,0){\x};
+}
+\draw[ink] (0,0.81)--(0,0)--(1.5,0);
+\node[text=ink,rotate=90] at (-.126,.4) {Scaled firing count $f_n(d)/H^2$};
+\node[text=ink] at (.75,-.139) {Scaled displacement $z=d/H$};
+\draw[ink,very thick] plot coordinates {(0.0,0.742919921875)
+(0.0078125,0.7427978515625)
+(0.015625,0.742431640625)
+(0.0234375,0.7418670654296875)
+(0.03125,0.741119384765625)
+(0.0390625,0.7401885986328125)
+(0.046875,0.73907470703125)
+(0.0546875,0.7377777099609375)
+(0.0625,0.736297607421875)
+(0.0703125,0.7346343994140625)
+(0.078125,0.7327880859375)
+(0.0859375,0.7307586669921875)
+(0.09375,0.728546142578125)
+(0.1015625,0.7261505126953125)
+(0.109375,0.72357177734375)
+(0.1171875,0.7208099365234375)
+(0.125,0.717864990234375)
+(0.1328125,0.7147369384765625)
+(0.140625,0.71142578125)
+(0.1484375,0.7079315185546875)
+(0.15625,0.7042388916015625)
+(0.1640625,0.7003631591796875)
+(0.171875,0.6963043212890625)
+(0.1796875,0.6920623779296875)
+(0.1875,0.6876373291015625)
+(0.1953125,0.6830291748046875)
+(0.203125,0.67828369140625)
+(0.2109375,0.6734161376953125)
+(0.21875,0.668426513671875)
+(0.2265625,0.6633148193359375)
+(0.234375,0.6580810546875)
+(0.2421875,0.6527252197265625)
+(0.25,0.647247314453125)
+(0.2578125,0.6416473388671875)
+(0.265625,0.63592529296875)
+(0.2734375,0.6300811767578125)
+(0.28125,0.624114990234375)
+(0.2890625,0.6180267333984375)
+(0.296875,0.61181640625)
+(0.3046875,0.60546875)
+(0.3125,0.5989990234375)
+(0.3203125,0.5924072265625)
+(0.328125,0.5857391357421875)
+(0.3359375,0.579010009765625)
+(0.34375,0.5722198486328125)
+(0.3515625,0.56536865234375)
+(0.359375,0.5584564208984375)
+(0.3671875,0.551483154296875)
+(0.375,0.5444488525390625)
+(0.3828125,0.537353515625)
+(0.390625,0.5301971435546875)
+(0.3984375,0.522979736328125)
+(0.40625,0.5157012939453125)
+(0.4140625,0.50836181640625)
+(0.421875,0.5009613037109375)
+(0.4296875,0.4935150146484375)
+(0.4375,0.4860076904296875)
+(0.4453125,0.478485107421875)
+(0.453125,0.4709625244140625)
+(0.4609375,0.46343994140625)
+(0.46875,0.4559173583984375)
+(0.4765625,0.448394775390625)
+(0.484375,0.4408721923828125)
+(0.4921875,0.433349609375)
+(0.5,0.4258270263671875)
+(0.5078125,0.418304443359375)
+(0.515625,0.4107818603515625)
+(0.5234375,0.40325927734375)
+(0.53125,0.3957366943359375)
+(0.5390625,0.388214111328125)
+(0.546875,0.3806915283203125)
+(0.5546875,0.3731536865234375)
+(0.5625,0.3656158447265625)
+(0.5703125,0.358123779296875)
+(0.578125,0.3506927490234375)
+(0.5859375,0.34332275390625)
+(0.59375,0.3360137939453125)
+(0.6015625,0.328765869140625)
+(0.609375,0.3215789794921875)
+(0.6171875,0.314453125)
+(0.625,0.3073883056640625)
+(0.6328125,0.300384521484375)
+(0.640625,0.2934417724609375)
+(0.6484375,0.28656005859375)
+(0.65625,0.2797393798828125)
+(0.6640625,0.272979736328125)
+(0.671875,0.2662811279296875)
+(0.6796875,0.2596435546875)
+(0.6875,0.2530670166015625)
+(0.6953125,0.246551513671875)
+(0.703125,0.2400970458984375)
+(0.7109375,0.23370361328125)
+(0.71875,0.2273712158203125)
+(0.7265625,0.2210845947265625)
+(0.734375,0.2148590087890625)
+(0.7421875,0.2086944580078125)
+(0.75,0.2025909423828125)
+(0.7578125,0.1965484619140625)
+(0.765625,0.19061279296875)
+(0.7734375,0.1847991943359375)
+(0.78125,0.179107666015625)
+(0.7890625,0.1735382080078125)
+(0.796875,0.1680908203125)
+(0.8046875,0.1627655029296875)
+(0.8125,0.1575469970703125)
+(0.8203125,0.152435302734375)
+(0.828125,0.1474456787109375)
+(0.8359375,0.142578125)
+(0.84375,0.1378326416015625)
+(0.8515625,0.133209228515625)
+(0.859375,0.1287078857421875)
+(0.8671875,0.12432861328125)
+(0.875,0.1200714111328125)
+(0.8828125,0.115936279296875)
+(0.890625,0.1119232177734375)
+(0.8984375,0.1080322265625)
+(0.90625,0.1042633056640625)
+(0.9140625,0.100616455078125)
+(0.921875,0.0970916748046875)
+(0.9296875,0.0936737060546875)
+(0.9375,0.0903167724609375)
+(0.9453125,0.0870208740234375)
+(0.953125,0.0837860107421875)
+(0.9609375,0.0806121826171875)
+(0.96875,0.0774993896484375)
+(0.9765625,0.0744476318359375)
+(0.984375,0.0714569091796875)
+(0.9921875,0.0685272216796875)
+(1.0,0.0656585693359375)
+(1.0078125,0.0628509521484375)
+(1.015625,0.0601043701171875)
+(1.0234375,0.0574188232421875)
+(1.03125,0.0547943115234375)
+(1.0390625,0.0522308349609375)
+(1.046875,0.0497283935546875)
+(1.0546875,0.0472869873046875)
+(1.0625,0.0449066162109375)
+(1.0703125,0.0425872802734375)
+(1.078125,0.0403289794921875)
+(1.0859375,0.0381317138671875)
+(1.09375,0.0359954833984375)
+(1.1015625,0.0339202880859375)
+(1.109375,0.0319061279296875)
+(1.1171875,0.0299530029296875)
+(1.125,0.0280609130859375)
+(1.1328125,0.0262298583984375)
+(1.140625,0.0244598388671875)
+(1.1484375,0.0227508544921875)
+(1.15625,0.0211029052734375)
+(1.1640625,0.0195159912109375)
+(1.171875,0.0179901123046875)
+(1.1796875,0.0165252685546875)
+(1.1875,0.0151214599609375)
+(1.1953125,0.0137786865234375)
+(1.203125,0.01251220703125)
+(1.2109375,0.0113067626953125)
+(1.21875,0.010162353515625)
+(1.2265625,0.0090789794921875)
+(1.234375,0.008056640625)
+(1.2421875,0.0070953369140625)
+(1.25,0.006195068359375)
+(1.2578125,0.0053558349609375)
+(1.265625,0.00457763671875)
+(1.2734375,0.0038604736328125)
+(1.28125,0.003204345703125)
+(1.2890625,0.0026092529296875)
+(1.296875,0.0020751953125)
+(1.3046875,0.0016021728515625)
+(1.3125,0.001190185546875)
+(1.3203125,0.0008392333984375)
+(1.328125,0.00054931640625)
+(1.3359375,0.0003204345703125)
+(1.34375,0.000152587890625)
+(1.3515625,4.57763671875e-05)
+(1.359375,0.0)
+(1.3671875,0.0)
+(1.375,0.0)
+(1.3828125,0.0)
+(1.390625,0.0)
+(1.3984375,0.0)
+(1.40625,0.0)
+(1.4140625,0.0)
+(1.421875,0.0)
+(1.4296875,0.0)
+(1.4375,0.0)
+(1.4453125,0.0)
+(1.453125,0.0)
+(1.4609375,0.0)
+(1.46875,0.0)
+(1.4765625,0.0)
+(1.484375,0.0)
+(1.4921875,0.0)
+(1.5,0.0)
+(1.5078125,0.0)};
+\draw[accent,dashed,thick] plot coordinates {(0.0,0.744140625)
+(0.0625,0.7373046875)
+(0.125,0.71875)
+(0.1875,0.6884765625)
+(0.25,0.6484375)
+(0.3125,0.6005859375)
+(0.375,0.5458984375)
+(0.4375,0.4873046875)
+(0.5,0.427734375)
+(0.5625,0.3681640625)
+(0.625,0.310546875)
+(0.6875,0.2568359375)
+(0.75,0.2060546875)
+(0.8125,0.16015625)
+(0.875,0.1220703125)
+(0.9375,0.091796875)
+(1.0,0.06640625)
+(1.0625,0.044921875)
+(1.125,0.02734375)
+(1.1875,0.0146484375)
+(1.25,0.005859375)
+(1.3125,0.0009765625)
+(1.375,0.0)
+(1.4375,0.0)
+(1.5,0.0)};
+\draw[warm,thick] plot coordinates {(0.0,0.765625)
+(0.25,0.671875)
+(0.5,0.46875)
+(0.75,0.234375)
+(1.0,0.078125)
+(1.25,0.015625)
+(1.5,0.0)};
+\fill[warm] (0.0,0.765625) circle (1.8pt);
+\fill[warm] (0.25,0.671875) circle (1.8pt);
+\fill[warm] (0.5,0.46875) circle (1.8pt);
+\fill[warm] (0.75,0.234375) circle (1.8pt);
+\fill[warm] (1.0,0.078125) circle (1.8pt);
+\fill[warm] (1.25,0.015625) circle (1.8pt);
+\fill[warm] (1.5,0.0) circle (1.8pt);
+\draw[warm,thick] (.93,.733)--(1.05,.733);
+\fill[warm] (.99,.733) circle (1.8pt);
+\node[anchor=west] at (1.065,.733) {$H=8$};
+\draw[accent,dashed,thick] (.93,.648)--(1.05,.648);
+\node[anchor=west] at (1.065,.648) {$H=32$};
+\draw[ink,very thick] (.93,.563)--(1.05,.563);
+\node[anchor=west] at (1.065,.563) {$H=256$};
+\end{tikzpicture}
+\end{center}
+\noindent{\small\textbf{Figure 1.} Lines join adjacent grid measurements.
+Dots mark the coarsest samples. The dashed curve lies almost entirely
+on the dark curve. Each is a finite pile computed by~\eqref{disc}.}
+
+\topic{How close are the rows?}
+For each $H<256$, let $\Delta_H$ be the largest absolute difference
+between its profile and the $H=256$ profile at matching sample
+positions $z=0,2/H,\ldots,2$. All sites outside the arrival span
+have zero firings. No interpolation enters this comparison.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$H$ & Chips $M$ & $L$ & $L/H$ & $N/H^2$ & $Q/H^5$ & $\Delta_H$ \\
+\midrule
+  8 & 512 & 13 & 1.625000 & 1.437500 & 0.393372 & 0.042923 \\
+ 16 & 4,096 & 24 & 1.500000 & 1.414062 & 0.369754 & 0.012253 \\
+ 32 & 32,768 & 46 & 1.437500 & 1.396484 & 0.355536 & 0.003769 \\
+ 64 & 262,144 & 92 & 1.437500 & 1.394043 & 0.353334 & 0.001236 \\
+128 & 2,097,152 & 182 & 1.421875 & 1.393921 & 0.353243 & 0.000351 \\
+256 & 16,777,216 & 363 & 1.417969 & 1.393951 & 0.352979 & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+For the largest run, $N=91{,}354$ and $Q=388{,}104{,}315{,}427$.
+The width and duration ratios suggest $\rho$ near $1.41$ and
+$\tau$ near $1.39$, consistent with the larger computations
+in~\cite[\S5]{norris}. These are numerical indications only.
+$\Delta_H$ measures agreement with one finite reference at one time.
+It supplies neither an error bound relative to $u$ nor a rate of convergence.
+\newpage
+\sect{Context and reproducibility}
+The discrete recurrence and its comparison with the heat kernel
+were discussed for MathOverflow 375252 in~\cite{oma}. The same
+project gives a triangular bound on the exterior and the two spatial
+growth orders. The contribution proposed here is convergence of
+the rescaled firing profile for all integer masses, its specific
+operator $F$, and the resulting limits for support and work.
+The quantitative bounds on page 7 use the earlier estimates.
+
+\medskip
+Pegden and Smart~\cite{ps} obtain a viscosity limit for an undirected
+integer sandpile. Their use of integer comparison functions is a
+close precedent. Here two exact time slopes at each integer curvature
+give a one-dimensional parabolic equation. Lucas~\cite{lucas} treats
+drifted aggregation and a divisible pile. The oriented stochastic
+pile in~\cite{arw} randomly routes three chips per firing. The present
+rule splits each pair deterministically. Convergence of individual
+settled digits is not asserted.
+
+\topic{Reproducing the comparison}
+The original PDF includes the standalone \LaTeX{} source and
+the numerical code as plain text in its attachments panel. Run \texttt{python3 -B reproduce.txt}
+with Python 3.9 or later. It uses only the standard library. It computes
+whole arrival rows to extinction and checks chip conservation and
+the time moment. The printed table and samples give the data for
+page 8. Run \texttt{pdflatex directed-chip-firing.tex} twice to build
+the note. The figure data are included in the \LaTeX{} file.
+
+\medskip
+\noindent\textbf{Provenance.} David Gaden developed the underlying
+digit arithmetic and original simulation tools. OpenAI models developed
+the proposed proofs, code and manuscript. An Anthropic model critiqued
+earlier drafts. The arguments and originality remain open to independent
+mathematical review. Contact \href{mailto:dlfgaden@gmail.com}{dlfgaden@gmail.com}.
+
+\begingroup\small
+\begin{thebibliography}{8}
+\bibitem{mo} M. Tikhomirov.
+\href{https://mathoverflow.net/q/375252}{\emph{2D quadrant sandpile: emergent highway structure}}.
+MathOverflow 375252 (2020), Q2.
+\bibitem{ikl} R. Inagaki, T. Khovanova and A. Luo.
+\emph{Chip-firing on the Lattice of Nonnegative Integer Points}.
+\href{https://arxiv.org/abs/2601.09125v2}{arXiv:2601.09125v2} (2026).
+\bibitem{norris} F. Norris.
+\href{https://github.com/12fn/chipfire-bottom-triangle/blob/ec1f053c0fac981c510f15aa22283727531ef7c5/extension/REPORT.md}{\emph{The bottom triangle of the intermediate firing configuration on $\mathbb N^2$}}.
+Extension report, \S5, 19 December 2026.
+\bibitem{oma} Open Math Agents. \href{https://github.com/lefttosolve2/open-math-agents/blob/e6d9180a18a6be55b0eb73b5670f7eef39376c38/proofs/mo-375252.lean}{\emph{Lean source for MO 375252}}, contributor \texttt{ccsi010}.
+See also \href{https://github.com/lefttosolve2/open-math-agents/issues/244920\#issuecomment-7577424119}{the rounded-heat comparison}
+and \href{https://github.com/lefttosolve2/open-math-agents/issues/244920\#issuecomment-7804469364}{the growth and difference arguments}
+in issue 244920, December 2026.
+\bibitem{cil} M. G. Crandall, H. Ishii and P.-L. Lions.
+\href{https://arxiv.org/pdf/math/9207212\#page=17}{\emph{User's guide to viscosity solutions of second order partial differential equations}}.
+Bull. Amer. Math. Soc. 27 (1992), 1--67.
+\bibitem{ps} W. Pegden and C. K. Smart. \emph{Convergence of the Abelian sandpile}.
+\href{https://arxiv.org/abs/1105.0111}{arXiv:1105.0111}.
+\bibitem{lucas} C. Lucas. \emph{The limiting shape for drifted internal diffusion limited
+aggregation is a true heat ball}. \href{https://arxiv.org/abs/1202.2032}{arXiv:1202.2032}.
+\bibitem{arw} \emph{ARW-Critical} repository. \href{https://github.com/nitromannitol/ARW-Critical/blob/60f682911fb95aa79285a878d0828f2afb5fa1ce/supplementary/stochastic-sandpile/heat-domain.pdf}{\emph{A true heat ball for the oriented stochastic sandpile}}.
+Supplementary preprint, Theorem 1.1. No author listed.
+\end{thebibliography}\label{endpaper}
+\endgroup
+\end{document}

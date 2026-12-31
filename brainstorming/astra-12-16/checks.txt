@@ -1,0 +1,78 @@
+Python 3.14.4
+SymPy 1.14.0
+31ae4a7d4fe4f24739be026326561a376384fb6bdaac5ba62546a6f81aed25d5  ../../build/fraxis/libmdn.so
+f9b0a7501a48fc54ae5ed2a90dad72a6024ee9387a8aca18dd250a7635429816  ../../research/decimal_infinite/backend_probe.cpp
+
+snapshot.py
+Terminal row, scaled by 128 [5, 41, 125, 201, 199, 131, 55, 11]
+Ten bits [[1], [0, 0], [1, 0, 1], [1, 1, 0, 0]]
+Reconstruction [[1], [0, 1], [1, 1, 0], [0, 1, 0, 1]]
+One erasure and one bad word [[1], [0, 1], [1, 1, 0], [0, 1, 0, 1]]
+
+test_walk.py
+test_all_strip_rule (__main__.WalkTests.test_all_strip_rule) ... ok
+test_any_edge_multiplicity (__main__.WalkTests.test_any_edge_multiplicity) ... ok
+test_correction (__main__.WalkTests.test_correction) ... ok
+test_distance_and_no_deadline (__main__.WalkTests.test_distance_and_no_deadline) ... ok
+test_exact_direct_decoder (__main__.WalkTests.test_exact_direct_decoder) ... ok
+test_forward_ring (__main__.WalkTests.test_forward_ring) ... ok
+test_product_edge_decoys (__main__.WalkTests.test_product_edge_decoys) ... ok
+test_snapshot_product_and_carry (__main__.WalkTests.test_snapshot_product_and_carry) ... ok
+test_staircase_and_counterexamples (__main__.WalkTests.test_staircase_and_counterexamples) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.799s
+
+OK
+
+spare.py
+Both face decoders passed on 36 signed products
+Cleared difference under three-direction carrying is -13Z
+
+masks.py
+5,120 fixed-mask recoveries, using 10 bits per strip
+94 complete strips and 120 error-plus-erasure checks across four sizes
+N=8, k=3, good 6-bit masks per strip [6, 6, 7, 7, 6, 6] compatible fixed arrays 0
+
+one_sensor.py
+layers 2 earliest step 3 site 1 sufficient step 7 minimum numerator gap 1
+layers 3 earliest step 7 site 2 sufficient step 30 minimum numerator gap 1
+layers 4 earliest step 15 site 4 sufficient step 105 minimum numerator gap 2
+layers 5 earliest step 27 site 4 sufficient step 332 minimum numerator gap 2
+
+parity.py
+k, N 4 8 residual bits 1 minimum for parity 4
+k, N 4 8 residual bits 2 minimum for parity 2
+k, N 4 8 residual bits 3 minimum for parity 1
+All 256 coalitions checked at nominal precision
+k, N 4 16 residual bits 1 minimum for parity 4
+k, N 4 16 residual bits 2 minimum for parity 2
+k, N 4 16 residual bits 3 minimum for parity 1
+k, N 8 16 residual bits 1 minimum for parity 8
+k, N 8 16 residual bits 2 minimum for parity 4
+k, N 8 16 residual bits 3 minimum for parity 2
+No individual site determines parity at full precision for k=8, N=16
+Four bits, nonzero patterns checked 14
+First block modulo eight checked through k=256 for three widths per k
+
+advantage.py
+Single-class exact accuracy 3/4 for 14 distinct tap patterns
+65,536 rows at N=32, rates with 1 to 4 sites 1/2 5/8 3/4 1
+
+edges.py with native input
+native 37 24 terms 2 edges (2, 2, 168, 148) pairs [('74', '42'), ('37', '24')] exact [('37', '24')]
+native 74 42 terms 2 edges (2, 2, 168, 148) pairs [('74', '42'), ('37', '24')] exact [('74', '42')]
+native 03 08 terms 2 edges (2, 2, 24, 24) pairs [('12', '12'), ('03', '08'), ('04', '06'), ('06', '04'), ('08', '03')] exact [('03', '08'), ('04', '06'), ('06', '04'), ('08', '03')]
+native 12 12 terms 2 edges (2, 2, 24, 24) pairs [('12', '12'), ('03', '08'), ('04', '06'), ('06', '04'), ('08', '03')] exact [('12', '12')]
+native 314 159 terms 3 edges (3, 3, 636, 2826) pairs [('471', '636'), ('314', '159')] exact [('314', '159')]
+native 001 0709 terms 1 edges (3, 4, 709, 9) pairs [('001', '0709')] exact [('001', '0709')]
+native 123 4567 terms 4 edges (3, 4, 13701, 861) pairs [('123', '4567')] exact [('123', '4567')]
+native 909 105 terms 7 edges (3, 3, 945, 4545) pairs [('505', '189'), ('909', '105')] exact [('909', '105')]
+native 1 1 terms 21 edges (1, 1, 1, 1) pairs [('1', '1')] exact [('1', '1')]
+72 separately re-carried integer products, including unequal term counts
+All 6,561 last-digit quadruples satisfy the mod-100 implication
+Edges, multiplicity -> number of readings {1: 6013, 2: 785, 3: 128, 4: 32, 5: 1}
+(1, 1) product multiplicity -> number of products {1: 6768, 2: 524, 3: 68, 4: 20}
+(2, 2) product multiplicity -> number of products {1: 6768, 2: 524, 3: 68, 4: 20}
+(3, 1) product multiplicity -> number of products {1: 6768, 2: 524, 3: 68, 4: 20}
+(5, 7) product multiplicity -> number of products {1: 6768, 2: 524, 3: 68, 4: 20}

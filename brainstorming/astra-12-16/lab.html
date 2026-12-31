@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One snapshot • MDN experiment</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ee;color:#173b42;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:28px 30px 20px}
+header{display:flex;justify-content:space-between;border-top:3px solid;padding-top:11px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1{font:normal clamp(36px,5vw,59px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:22px 0 10px}
+p{margin:0 0 14px;max-width:780px}strong{font-weight:650}
+.controls{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:22px 0 19px}
+label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.05em}
+button,select{font:inherit;cursor:pointer;background:#fffcf6;color:#153e43;border:1px solid #98aaa5;border-radius:5px;padding:7px 12px}
+select{font:15px system-ui,sans-serif;height:38px}
+button:hover,select:hover{background:#e2f2eb}
+button:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:3px solid #d5702d;outline-offset:3px}
+.work{display:grid;grid-template-columns:1.36fr 1fr;gap:28px;align-items:start}
+.board{border-block:1px solid #c7cdc3;padding:12px 0}
+svg{width:100%;display:block;overflow:visible}
+svg text{font-family:system-ui,sans-serif;font-size:13px;fill:#173b42}
+g[role=button]{cursor:pointer}
+g[role=button]:hover circle{stroke:#bb5318;stroke-width:3}
+h2{font-size:14px;margin:0 0 12px;letter-spacing:.04em}
+.n{font-variant-numeric:tabular-nums;font-weight:650}
+#count{display:block;font:normal 35px/1.2 Georgia,serif;letter-spacing:-.02em;margin:8px 0}
+#nums{font-size:13px;margin-top:10px}
+small{display:block;color:#4c6766;line-height:1.5;font-size:13px}
+#next{background:#195b58;color:white;border:0;padding:9px 15px}
+#next[disabled]{display:none}
+footer{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:18px 0;font-size:14px}
+aside{border-top:1px solid #c7cdc3;padding:12px 0}
+#key{font-family:monospace;letter-spacing:.08em}
+#other{margin:0 0 10px;min-height:20px}
+@media(max-width:760px){main{padding:18px}.work,footer{grid-template-columns:1fr;gap:15px}header{font-size:10px}label{gap:3px}.controls{gap:10px;margin:12px 0}select{font-size:14px;padding:6px}h1{margin-top:15px}}
+</style>
+<main>
+<header><span>MDN field notes &nbsp; / &nbsp; 16 December</span><span>Binary split</span></header>
+<h1>What survives the spreading?</h1>
+<p>Switch any of the ten injections on or off. Each step sends half the field to each child. See how many histories fit a single reading from four neighbouring sensors.</p>
+<div class="controls">
+<label>Observe at step<select id="time"><option>6</option><option selected>7</option><option>8</option><option>9</option></select></label>
+<label>Sensor positions<select id="start"></select></label>
+<label>Record<select id="policy"><option value="stair">10 bits by layer</option><option value="low">10 lowest bits in groups of 1, 2, 3, 4</option><option value="fixed">10 bits with fixed wiring</option><option value="full">Four exact readings</option></select></label>
+<button id="reset" style="align-self:end">Original pulses</button>
+</div>
+<div class="work">
+<section class="board"><h2>Source history and terminal row</h2>
+<svg id="field" viewBox="0 0 540 366" aria-label="Interactive injection triangle and split paths"></svg>
+<small id="scale"></small>
+</section>
+<aside>
+<h2>What the four sensors keep</h2>
+<svg id="mask" viewBox="0 0 405 186" aria-label="Recorded sensor values with unrecorded bits masked"></svg>
+<div aria-live="polite">
+<span id="count"></span>
+<p id="other"></p>
+<button id="next">Show another matching history</button>
+<p id="nums"></p>
+</div>
+</aside>
+</div>
+<footer>
+<div><h2>Try one step later</h2>At step seven, choose sensors 2–5 and record by layer. Move to step eight and try another matching history. The amber readings stay put while the sources change. The exact readings can tell them apart.</div>
+<div><h2>What makes a bit useful?</h2>The first row contributes to every bit. The second row contributes only from bit 1 up, the third from bit 2, and the fourth from bit 3. Recover each row in order and subtract its predicted contribution. The bit table counts from zero.</div>
+</footer>
+<small>All 1,024 histories are compared locally by integer addition. Paths are schematic. Coloured circles mark new injections. A blank circle can still receive flow from its parents.</small>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const initial = 1+4+8+16+128+512;
+let historyID=initial, peers=[];
+function snapshot(id,t){
+ let a=[], offset=0;
+ for(let r=0;r<=t;r++){
+  const next=[];
+  for(let j=0;j<=r;j++){
+   const bit=r<4 ? (id>>(offset+j))&1 : 0;
+   next.push((a[j]||0)+(a[j-1]||0)+bit*2**r);
+  }
+  offset+=r+1;a=next;
+ }
+ return a;
+}
+function keep(p,s,j,b){
+ if(p==="stair")return j<=b;
+ if(p==="fixed")return (s+j)%4<=b;
+ return b<=j;
+}
+function signature(row,p,s){
+ const a=row.slice(s,s+4);
+ if(p==="full")return a.join(",");
+ let z="";
+ for(let b=0;b<4;b++)for(let j=0;j<4;j++)if(keep(p,s,j,b))z+=(a[j]>>b)&1;
+ return z;
+}
+function tag(x,y,text,attr=""){return '<text text-anchor="middle" x="'+x+'" y="'+y+'" '+attr+'>'+text+'</text>'}
+function rect(x,y,w,h,fill){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="'+fill+'"/>'}
+function field(t,s,row){
+ const pitch=46, pos=(r,j)=>280+(j-r/2)*pitch, Y=r=>24+r*31;
+ let a="";
+ for(let r=0;r<t;r++)for(let j=0;j<=r;j++)for(let l=j;l<=j+1;l++)
+   a+='<path d="M'+pos(r,j)+' '+Y(r)+' L'+pos(r+1,l)+' '+Y(r+1)+'" stroke="#bdcac1" stroke-width="1.35"/>';
+ for(let r=0;r<t;r++){
+  a+=tag(28,Y(r)+4,"t"+r,'style="fill:#607977"');
+  for(let j=0;j<=r;j++){
+   const x=pos(r,j), y=Y(r), id=r*(r+1)/2+j, d=historyID>>id&1;
+   if(r<4){
+    a+='<g role="button" tabindex="0" aria-pressed="'+!!d+'" aria-label="Step '+r+', site '+j+'" data-id="'+id+'"><circle cx="'+x+'" cy="'+y+'" r="15" fill="'+(d?"#126761":"#fffcf6")+'" stroke="#39827b"/>'+tag(x,y+5,d,'style="font-size:14px;font-weight:700;fill:'+(d?"white":"#47827d")+'"')+'</g>';
+   }else a+='<circle cx="'+x+'" cy="'+y+'" r="3.3" fill="#90aaa5"/>';
+  }
+ }
+ a+=rect(pos(t,s)-22,Y(t)-12,pitch*4-2,48,"#f9d4a2");
+ for(let j=0;j<=t;j++){
+  const x=pos(t,j);
+  a+=tag(x,Y(t)+8,row[j],'style="font-weight:650;font-size:14px"')+tag(x,Y(t)+27,j,'style="fill:#526e69;font-size:12px"');
+ }
+ const h=Y(t)+46;
+ el("field").setAttribute("viewBox","0 0 540 "+h);
+ el("field").innerHTML=a;
+ el("scale").textContent="Top numbers on the terminal row are the field multiplied by "+2**t+". The small numbers are sensor positions. The four selected sites are shaded.";
+ for(const g of el("field").querySelectorAll("g")){
+  function toggle(event){
+   if(event.type==="keydown" && !["Enter"," "].includes(event.key))return;
+   event.preventDefault();
+   const index=+g.dataset.id;
+   historyID^=1<<index;draw();
+   if(event.type==="keydown")el("field").querySelector('[data-id="'+index+'"]').focus();
+  }
+  g.onclick=toggle;g.onkeydown=toggle;
+ }
+}
+function mask(row,t,s,p){
+ let a="";
+ for(let j=0;j<4;j++){
+  const x=93+86*j;
+  a+=tag(x,17,"Site "+(s+j));
+  if(p==="full")a+=rect(x-39,54,78,52,"#f9d4a2")+tag(x,85,row[s+j]+"/"+2**t);
+ }
+ if(p!=="full")for(let b=0;b<4;b++){
+  const y=48+b*37;
+  a+=tag(24,y+5,"Bit "+b);
+  for(let j=0;j<4;j++){
+   const x=93+86*j, yes=keep(p,s,j,b);
+   a+=rect(x-38,y-15,76,31,yes?"#f9d4a2":"#e6e9e1");
+   a+=tag(x,y+5,yes?(row[s+j]>>b)&1:"·",'style="font-weight:650;font-size:16px"');
+  }
+ }
+ el("mask").innerHTML=a;
+}
+function draw(){
+ const t=+el("time").value,s=+el("start").value,p=el("policy").value;
+ const row=snapshot(historyID,t), target=signature(row,p,s), signatures=new Set();
+ peers=[];
+ for(let i=0;i<1024;i++){
+  const k=signature(snapshot(i,t),p,s);signatures.add(k);if(k===target)peers.push(i);
+ }
+ field(t,s,row);mask(row,t,s,p);
+ el("count").textContent=peers.length===1?"One possible history":peers.length+" possible histories";
+ el("other").textContent=peers.length===1?"These readings identify this input uniquely.":"Every matching history gives exactly the same recorded data.";
+ el("next").disabled=peers.length===1;
+ el("nums").textContent="Across all 1,024 histories this setup gives "+signatures.size.toLocaleString("en-US")+" distinct records.";
+}
+function positions(s){
+ el("start").innerHTML=Array.from({length:+el("time").value-2},(_,i)=>'<option value="'+i+'">'+i+'–'+(i+3)+'</option>').join("");
+ el("start").value=Math.min(s,+el("time").value-3);
+}
+el("time").onchange=()=>{positions(+el("start").value);draw()};
+el("policy").onchange=el("start").onchange=draw;
+el("next").onclick=()=>{historyID=peers[(peers.indexOf(historyID)+1)%peers.length];draw()};
+el("reset").onclick=()=>{historyID=initial;draw()};
+positions(2);draw();
+</script>
+</html>

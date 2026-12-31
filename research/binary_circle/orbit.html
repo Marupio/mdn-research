@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One turn, two geometries · The binary MDN circle</title>
+<style>
+:root{--paper:#f7f6ef;--card:#fffefa;--ink:#12313a;--soft:#48616a;--faint:#ccd9d4;--teal:#00695c;--mint:#e1f2e9;--fire:#b63f13;--peach:#ffeadb;--blue:#2b6377}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.46 Lato,Arial,sans-serif}
+main{max-width:1160px;margin:auto;padding:24px 30px 56px}
+header,footer,.row,.controls,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,footer,.apart,.controls{justify-content:space-between}
+header,footer{font-size:14px;gap:14px}
+header{border-bottom:1px solid;padding-bottom:12px}
+footer{border-top:1px solid var(--faint);margin-top:30px;padding-top:18px}
+a,summary{color:var(--teal)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.12}
+h1{font-size:clamp(36px,5.25vw,58px);margin:24px 0 12px}
+h2{font-size:clamp(26px,3vw,34px)}
+h3{font-size:23px}
+p+p{margin-top:11px}
+.lead{max-width:920px;font-size:19px}
+.label{color:var(--teal);text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:800}
+.note,figcaption,.legend,details{font-size:15px;color:var(--soft)}
+b{font-weight:800}
+code,output,.mono{font:500 .96em "DejaVu Sans Mono",monospace}
+.controls{margin:20px 0 14px;gap:12px}
+button{cursor:pointer;font:700 15px Lato,Arial,sans-serif;background:var(--card);color:var(--ink);border:1px solid #afc5bf;border-radius:7px;min-height:40px;padding:8px 13px}
+button:hover{background:var(--mint);border-color:var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c27835;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button.hot{background:var(--teal);color:white;border-color:var(--teal)}
+button.hot:hover{background:#005349}
+button:disabled{opacity:.48;cursor:default}
+#play{min-width:73px}
+#count{font-variant-numeric:tabular-nums;min-width:68px}
+.panel{background:var(--card);border:1px solid var(--faint);border-radius:14px;padding:21px;min-width:0}
+.top{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0 18px}
+.letter{text-align:center;font:italic 24px Georgia,serif}
+.tiles{display:grid;gap:4px;max-width:190px;margin:10px auto}
+.tile{border-radius:5px;aspect-ratio:1;display:grid;place-items:center;background:#eef0ec;color:#50686d;font:500 clamp(15px,1.6vw,22px) monospace}
+.tile.on{background:var(--teal);color:white}
+.tile.origin{box-shadow:0 0 0 2px var(--ink) inset}
+.tile.focus{background:#fff1e5;box-shadow:0 0 0 1px #d4956d inset;color:var(--fire)}
+.tile.focus.on{background:var(--fire);color:white;box-shadow:none}
+.serial{text-align:center;font:500 13px/1.6 "DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+#coords .note{margin-top:12px}
+.status{border-top:1px solid var(--faint);margin-top:17px;padding-top:16px}
+.status h3{margin-bottom:8px}
+.legend{gap:8px 17px}
+.key{display:inline-block;vertical-align:middle;margin:0 6px 2px 0;width:11px;height:11px;border-radius:50%;background:#76908e}
+.key.teal{background:var(--teal)}
+.key.fire{background:var(--fire)}
+.key.home{border:2px solid var(--blue);background:transparent;border-radius:1px}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:14px Lato,Arial,sans-serif;fill:var(--ink)}
+svg text.mono{font:13px "DejaVu Sans Mono",monospace}
+svg text.small{font-size:12px;fill:var(--soft)}
+#plane{margin:9px 0}
+#mapCaption{margin-top:8px}
+#plane .axis{font:italic 20px Georgia,serif}
+#plane .field{fill:#f0f3ef}
+#plane .pick{fill:var(--mint)}
+#plane .path{stroke:var(--teal);stroke-width:1.4;stroke-dasharray:4 4;fill:none}
+#plane .home{fill:none;stroke:var(--blue);stroke-width:2}
+#plane .where{stroke:var(--card);fill:var(--fire);stroke-width:2}
+#plane .guide{fill:none;stroke:var(--fire);stroke-width:1;stroke-dasharray:2.5 3.5}
+#plane .grid{stroke:#cad7d3;stroke-width:1}
+#plane .tag{font:bold 13px Lato,Arial,sans-serif;fill:var(--teal)}
+#plane .active{font-weight:700;fill:var(--fire)}
+#mapStats{margin-top:6px}
+#space{touch-action:pan-y;cursor:grab}
+#space:active{cursor:grabbing}
+#space .number{font:bold 16px Lato,Arial,sans-serif;fill:white}
+#space .weight{font:600 14px Lato,Arial,sans-serif}
+.measure{margin:24px 0 0}
+.measure .figure{align-self:center}
+.measure h2{margin:9px 0 14px}
+.measure h3{margin-bottom:10px}
+.fine{margin:12px 0 0;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.slider{display:flex;gap:12px;align-items:center;margin:7px 0 11px}
+summary{cursor:pointer;font-weight:700}
+details{margin-top:24px}
+details p{margin:12px 0;max-width:925px}
+@media(max-width:875px){main{max-width:680px;padding:18px 15px 40px}.top{grid-template-columns:1fr}.panel{padding:17px}.top:not(.measure) #coords{order:2}.measure{margin-top:16px}.controls{position:sticky;top:0;z-index:2;background:var(--paper);padding:9px 0;margin:10px 0}.pair{gap:10px}.tile{font-size:19px}}
+@media(max-width:520px){body{font-size:16px}.lead{font-size:17px}.panel{padding:13px}button{padding:7px 10px;font-size:14px}.row{gap:6px}#play{min-width:58px}.controls{gap:7px}.tile{font-size:15px}.tiles{gap:3px}.serial{font-size:12px}.legend{gap:5px 12px}.note,figcaption,.legend{font-size:14px}header{gap:5px}}
+#chords{margin-top:18px}
+#chords table{border-collapse:collapse;width:100%;margin-top:12px;font-variant-numeric:tabular-nums}
+#chords th,#chords td{text-align:center;padding:6px 0;border-bottom:1px solid var(--faint)}
+#chords td{font:16px "DejaVu Sans Mono",monospace;letter-spacing:.07em}
+#chords th{font-size:14px}
+#chords .different{background:var(--peach);color:var(--fire);font-weight:700}
+#chords p{margin-top:10px}
+#chords .row{gap:6px}
+@media(max-width:520px){#chords td{font-size:13px;letter-spacing:0}#chords th{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="label">The binary MDN circle</span><div class="row"><a href="shape.html">How to read a grid</a> · <a href="motion.md">Why the turns work</a></div></header>
+<h1>Where does the 110 turn take us?</h1>
+<p class="lead">Choose a starting point. Keep the equation <i>A</i>² + <i>B</i>² = 1. Each coordinate is an entire grid of digits. One dot stands for all points that agree on the visible diagonals of both grids.</p>
+<p>Press <b>Turn 110</b> twice from (1, 0), then choose <b>(0, 1)</b>. The point moves to a different group of dots. You keep the same press count.</p>
+<div class="controls">
+ <div class="row" aria-label="Turn controls" role="group">
+  <button id="start">Start</button><button id="back" aria-label="One turn back">Back</button>
+  <button class="hot" id="next">Turn 110</button><button id="play">Play</button><b id="count">Turn 0</b>
+ </div>
+ <div class="row" role="group" aria-label="Starting point">
+  <b>From</b><button id="east" aria-pressed="true">(1, 0)</button><button id="north" aria-pressed="false">(0, 1)</button>
+ </div>
+ <div class="row" id="depth" aria-label="Visible layers" role="group">
+  <b>Layers</b><button>2</button><button>3</button><button>4</button><button>5</button>
+ </div>
+</div>
+<div class="top">
+ <section class="panel">
+  <div class="row apart"><h2>The A, B plane</h2><div class="row" role="group" aria-label="Coordinate view">
+   <button id="all" aria-pressed="true">Whole circle</button><button id="zoom" aria-pressed="false">110 only</button>
+  </div></div>
+  <div class="note" id="mapStats"></div>
+  <figure>
+   <svg id="plane" role="img" aria-label="Circle dots arranged by their actual visible coordinate grids"></svg>
+   <div class="legend"><span id="other"><i class="key"></i>Other dots</span><span><i class="key teal"></i>110 route</span><span><i class="key home"></i>Home</span><span><i class="key fire"></i>Now</span></div>
+   <figcaption id="mapCaption"></figcaption>
+  </figure>
+ </section>
+ <section class="panel" id="coords">
+  <h2>One point, two grids</h2>
+  <p class="note">Unity is at the bottom left. A step right is X. A step up is Y. Read each diagonal from lower right to upper left.</p>
+  <div class="pair">
+   <div><div class="letter">A</div><div class="tiles" id="aGrid"></div><div class="serial" id="aWord"></div></div>
+   <div><div class="letter">B</div><div class="tiles" id="bGrid"></div><div class="serial" id="bWord"></div></div>
+  </div>
+  <p id="selection" class="note"></p>
+  <div class="status" aria-live="polite">
+    <h3 id="visible"></h3><p id="difference"></p>
+  </div>
+  <p class="note" id="period"></p>
+ </section>
+</div>
+<section id="chords" class="panel top">
+ <div>
+  <span class="label">Squared distance · nine layers</span>
+  <h2>What does the grid remember?</h2>
+  <p>Compare one press with <b>three presses</b> from the same start. The ruler below gives both the same length. Here we square the differences in A and B and add the two grids.</p>
+  <p id="chordResult" aria-live="polite"></p>
+  <div class="row fine"><button id="three">Show turn 3</button><button id="four">Show turn 4</button><button class="hot" id="chordStep">Turn 110</button></div>
+ </div>
+ <div>
+  <table aria-label="Squared chord from the chosen starting point">
+   <thead><tr><th>Layer</th><th>Turn 1</th><th id="chordNow"></th></tr></thead>
+   <tbody id="chordRows"></tbody>
+  </table>
+  <p class="note">Layers 0–3 are zero throughout this walk. Each row reads one diagonal from the X end. Orange marks differing rows. The chart’s layer selector leaves this measurement at nine layers.</p>
+ </div>
+</section>
+<section class="top panel measure">
+ <div class="figure">
+  <div class="row apart"><span class="label">Four layers · distance model</span><button class="hot" id="again">Turn 110</button></div>
+  <svg id="space" role="img" aria-label="Four stops with short opposite pairs and four longer links between successive stops"></svg>
+  <label class="slider" for="yaw"><span class="note">Azimuth</span><input type="range" min="-180" max="180" step="1" value="-31" id="yaw"></label>
+  <label class="slider" for="tilt"><span class="note">Elevation</span><input type="range" min="20" max="90" value="34" id="tilt"></label>
+  <div class="legend"><span><i class="key teal"></i>Opposite turns · ½</span><span>Dashed · successive turns · 1</span><span><i class="key fire"></i>Now</span></div>
+ </div>
+ <div>
+  <h2>Which two stops are closest?</h2>
+  <p>Look at the first four stops through <b>four layers</b>. The numbers count presses from home. Stops 0 and 2 still look identical through three layers. Stops 0 and 1 already differ on the third.</p>
+  <p>Halve the distance for every extra initial diagonal two points share. Take a single step as one unit. That makes the two short edges <b>0–2 and 1–3</b> exactly half as long as each of the four long edges.</p>
+  <p>These are the six lengths in the 3D model. A screen projection can shorten them. Slide elevation all the way right to look down. The short edges lie at different heights and cross at right angles in this view.</p>
+  <p class="note" id="slot"></p>
+ </div>
+</section>
+<details>
+ <summary>What the pictures preserve, and how the turns are calculated</summary>
+ <p>Each step multiplies the point by the same pair (C, D), producing (AC − BD, AD + BC). D has only the two ones of 110 and equals X² + XY. C is the unique solution near +1. No quarter-turn is added. Multiplication by this pair preserves the whole grid (ΔA)² + (ΔB)² for every pair of points.</p>
+ <p>A dot belongs here only when it can continue indefinitely. To enumerate the branch near (1, 0), choose a grid T with zero origin. Put B = 2T, A = 1 + 2U and iterate U ← −T² − U² from zero. This converges one diagonal at a time. For the turn itself T = X because two copies carry to X + Y. The other three branches come from exact quarter-turns.</p>
+ <p>All transformations use integer convolution and binary carries. Every sweep separates the visible digits from its finite remainder. Further carries can only move outward. A visible return says nothing about the omitted digits until we examine the first differing layer. Each doubling pushes that layer out by one.</p>
+ <p>The full chart gives one slot to each coordinate prefix appearing on the circle. We group by the first two layers and sort the remaining bit strings within each group, moving the last half of the zero group before the first half to centre zero. Band widths aid legibility. At five layers the 512 middle slots on each axis may overlap on screen. The 110 view gives each occupied row and column its own label and uses ordinary bit-string order.</p>
+ <p>The 3D picture uses a chosen real distance based on digit agreement. Its vertices in press order are (a,0,h), (0,a,−h), (−a,0,h) and (0,−a,−h), where a = ¼ and h = √(7/32). One step permutes them by (x,y,z) ↦ (−y,x,−z). The connecting lines compare stops. They do not represent intermediate points. This four-stop model applies only to the selected orbit at the four-layer cutoff.</p>
+ <p>The two walks differ by the quarter-turn (A, B) → (−B, A). It preserves squared differences. We compute each squared chord from nine layers of both coordinates, independently of the chart. These coordinates have period 128 in that window. A match in a finite window does not establish exact equality.</p>
+ <p><a href="chords.md">Squared distances and grey dots</a> · <a href="windows.md">Continuation proof</a> · <a href="motion.md">Motion proof</a> · <a href="shape.md">Two meanings of distance</a></p>
+</details>
+<footer><span>Binary forward windows · two directions</span><a href="orbit.md">Why eight stops need seven dimensions</a></footer>
+</main>
+<script>
+'use strict'
+const byId = id => document.getElementById(id)
+const startOf = r => r*(r+1)/2
+const makeGrid = n => Array(startOf(n)).fill(0)
+const words = (g,n) => Array.from({length:n},(_,r)=>g.slice(startOf(r),startOf(r+1)).join(''))
+const key = (g,n) => g.slice(0,startOf(n)).join('')
+const view = (p,n) => p.map(g=>key(g,n)).join('/')
+
+// Position (r,j) is X^(r-j)Y^j. Keep the raw remainder past the window.
+function sweep(raw,n) {
+  const rest = raw.slice()
+  const digits = makeGrid(n)
+  for(let r=0;r<n;r++) for(let j=0;j<=r;j++){
+    const i=startOf(r)+j, carry=Math.floor((rest[i]||0)/2)
+    digits[i]=(rest[i]||0)-2*carry
+    rest[i]=0
+    if(carry){
+      const k=startOf(r+1)+j
+      rest[k]=(rest[k]||0)+carry
+      rest[k+1]=(rest[k+1]||0)+carry
+    }
+  }
+  return {digits,rest}
+}
+function add(a,b,sign=1) {
+  return Array.from({length:Math.max(a.length,b.length)},(_,j)=>(a[j]||0)+sign*(b[j]||0))
+}
+function product(a,b,n) {
+  const raw=makeGrid(2*n-1)
+  for(let r=0;r<n;r++) for(let i=0;i<=r;i++) if(a[startOf(r)+i]){
+    for(let s=0;s<n;s++) for(let j=0;j<=s;j++) if(b[startOf(s)+j]){
+      raw[startOf(r+s)+i+j]+=a[startOf(r)+i]*b[startOf(s)+j]
+    }
+  }
+  return raw
+}
+function principal(t,n) {
+  const tt=product(t,t,n)
+  let u=makeGrid(n)
+  for(let r=0;r<n;r++) u=sweep(add(tt,product(u,u,n)).map(x=>-x),n).digits
+  const a=add(u,u)
+  a[0]++
+  return [sweep(a,n).digits,sweep(add(t,t),n).digits]
+}
+function compose([a,b],[c,d],n) {
+  const x=sweep(add(product(a,c,n),product(b,d,n),-1),n)
+  const y=sweep(add(product(a,d,n),product(b,c,n)),n)
+  return {point:[x.digits,y.digits],tails:[x.rest,y.rest]}
+}
+function enumerate(n) {
+  const points=[]
+  for(let i=0;i<2**(startOf(n-1)-1);i++){
+    const t=makeGrid(n)
+    for(let j=1;j<startOf(n-1);j++) t[j]=(i>>(j-1))&1
+    let [a,b]=principal(t,n)
+    for(let j=0;j<4;j++){
+      points.push([a,b])
+      ;[a,b]=[sweep(b.map(x=>-x),n).digits,a]
+    }
+  }
+  return points
+}
+// The chart and the chord instrument have separate cutoffs.
+function walk(depth,north) {
+  const x=makeGrid(depth)
+  x[1]=1
+  const turn=principal(x,depth)
+  const home=principal(makeGrid(depth),depth)
+  const points=[north?[home[1],home[0]]:home]
+  for(let i=1;i<2**(depth-2);i++) points.push(compose(points[i-1],turn,depth).point)
+  return points
+}
+const gauge=9, eastRoute=walk(gauge,false), northRoute=walk(gauge,true)
+const circle=enumerate(5)
+let route=eastRoute
+let n=4, presses=0, zoom=false, timer=null
+const period=()=>2**(n-2)
+const current=()=>route[presses%route.length]
+function squaredChord(p,q,depth) {
+  const da=add(p[0],q[0],-1), db=add(p[1],q[1],-1)
+  return sweep(add(product(da,da,depth),product(db,db,depth)),depth)
+}
+function drawChords() {
+  const one=words(squaredChord(route[0],route[1],gauge).digits,gauge)
+  const now=words(squaredChord(route[0],current(),gauge).digits,gauge)
+  const rows=byId('chordRows')
+  rows.replaceChildren()
+  byId('chordNow').textContent='Turn '+presses
+  for(let j=4;j<gauge;j++){
+    const row=rows.insertRow()
+    if(one[j]!==now[j]) row.className='different'
+    for(const value of [j,one[j],now[j]]) row.insertCell().textContent=value
+  }
+  const first=one.findIndex((w,j)=>w!==now[j])
+  let msg=first<0?'The first nine layers match.':'The two squared distances first differ on layer '+first+'.'
+  if(presses===0) msg='At the starting point the squared distance is exactly zero.'
+  if(presses===1) msg='Both columns now show the same one-press chord.'
+  if(presses===4) msg='Turn 4 looks like home at four layers. Its squared distance first shows a 1 on layer 8.'
+  byId('chordResult').textContent=msg
+}
+function unique(points,depth) {
+  return Array.from(new Map(points.map(p=>[view(p,depth),p])).values())
+}
+// Expose the computed prefixes for reproducible checks, independently of layout.
+function snapshot(depth) {
+  return {dots:unique(circle,depth).map(p=>view(p,depth)),route:route.slice(0,8).map(p=>view(p,depth))}
+}
+function firstChange(k) {
+  if(!k) return null
+  let w='110'
+  while(k%2===0){
+    w=[...w+'0'].map((v,i)=>v===('0'+w)[i]?'0':'1').join('')
+    k/=2
+  }
+  return w
+}
+function drawGrid(g,name,focus) {
+  const el=byId(name+'Grid')
+  el.replaceChildren()
+  el.style.gridTemplateColumns='repeat('+n+',1fr)'
+  for(let j=n-1;j>=0;j--) for(let i=0;i<n-j;i++){
+    const value=g[startOf(i+j)+j]
+    const tile=document.createElement('span')
+    tile.className='tile'+(value?' on':'')+(i+j===0?' origin':'')+(i+j===focus?' focus':'')
+    tile.style.gridArea=(n-j)+' / '+(i+1)
+    tile.textContent=value
+    el.append(tile)
+  }
+  const reading=words(g,n).join(' ')
+  el.setAttribute('aria-label',name.toUpperCase()+' diagonals '+reading)
+  byId(name+'Word').textContent=reading
+}
+function svgNode(parent,tag,attrs={},content) {
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag)
+  for(const [k,v] of Object.entries(attrs)) node.setAttribute(k,String(v))
+  if(content!==undefined) node.textContent=content
+  parent.append(node)
+  return node
+}
+function label(svg,x,y,str,cls='',anchor='middle') {
+  return svgNode(svg,'text',{x,y,class:cls,'text-anchor':anchor},str)
+}
+function slots(keys,from,to) {
+  const map=new Map()
+  keys.forEach((k,i)=>map.set(k,from+(to-from)*(i+.5)/keys.length))
+  return map
+}
+// Each axis slot is a whole grid prefix. Its screen coordinate is only a label.
+function fullPlane(svg,w,h,points) {
+  const left=52,bottom=h-44,span=Math.min(w-left-10,bottom-10)
+  const keys=[...new Set(points.map(p=>key(p[0],n)))].sort()
+  const families=['111','000','100'].map(s=>keys.filter(k=>k.startsWith(s)))
+  const zero=families[1],half=Math.floor(zero.length/2)
+  families[1]=zero.slice(half).concat(zero.slice(0,half))
+  const limits=[[0,.205],[.235,.765],[.795,1]]
+  const scale=new Map()
+  families.forEach((group,i)=>{
+    const [a,b]=limits[i].map(v=>v*span)
+    for(const [k,v] of slots(group,a,b)) scale.set(k,v)
+    const mid=(a+b)/2, family=['−1','0','+1'][i]
+    label(svg,left+mid,bottom+19,family)
+    label(svg,left-10,bottom-mid+5,family,'','end')
+    for(const j of i===1?[0,2]:[1]){
+      const [u,v]=limits[j].map(t=>t*span)
+      svgNode(svg,'rect',{x:left+a,y:bottom-v,width:b-a,height:v-u,rx:3,class:(route===northRoute?j:i)===2?'pick':'field'})
+    }
+  })
+  label(svg,left+span/2,h-3,'A','axis')
+  label(svg,9,bottom-span/2+5,'B','axis')
+  const project=p=>[left+scale.get(key(p[0],n)),bottom-scale.get(key(p[1],n))]
+  const r=n===5?Math.max(.42,span/1280):Math.min(4.6,span/(n===4?185:60))
+  // One small circle per legal address, with no interpolation between addresses.
+  const group=svgNode(svg,'g',{fill:'#708c89'})
+  for(const p of points){
+    const [cx,cy]=project(p)
+    svgNode(group,'circle',{cx,cy,r})
+  }
+  return {project,left,bottom}
+}
+function orbitPlane(svg,w,h,points) {
+  const xs=[...new Set(points.map(p=>key(p[0],n)))].sort()
+  const ys=[...new Set(points.map(p=>key(p[1],n)))].sort()
+  const north=route===northRoute
+  const left=north?55:n===5?119:n===4?80:50,bottom=h-(north&&n>=4?(n===5?143:99):57)
+  const x=slots(xs,left,w-8),y=slots(ys,bottom,18)
+  const pos=current()
+  for(const [k,v] of x){
+    svgNode(svg,'line',{x1:v,x2:v,y1:9,y2:bottom,class:'grid'})
+    const word=north?(words([...k],n).slice(2).join(' ')||'0'):(n<=3?'1':k.slice(6,10))
+    const slant=north&&n>=4
+    const text=label(svg,v,bottom+19,word,'mono'+(k===key(pos[0],n)?' active':''),slant?'end':'middle')
+    if(slant) text.setAttribute('transform','rotate(-67 '+v+' '+(bottom+19)+')')
+  }
+  for(const [k,v] of y){
+    svgNode(svg,'line',{x1:left,x2:w-8,y1:v,y2:v,class:'grid'})
+    const row=north?(n<=3?'1':k.slice(6,10)):(words([...k],n).slice(2).join(' ')||'0')
+    label(svg,left-9,v+4,row,'mono'+(k===key(pos[1],n)?' active':''),'end')
+  }
+  label(svg,left+(w-8-left)/2,h-9,north||n<=3?'A':'A · fourth diagonal')
+  label(svg,7,17,'B','axis','start')
+  const project=p=>[x.get(key(p[0],n)),y.get(key(p[1],n))]
+  return {project,left,bottom}
+}
+function drawPlane() {
+  const svg=byId('plane'),w=svg.clientWidth
+  if(!w) return
+  const h=zoom?Math.max(325,Math.min(490,w)):w-6
+  svg.setAttribute('viewBox','0 0 '+w+' '+h)
+  svg.style.height=h+'px'
+  svg.replaceChildren()
+  const stops=route.slice(0,period()),points=zoom?stops:unique(circle,n)
+  const {project,left,bottom}=zoom?orbitPlane(svg,w,h,stops):fullPlane(svg,w,h,points)
+  const [cx,cy]=project(current())
+  const positions=stops.map(project)
+  const [hx,hy]=positions[0]
+  svgNode(svg,'path',{d:'M'+left+' '+cy+'H'+cx+'V'+bottom,class:'guide'})
+  if(zoom && stops.length>1) svgNode(svg,'path',{d:'M'+positions.map(p=>p.join(' ')).join(' L')+'Z',class:'path'})
+  const radius=zoom?7:n===5?2.7:Math.min(5.4,w/85)
+  positions.forEach(([x,y],j)=>{
+    svgNode(svg,'circle',{cx:x,cy:y,r:radius,fill:'#00695c'})
+    if(zoom && route===northRoute) label(svg,x,y+(y<bottom/2?-15:25),j,'tag')
+    else if(zoom) label(svg,x+14,y+5,j,'tag','start')
+  })
+  const hSize=zoom?12:radius+3
+  svgNode(svg,'rect',{x:hx-hSize,y:hy-hSize,width:hSize*2,height:hSize*2,rx:2,class:'home'})
+  svgNode(svg,'circle',{cx,cy,r:zoom?8:radius+2,class:'where'})
+  svg.setAttribute('aria-label',points.length+' visible dots. Current A and B are '+view(current(),n))
+  const labelCount=new Set(points.map(p=>key(p[0],n))).size
+  const variable=route===northRoute?'A':'B',fixed=route===northRoute?'B':'A'
+  byId('mapStats').textContent=zoom?period()+' stops in press order · '+labelCount+' distinct A '+(labelCount===1?'column':'columns'):
+    points.length.toLocaleString('en-US')+' dots · '+(points.length/period())+' separate cycles · '+period()+' on this route'
+  byId('mapCaption').textContent=zoom?
+    (n<=3?fixed+' looks like 1. '+variable+' labels show its last visible diagonal. ':variable+' labels start at the third diagonal. The fourth diagonal identifies each '+fixed+' on this route. ')+
+    'Numbers count turns. Dashed links show their order.':
+    'Each column is one A grid and each row one B grid. The bands group them by their first two layers. Mint marks the starting branch. Spacing is for legibility. '+
+    (n===5?'Fine dots can overlap. Choose 110 only to separate the stops.':'Choose 110 only to read the route.')
+  byId('other').hidden=zoom
+}
+// Orthographic view of four stops with the first-disagreement distance normalized to one step.
+function drawSpace() {
+  const svg=byId('space'),w=svg.clientWidth
+  if(!w) return
+  const h=Math.min(355,w*.95),scale=h*.81
+  svg.style.height=h+'px'
+  svg.setAttribute('viewBox','0 0 '+w+' '+h)
+  svg.replaceChildren()
+  const a=.25,b=Math.sqrt(7/32)
+  const yaw=Number(byId('yaw').value)*Math.PI/180,tilt=Number(byId('tilt').value)*Math.PI/180
+  const vertices=[[a,0,b],[0,a,-b],[-a,0,b],[0,-a,-b]]
+  const xyz=vertices.map(([x,y,z],i)=>{
+    const u=x*Math.cos(yaw)-y*Math.sin(yaw)
+    const v=x*Math.sin(yaw)+y*Math.cos(yaw)
+    return {i,x:w/2+scale*u,y:h/2-scale*(z*Math.cos(tilt)-v*Math.sin(tilt)),depth:v*Math.cos(tilt)+z*Math.sin(tilt)}
+  })
+  for(let k=1;k<=2;k++) for(let i=0;i<(k===1?4:2);i++){
+    const p=xyz[i],q=xyz[(i+k)%4]
+    svgNode(svg,'line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,stroke:k===1?'#738d93':'#00695c','stroke-width':k===1?2:4,'stroke-dasharray':k===1?'5 5':'none'})
+  }
+  for(const p of xyz.sort((a,b)=>a.depth-b.depth)){
+    const active=p.i===presses%4
+    if(active) svgNode(svg,'circle',{cx:p.x,cy:p.y,r:22,fill:'#ffdfce',stroke:'#b63f13'})
+    svgNode(svg,'circle',{cx:p.x,cy:p.y,r:16,fill:active?'#b63f13':'#143b46',stroke:'#fffefa','stroke-width':2})
+    label(svg,p.x,p.y+5,p.i,'number')
+  }
+  byId('slot').textContent='At turn '+presses+' the four-layer camera sees stop '+(presses%4)+'. This model always uses four layers, even when the chart above changes.'
+}
+function paint() {
+  const diff=firstChange(presses),shown=diff&&diff.length<=n
+  byId('count').textContent='Turn '+presses
+  byId('start').disabled=byId('back').disabled=presses===0
+  for(const b of byId('depth').children) if(b.tagName==='BUTTON') b.setAttribute('aria-pressed',String(+b.textContent===n))
+  byId('zoom').setAttribute('aria-pressed',String(zoom))
+  byId('all').setAttribute('aria-pressed',String(!zoom))
+  const north=route===northRoute, start=north?'(0, 1)':'(1, 0)', moving=north?'A':'B'
+  byId('east').setAttribute('aria-pressed',String(!north))
+  byId('north').setAttribute('aria-pressed',String(north))
+  drawGrid(current()[0],'a',shown&&north?diff.length-1:-1)
+  drawGrid(current()[1],'b',shown&&!north?diff.length-1:-1)
+  byId('selection').textContent=shown?'Orange marks the first diagonal where this point differs from home.':'Each group below a grid is one diagonal, starting at unity.'
+  byId('visible').textContent=!diff?'At '+start:shown?'First difference at '+diff.length+' layers':'Home in this view'
+  byId('difference').textContent=!diff?'One press puts two adjacent ones on the third diagonal of '+moving+'.':
+    shown?moving+' reads '+diff+' on that diagonal. Every earlier digit of both coordinates agrees with '+start+'.':
+    'The exact point has moved. The first difference is '+diff+' in '+moving+', visible with '+diff.length+' layers.'
+  byId('period').textContent='This camera sees the same dot every '+(period()===1?'press.':period()+' presses.')+' The exact point never repeats.'
+  drawPlane()
+  drawChords()
+  drawSpace()
+}
+function pause() {
+  clearInterval(timer)
+  timer=null
+  byId('play').textContent='Play'
+}
+function advance() {presses++; paint()}
+function manualStep() {pause();advance()}
+byId('next').onclick=byId('again').onclick=byId('chordStep').onclick=manualStep
+byId('three').onclick=()=>{pause();presses=3;paint()}
+byId('four').onclick=()=>{pause();presses=4;paint()}
+byId('east').onclick=()=>{pause();route=eastRoute;paint()}
+byId('north').onclick=()=>{pause();route=northRoute;paint()}
+byId('start').onclick=()=>{pause();presses=0;paint()}
+byId('back').onclick=()=>{pause();presses=Math.max(0,presses-1);paint()}
+byId('play').onclick=()=>{
+  if(timer!==null) return pause()
+  byId('play').textContent='Pause'
+  advance()
+  timer=setInterval(advance,1350)
+}
+byId('all').onclick=()=>{zoom=false;paint()}
+byId('zoom').onclick=()=>{zoom=true;paint()}
+byId('depth').onclick=e=>{if(e.target.tagName==='BUTTON'){n=+e.target.textContent;paint()}}
+byId('yaw').oninput=byId('tilt').oninput=drawSpace
+let drag=null
+byId('space').onpointerdown=e=>{
+  drag={x:e.clientX,start:Number(byId('yaw').value)}
+  e.currentTarget.setPointerCapture(e.pointerId)
+}
+byId('space').onpointermove=e=>{
+  if(!drag)return
+  const angle=drag.start+(e.clientX-drag.x)*.8
+  byId('yaw').value=((angle+540)%360)-180
+  drawSpace()
+}
+byId('space').onlostpointercapture=()=>{drag=null}
+document.addEventListener('visibilitychange',()=>{if(document.hidden) pause()})
+window.addEventListener('resize',()=>{drawPlane();drawSpace()})
+paint()
+</script>
+</body>
+</html>

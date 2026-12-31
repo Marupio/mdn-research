@@ -23,7 +23,7 @@ compiler failed during startup. All seven rendered pages were inspected.
 | Polymorphism | Many grids can represent the same carry class. | Fixing digits −4 through 5 gives a unique finite display. Polymorphism concerns representation; it does not make finite equality ambiguous. |
 | Signs | Digit coefficients have signs, and complete MDNs can be negated. The carry law provides no preferred total order. | Digit signs can change under carrying. There is no total order invariant under swapping X and Y. An additional asymmetric order remains possible. |
 | Integer symmetry | Integers built at unity have symmetric canonical displays. | Symmetry alone does not imply an integer: the single cell `XY` is a counterexample. |
-| Symmetry breaking | Choosing an X or Y cascade chooses a direction. | Axis exchange reflects across `x=y`; the unity line is `x+y=0`. These are different lines. The mixed product `LR` is symmetric and still fuzzy. |
+| Symmetry breaking | Choosing an X or Y cascade chooses a direction. | Axis exchange reflects across `x=y`. The coordinate axes are unity lines for the coordinate at exponent zero. The line `x+y=0` is the total-degree-zero layer. The mixed product `LR` is symmetric and still fuzzy. |
 | Changing base | The base occurs in the carry law, so a conversion needs a specified map. | The current app clears the grid on base change; it does not implement a conversion. Universal information loss is not proved. |
 | Fuzzy digits | Canonical digits can march through deterministic phases as the cutoff grows. | A phase describes a limiting display, not the complete boundary record. This is not probabilistic or fuzzy-set arithmetic. |
 

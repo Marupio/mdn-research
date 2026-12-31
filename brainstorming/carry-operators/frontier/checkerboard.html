@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight counters · MDN notebook</title>
+<style>
+*{box-sizing:border-box}body{--ink:#122f38;--soft:#425c63;--rule:#c4ccc9;--sea:#076458;--paper:#faf9f4;--rust:#9d411c;margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:32px clamp(14px,4vw,46px)}
+h1,h2,p,figure{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.12}h1{font-size:clamp(36px,5vw,58px);margin:12px 0}h2{font-size:30px;margin:10px 0}
+header{border-bottom:1px solid var(--rule);padding-bottom:22px}
+header p{max-width:715px}
+.tag,button,small{font-size:14px;letter-spacing:.01em}.tag{text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--sea);font-size:12px}
+.row{display:grid;grid-template-columns: minmax(300px,1fr) minmax(330px,1fr);gap:clamp(16px,4vw,56px);padding:22px 0;align-items:center}
+svg{display:block;max-width:410px;width:100%;margin:auto}figcaption,small{font-size:14px;color:var(--soft)}figcaption{max-width:395px;margin:6px auto}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+button{font-family:inherit;font-weight:600;border:1px solid var(--rule);border-radius:6px;background:transparent;padding:11px 14px;color:var(--ink);cursor:pointer}
+button:hover{background:#e4ede9}button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}button:focus-visible,summary:focus-visible{outline:3px solid #e48339;outline-offset:3px}
+.copy p{margin:12px 0}.copy .tag{color:var(--rust)}
+#try{border-left:4px solid #cea16d;padding-left:14px;font-size:16px}
+#scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+#scores div{background:#e1efe9;padding:11px 14px;border-radius:4px;font-weight:600;font-size:15px;color:var(--sea)}
+#scores div.miss{background:#f7e6d6;color:var(--rust)}
+#scores b{display:block;font:36px/1.25 Georgia,serif}
+details{border-block-start:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600;color:var(--sea)}
+details p{max-width:710px;margin:12px 0}table{border-collapse:collapse;width:100%;max-width:680px;font-size:16px;font-variant-numeric:tabular-nums}
+td,th{padding:6px 4px;text-align:right;border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left}
+a{color:var(--sea)}.foot{border-top:1px solid var(--rule);padding-top:16px;display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+@media(max-width:740px){main{padding-top:20px}.row{grid-template-columns:1fr;gap:16px;padding-top:8px}svg{max-width:310px}figcaption{font-size:13px}nav{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}button{padding:10px 5px}header{padding-bottom:14px}.copy p{margin:7px 0}h2{font-size:26px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="tag">MDN notebook · One carry</div>
+<h1>Eight counters on a checkerboard</h1>
+<p>One grid is one number. Start with eight counters in one cell. Where could they go if we wanted the move to preserve two measurements borrowed from heat flow?</p></header>
+<nav aria-label="Choose a snapshot">
+<button data-view="start">1 · Start</button>
+<button data-view="split">2 · Try the carry</button>
+<button data-view="mirror">3 · Move one</button>
+<button data-view="shift">4 · Try it next door</button>
+</nav>
+<div class="row">
+<figure><svg id="board" viewBox="0 0 370 354" role="img" aria-label="Counter positions"></svg>
+<figcaption>Coordinates count right and up steps. The ring marks the starting cell. Shading groups alternating cells. Each filled circle shows its count.</figcaption></figure>
+<section aria-live="polite" class="copy">
+<div class="tag" id="stage"></div><h2 id="title"></h2>
+<p id="story"></p>
+<div id="scores"><div>Width change<b id="width"></b></div><div>Outer spread change<b id="outer"></b></div></div>
+<small>Zero means the total score stayed the same. All eight counters are included.</small>
+<p id="try"></p>
+</section>
+</div>
+<details id="math"><summary>Show me the arithmetic for this picture</summary>
+<p>For a cell reached by <i>x</i> right steps and <i>y</i> up steps, call the layer <i>n = x + y</i> and the sideways displacement <i>d = x − y</i>. The expected squared spread of a heat pulse in our units is <i>n</i>.</p>
+<p>Each counter contributes <b>d² − n</b> to the width score. For the outer spread score, square the width score, triple it, then subtract <b>2d⁴</b>. The table multiplies both scores by the number of counters in that cell.</p>
+<table><thead><tr><th>Cell (x, y)</th><th>Count</th><th>Width</th><th>Outer</th></tr></thead>
+<tbody id="values"></tbody></table>
+<p>Moving the starting cell one step right adds one to both <i>d</i> and <i>n</i> for every counter. The two totals in the picture measure change relative to the eight counters at the current starting cell.</p>
+</details>
+<details><summary>What exactly did we invent?</summary>
+<p>A possible replacement for the ordinary base-eight carry. For each full group of eight at any cell, send one counter to each of the eight squares shown in picture 2, relative to that cell. Leave the remainder behind. The permitted digits are 0 through 7.</p>
+<p>The checkerboard rule preserves both scores at every starting cell. Checking only the origin can fool us, as pictures 3 and 4 show. The experiment displays one complete move. A longer computation must keep all counters beyond the visible window.</p>
+</details>
+<div class="foot"><a href="one-row.html">Move eight counters on one diagonal</a><a href="README.md">Read the short note</a><a href="arithmetic.md">Follow a change of coordinates</a></div>
+</main>
+<script>
+'use strict';
+const views={
+ start:['Start with eight','Eight counters sit in the corner. Under the familiar binary rule each pair would send one right and one up. Here we can choose a single new rule for all eight.','Choose “Try the carry” to see where they land.'],
+ split:['Use every other square','One counter goes to each square of the opposite colour. Look at each little 2 × 2 block. It contains the familiar pair of neighbours.','Both scores balance. Now choose “Move one” to test whether that is enough.'],
+ mirror:['An apparent tie','The counter at (3, 2) has joined its mirror at (2, 3). The two cells are equally far from the middle of their diagonal. Both scores still balance here.','A carry has to work everywhere. Choose “Try it next door” to repeat this altered move one cell to the right.'],
+ shift:['The tie breaks','The same altered move now starts at (1, 0). The two cells we exchanged are no longer equally far from the middle. The move changes both scores.','The original checkerboard passes here too. Use the button below to compare the two rules at this same starting cell.'],
+ fixed:['Balance restored','The starting cell stays at (1, 0). Putting the missing counter back restores both scores. The original rule works at every cell.','Compare the two moves again, or open the arithmetic below to see each contribution.']
+};
+const ns='http://www.w3.org/2000/svg';
+const byId=id=>document.getElementById(id);
+function draw(tag,attrs,label){
+ const elem=document.createElementNS(ns,tag);
+ for(const [key,v] of Object.entries(attrs))elem.setAttribute(key,v);
+ if(label!==undefined)elem.textContent=label;
+ byId('board').append(elem);
+}
+function score(x,y){
+ const d=x-y,n=x+y,w=d*d-n;
+ return [w,3*w*w-2*d**4];
+}
+function show(v){
+ const shift=Number(v==='shift'||v==='fixed'),alter=v==='mirror'||v==='shift';
+ const data=[];
+ for(let y=0;y<4;y++)for(let x=0;x<4;x++){
+   let w=v==='start'?(x+y===0?8:0):(x+y)%2;
+   if(alter&&x===3&&y===2)w--;
+   if(alter&&x===2&&y===3)w++;
+   if(w)data.push([x+shift,y,w]);
+ }
+ const svg=byId('board');svg.replaceChildren();
+ svg.setAttribute('aria-label',data.map(([x,y,w])=>w+' at ('+x+', '+y+')').join('. '));
+ const s=61, X=x=>51+x*s,Y=y=>271-y*s;
+ const label=(x,y,size,colour,weight='500')=>({x,y,'font-size':size,fill:colour,'font-weight':weight,'text-anchor':'middle','dominant-baseline':'central'});
+ for(let y=0;y<4;y++)for(let x=0;x<5;x++){
+  const active=x>=shift && x<shift+4;
+  const tint=(x-shift+y)%2?'#d7e6df':'#eeeae1';
+  draw('rect',{x:X(x)-29.5,y:Y(y)-29.5,width:59,height:59,rx:2,fill:active?tint:'#faf9f4',stroke:active?'none':'#e7e4de'});
+  if(y===0)draw('text',label(X(x),320,14,'#425c63'),x);
+  if(x===0)draw('text',label(9,Y(y),14,'#425c63'),y);
+ }
+ draw('text',label(172,343,14,'#425c63'),'Right →');
+ draw('text',label(37,28,14,'#425c63'),'Up ↑');
+ draw('rect',{x:X(shift)-30,y:Y(3)-30,width:243,height:243,fill:'none',stroke:'#829491','stroke-width':1.2});
+ draw('circle',{cx:X(shift),cy:Y(0),r:23,fill:'none',stroke:'#9d411c','stroke-width':2.5});
+ const totals=[0,0],init=score(shift,0).map(x=>x*8);
+ const tbody=byId('values');tbody.replaceChildren();
+ function entry(...args){
+   const tr=tbody.insertRow();
+   for(const val of args)tr.insertCell().textContent=val;
+ }
+ for(const [x,y,w] of data){
+  draw('circle',{cx:X(x),cy:Y(y),r:19,fill:w===1?'#076458':'#9d411c'});
+  draw('text',label(X(x),Y(y),20,'white',650),w);
+  const [a,b]=score(x,y).map(z=>w*z);
+  totals[0]+=a;totals[1]+=b;
+  entry('('+x+', '+y+')',w,a,b);
+ }
+ entry('Total shown',8,...totals);
+ entry('At start',8,...init);
+ const diff=totals.map((x,i)=>x-init[i]);
+ entry('Change',0,...diff);
+ for(const [i,id] of ['width','outer'].entries()){
+  byId(id).textContent=(diff[i]>0?'+':'')+diff[i];
+  byId(id).parentNode.classList.toggle('miss',diff[i]!==0);
+ }
+ byId('stage').textContent='Starting cell ('+shift+', 0)';
+ for(const [i,id] of ['title','story','try'].entries())byId(id).textContent=views[v][i];
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.view===(v==='fixed'?'shift':v));
+ const toggle=byId('toggle');
+ toggle.hidden=!shift;
+ toggle.textContent=alter?'Restore the checkerboard':'Show the altered move';
+ toggle.onclick=()=>show(alter?'fixed':'shift');
+}
+const button=document.createElement('button');button.id='toggle';byId('try').after(button);
+for(const b of document.querySelectorAll('nav button'))b.addEventListener('click',()=>show(b.dataset.view));
+show('start');
+</script>
+</body></html>

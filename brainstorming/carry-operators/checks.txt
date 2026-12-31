@@ -1,0 +1,33 @@
+k=6, first differing layer 7, changed X exponents [1, 2, 5, 6]
+binary 1010101 01011010
+designed 1010101 00111100
+k=9, first differing layer 11, changed X exponents [2, 3, 4, 5, 6, 7, 8, 9]
+k=45, first differing layer 82, changed X exponents [15, 16, 18, 19, 31, 32, 34, 35, 47, 48, 50, 51, 63, 64, 66, 67]
+30 at depth 3 {(0, 1): 16, (1, 0): 16, (0, 2): 29, (2, 0): 29} remainder {(1, 2): -16, (0, 3): -16, (2, 2): 2, (0, 4): 1, (3, 0): -16, (2, 1): -16, (4, 0): 1}
+100 signed sweeps, polynomial scores and exact boundary recovery passed
+117 signed coarse conversions, including 39 products, passed
+30-rule edge digits verified through layer 59
+4 complete binary grids match native Mdn2d
+moment 4 first passing k since 4 is 6 step 2 positive row True
+moment 6 first passing k since 6 is 45 step 6 positive row True
+moment 8 first passing k since 8 is 315 step 16 positive row True
+moment 10 first passing k since 10 is 1575 step 40 positive row True
+k=1 matches []
+k=2 matches []
+k=3 matches []
+k=4 matches []
+k=5 matches []
+k=6 matches [[1, 8, 7, 32, 7, 8, 1], [2, 2, 22, 12, 22, 2, 2]]
+k=6, moments [1, 0, 6, 0, 108, 0] chart detects layer 7
+k=9, moments [1, 0, 9, 0, 243, 0] chart detects layer 11
+k=45, moments [1, 0, 45, 0, 6075, 0, 1366875, 0] chart detects layer 82
+m=2, depth 2, 4 distinct coarse images
+m=2, depth 4, 256 distinct coarse images
+m=2, depth 5, 8192 distinct coarse images
+m=3, depth 5, 2048 distinct coarse images
+m=4, depth 6, 16384 distinct coarse images
+congruences passed over a common period
+k=6, translated heat tests through degree 5 passed
+k=45, translated heat tests through degree 7 passed
+k=315, translated heat tests through degree 9 passed
+k=1575, translated heat tests through degree 11 passed

@@ -6,6 +6,8 @@ Put eight units at the origin. In ordinary binary this gives a single 1 in the f
 
 This is a statement about the digit displays of an MDN. The original eight units at the origin are a perfectly good finite entry. Each finite stage, including its advancing boundary, represents exactly the same number.
 
+The [three-fraction experiment](triple_fractions.md) reaches this same travelling front by multiplying directional X, Y and Z half entries. It classifies every finite triple of cutoff lengths under signed binary carrying and follows the front across the unity planes $x=0$, $y=0$ and $z=0$.
+
 ## The binary classification
 
 Start with a nonnegative integer $N$ at the origin. At a site with two units available, keep any remainder and send one unit to each of the $d$ forward neighbours for each pair. A layer consists of the sites whose coordinates sum to $n$. The **frontier** is the full grid of amounts arriving on that layer before its carries.
@@ -18,6 +20,8 @@ Start with a nonnegative integer $N$ at the origin. At a site with two units ava
 | 5 or more | 0–3 | None | 4 and above |
 
 For the third column, an entire nonempty frontier recurs after translation by one cell in each direction. For the fourth, the total units **on the incoming frontier** divided by $(d/2)^n$ tends to a strictly positive constant. These counts describe where carries are going. They assign no magnitude to the MDN.
+
+For every exponentially growing finite nonnegative input in three dimensions, the smallest occupied coordinate on layer $n$ grows on the order of $\log\log n$ along each axis. [Face-retreat proof and finite checks](face_retreat.md)
 
 One arithmetic consequence is visible before any large calculation. In three directions, four has a finite standard display. Adding that display to itself gives eight, which has none. The class of numbers admitting finite binary digit displays already fails closure under addition. The ring of finite integer grids modulo carries continues to support addition.
 
