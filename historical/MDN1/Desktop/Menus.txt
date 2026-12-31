@@ -1,0 +1,44 @@
+0	Main
+10	Help
+50	Add s32
+55	Add s32 - where?
+60	Subtract s32
+70	Multiply s32
+80	Divide s32
+90	Insert mode
+100	Save
+110	Load
+500	Positive scroll menu [+]
+600	Negative scroll menu [-]
+700 Multiply scroll menu [*]
+
+*INTERFACE KEYS*
+1?[F1] - Help
+--[F2] - Zero [ctrl]+[del] / [ctrl]+[bksp]
+--[F3] - + Carryover [[]
+--[F4] - - Carryover []]
+2-[F5] - Add S32
+3-[F6] - Subtract S32
+4-[F7] - Multiply S32
+5-[F8] - Divide S32
+--[F9] - Toggle input mode [alt]+[arrow] / [alt]+[numpad]
+6-[F10]- Save [ctrl]+[S]
+7-[F11]- Load [ctrl]+[L]
+--[F12]- Quit [ctrl]+[Q] / [ctrl]+[X] / [esc]
+
+8-[-] x 1 - Negative number entry
+      x 2 - Negate (must be followed by enter)
+      x 3 - Subtract s32 (must be followed by enter)
+2-[=]/[+] x 1 - Add cell
+          x 2 - Add s32
+9-[*] x 1 - Scalar multiply (must be followed by enter)
+      x 2 - Multiply s32 (must be followed by enter)
+5-[/] - Divide?
+--[del]/[bksp] - Clear cell (zero cell)
+--[alt]+[arrow] / [alt]+[numpad] - Input mode
+--[ctrl]+[arrow] - Move to head / tail of row / column
+--[pgdn]/[pgup] - move cursor up / down by ((rows in viewing window) - 1)
+--[ctrl]+[pgup] / [ctrl]+[pgdn] - Force +'ve/-'ve carryover
+10-[ins] - shift mode ([arrow] keys shift in zeros)
+--[shift]+[F1-F12] - Number slot (1-12)
+--[ctrl]+[F1-F12] - Copy number

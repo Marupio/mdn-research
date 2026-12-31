@@ -1,0 +1,208 @@
+[KEY]	[PLAIN]	[SHIFT]	[CTRL]	[ALT]
+[F1]	000 059	000 084	000 094	000 104
+[F2]	000 060	000 085	000 095	000 105
+[F3]	000 061	000 086	000 096	000 106
+[F4]	000 062	000 087	000 097	000 107
+[F5]	000 063	000 088	000 098	000 108
+[F6]	000 064	000 089	000 099	000 109
+[F7]	000 065	000 090	000 100	000 110
+[F8]	000 066	000 091	000 101	000 111
+[F9]	000 067	000 092	000 102	000 112
+[F10]	000 068	000 093	000 103	000 113
+[F11]	224 133	224 135	224 137	224 139
+[F12]	224 134	224 136	224 138	224 140
+[UP]	224 072	224 072	224 141	000 152
+[DOWN]	224 080	224 080	224 145	000 160
+[LEFT]	224 075	224 075	224 115	000 155
+[RIGHT]	224 077	224 077	224 116	000 157
+[INS]	224 082	224 082	224 146	000 162
+[HOME]	224 071	224 071	224 119	000 151
+[PGUP]	224 073	224 073	224 134	000 153
+[PGDN]	224 081	224 081	224 118	000 161
+[END]	224 079	224 079	224 117	000 159
+[DEL]	224 083	224 083	224 147	000 163
+
+OTHER	NML	CTRL
+[BKSP]	008	127
+[TAB]	009	148
+[ENTR]	013	010
+[ESC]	027	N/A
+[SPC]	032	N/A
+
+NUMBERS (SHFT - top line only, CTRL - keypad only)
+	NML	SHFT	CTRL
+[1]	049	033	000 117
+[2]	050	064	000 145
+[3]	051	035	000 118
+[4]	052	036	000 115
+[5]	053	037	N/A
+[6]	054	094	000 116
+[7]	055	038	000 119
+[8]	056	042	000 141
+[9]	057	040	000 132
+[0]	048	041	000 146
+[.]			000 147
+
+LETTERS
+	NML	SHF	CTL	ALT
+[a]	097	065	001	No effect
+[b]	098	066	002
+...
+[z]	122	090	026
+
+OTHER	NML	SHFT	CTRL	ALT
+[=]	061	043	N/A	N/A
+[+k]	043	043	N/A	N/A
+[-]	045	095	N/A	N/A
+[-k]	045	045	N/A	N/A
+[/]	122	063	N/A	N/A
+[/k]	122	090	026	N/A
+[8]	056	042	N/A	N/A
+[*k]	042	N/A	N/A	N/A
+
+[.]	046
+[,]	044
+[']	039
+["]	034
+[`]	096
+[~]	126
+[;]	059
+[:]	058
+[[]	091
+[]]	093
+[}]	125
+[{]	123
+[?]	063
+[\]	092
+[|]	124
+[_]	095
+
+Structure of an MDN:
+
+xsize, ysize
+xoffset, yoffset
+for loops
+{ x 
+	{ y 
+		{
+		new int
+		pointer?
+		}
+	}
+
+Hmmm...
+
+INT bits:
+[0123456789ABCDEF][0123456789ABCDEF][0123456789ABCDEF]
+[+00000+11111+222  22+33333+44444+5  5555+66666+77777]
+
+Operations
+AddCell
+ Numbers
+  if a + 3 = 8 then ...
+ Blocks
+  B = A
+  B.addcell(1,2,3)
+  if B = 8 then ...
+-The difference is + provides a return, but does not change
+ the variable it is acting upon.  AddCell change the variable, but
+ provides no return.
+-I could overload the '+' operator, building from 'addcell'.
+
+Same thing with multiply.
+
+RETURNING OPERATIONS
+Ultimately when I define an operation, I will need to produce a new object
+(CellRow, CellBlock, etc).  I need to decide what the best way to do that
+is.  Returning from the function would be ideal:
+ CellBlock CellBlock.AddBlock(CellBlockA, CellBlockB);
+ A.Smultiply
+
+Add cell of StaticMDN
+-Add cell in root block
+-Creates CarryRight, and CarryTop
+-...?
+
+Things to do:
+-Check the carryover rows / cols!  Are they zeroed?  Will they be
+ initialized?  How to use their ability to add through functions...
+-Create a private 'cascade' function on StaticMDN
+
+MENU FUNCTIONS
+File
+-Save [ctrl]+[s] / [F10]
+--Save individual
+--Save all
+-Load [ctrl]+[L] / [F11]
+-Quit [ctrl]+[X] / [ctrl]+[Q] / [esc] / [F12]
+Edit
+-Input mode (right, up, left, down, diag) [F2]/[alt]+[arrow]/[alt]+[numpad]
+-Number slot (1-12) [shift]+[F1-F12]
+-Copy number [ctrl]+[F1-F12]
+-Zero [ctrl]+[del] / [ctrl]+[bksp] / [ctrl]+[0] / [F2]
+-Zero digit [del] / [bksp] / [0]
+Math
+-Add cell [+] / [=]
+-Subtract cell [-]
+-Negate [-] then [-]
+-Add s32 [F5]
+-Subtract s32 [alt]+[-] / [F6]
+-Multiply cell [*] ?
+-Scalar multiply [ctrl]+[*]
+-Multiply s32 [alt]+[*]
+Help [F1]
+
+[F1] - Help
+[F2] - Zero [ctrl]+[del] / [ctrl]+[bksp]
+[F3] - + Carryover [ctrl]+[pgup] / [ctrl]+[pgdn]
+[F4] - - Carryover
+[F5] - Add S32
+[F6] - Subtract S32
+[F7] - Multiply S32
+[F8] - Divide S32
+[F9] - Toggle input mode [alt]+[arrow] / [alt]+[numpad]
+[F10]- Save [ctrl]+[S]
+[F11]- Load [ctrl]+[L]
+[F12]- Quit [ctrl]+[Q] / [ctrl]+[X] / [esc]
+
+[-] x 1 - Subtract
+    x 2 - Negate
+    x 3 - Subtract s32
+[=]/[+] x 1 - Add cell
+        x 2 - Add s32
+[*] x 1 - Scalar multiply
+    x 2 - Multiply s32
+[/] - Divide?
+[del]/[bksp] - Clear cell (zero cell)
+[alt]+[arrow] / [alt]+[numpad] - Input mode
+[ctrl]+[arrow] - Move to head / tail of row / column
+[pgdn]/[pgup] - move cursor up / down by ((rows in viewing window) - 1)
+[ctrl]+[pgup] / [ctrl]+[pgdn] - Force +'ve/-'ve carryover
+[ins] - shift mode ([arrow] keys shift in zeros)
+[shift]+[F1-F12] - Number slot (1-12)
+[ctrl]+[F1-F12] - Copy number (press [ctrl]+[F1-F12] again to paste)
+
+-1 0|
+ 0 1|
+----+
+
+.5:
+-5 0|
+ 0 5|
+----+
+
+.25:
+-3 0|
+ 5 2|
+----+
+
+Things to add:
++nul input direction
++zero all
++enter exits input mode
++end operates like home, for the y axis
++boundaries of number shown
++get rid of iostream
++status bar includes - row, col, value
+-extend staticMDN to be any size (get rid of literal constants)
+-implement xmax and xmin in staticmdn

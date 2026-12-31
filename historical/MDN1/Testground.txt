@@ -1,0 +1,54 @@
+#include <stdio.h>
+#include <iostream.h>
+#include <conio.h>
+#include "StaticMDN.h"
+//#include "Interface.cpp"
+//#include "mainbits.cpp"
+//#include "BinRow.h"
+
+int main()
+{
+	CellBlock cbBlock(2);
+	OverRow orTempTopCol, orTempRightCol, orTempTopRow, orTempRightRow, orTopCarryOver, orRightCarryOver;
+	int temp[8];
+	orRightCarryOver.putcell(11,9,7,5,3,1,0,0);
+	orTopCarryOver.putcell(11,9,7,5,3,1,0,0);
+	cbBlock.addrow(0, 0, orTopCarryOver, orTempRightRow, orTempTopRow);
+	cbBlock.addcol(0, 0, orRightCarryOver, orTempRightCol, orTempTopCol);
+	orRightCarryOver = (orTempRightRow + orTempRightCol);
+	orTopCarryOver = (orTempTopRow + orTempTopCol);
+	cbBlock.display();
+	orRightCarryOver.getcell(temp);
+	printf("Right: %d, %d, %d, %d, %d, %d, %d, %d\n", temp[0], temp[1], temp[2], temp[3], temp[4], temp[5], temp[6], temp[7]);
+	orTopCarryOver.getcell(temp);
+	printf("Top: %d, %d, %d, %d, %d, %d, %d, %d\n\n", temp[0], temp[1], temp[2], temp[3], temp[4], temp[5], temp[6], temp[7]);
+	
+	
+	
+	/*
+	OverRow orTop, orRight;
+	CellRow crTest;
+	int temp[8];
+	int carryright;
+	CellBlock A(2);
+	A.addcell(0,0,128,orRight,orTop);
+	A.display();
+	orRight.getcell(temp);
+	printf("Right: %d, %d, %d, %d, %d, %d, %d, %d\n", temp[0], temp[1], temp[2], temp[3], temp[4], temp[5], temp[6], temp[7]);
+	orTop.getcell(temp);
+	printf("Top: %d, %d, %d, %d, %d, %d, %d, %d\n\n", temp[0], temp[1], temp[2], temp[3], temp[4], temp[5], temp[6], temp[7]);
+	
+	orRight.zero();
+	orTop.zero();
+	orRight.putcell(7,2);
+	crTest.addrow(0, orRight, 2, carryright, orTop);
+	crTest.display(-1);
+	orTop.getcell(temp);
+	printf("\nTop: %d, %d, %d, %d, %d, %d, %d, %d\n", temp[0], temp[1], temp[2], temp[3], temp[4], temp[5], temp[6], temp[7]);
+	printf("Right: %d\n", carryright);
+*/
+	while(!_kbhit()) {}
+	return 0;
+
+	//*/
+}

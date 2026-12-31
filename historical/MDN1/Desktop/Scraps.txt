@@ -1,0 +1,624 @@
+int main()
+{
+	int count, keyin, x, y;
+	CellBlock cbA, cbB;
+	cout << "A:" << endl;
+	cbA.display();
+	cout << "Base: " << cbA.getbase() << endl;
+	cout << "B:" << endl;
+	cbB.display();
+	cout << "Base: " << cbB.getbase() << endl;
+	cout << "Input A:" << endl;
+	for (y = 7; y > -1; y--)
+	{
+		for (x = 0; x < 8; x++)
+		{
+			while (!_kbhit()) {}
+			keyin = _getch();
+			if ((keyin < 58) && (keyin > 47))
+				cbA.putcell(x, y, keyin - 48);
+			else if (keyin == 41)
+				cbA.putcell(x, y, 0);
+			else if (keyin == 33)
+				cbA.putcell(x, y, -1);
+			else if (keyin == 64)
+				cbA.putcell(x, y, -2);
+			else if (keyin == 35)
+				cbA.putcell(x, y, -3);
+			else if (keyin == 36)
+				cbA.putcell(x, y, -4);
+			else if (keyin == 37)
+				cbA.putcell(x, y, -5);
+			else if (keyin == 94)
+				cbA.putcell(x, y, -6);
+			else if (keyin == 38)
+				cbA.putcell(x, y, -7);
+			else if (keyin == 42)
+				cbA.putcell(x, y, -8);
+			else if (keyin == 40)
+				cbA.putcell(x, y, -9);
+			else
+				x--;
+			printf( "% 1i", cbA.getcell(x, y));
+		}
+		cout << endl;
+	}
+	cout << endl << "Here is the number you entered:" << endl;
+	cbA.display();
+	cout << "Press [Enter]" << endl;
+	while (keyin != 13)
+	{
+		while (!_kbhit()){}
+		keyin = _getch();
+	}
+	while (keyin != 27)
+	{
+		cbA.display();
+		cout << "0-getrow, 1-getcol, 2-putrow, 3-putcol, 4-zero" << endl;
+		cout << "5-findcolmax, 6-findcolmin, 7-findcolhead" << endl;
+		cout << "8-findrowmax, 9-findrowmin, A-findrowhead" << endl;
+		cout << "B-shiftright, C-shiftleft, D-shiftup, E-shiftdown" << endl;
+		cout << "F-addcell, G-addrow, H-addcol, I-addblock, J-scalarmultiply" << endl;
+		while (!_kbhit()) {}
+		keyin = _getch();
+		switch (keyin)
+		{
+			case 48: //0 - testing getrow
+			{
+				int row, cell[8];
+				CellRow crOut;
+				OverRow orOut;
+				cout << "Get what row? ";
+				cin >> row;
+				cout << "Cell row:" << endl;
+				cbA.getrow(row, crOut);
+				crOut.display();
+				cout << endl << "Over row:" << endl;
+				cbA.getrow(row, orOut);
+				for (count = 0; count < 8; count++)
+					cout << orOut.getcell(count);
+				cout << endl << "Int array:" << endl;
+				cbA.getrow(row,cell);
+				for (count = 0; count < 8; count++)
+					cout << orOut.getcell(count);
+				cout << endl;
+				break;
+			}
+			case 49: //1 - testing getcol
+			{
+				int col, cell[8];
+				CellRow crOut;
+				OverRow orOut;
+				cout << "Get what column? ";
+				cin >> col;
+				cout << "Cell row:" << endl;
+				cbA.getcol(col, crOut);
+				crOut.display();
+				cout << endl << "Over row:" << endl;
+				cbA.getcol(col, orOut);
+				for (count = 0; count < 8; count++)
+					cout << orOut.getcell(count);
+				cout << endl << "Int array:" << endl;
+				cbA.getrow(col, cell);
+				for (count = 0; count < 8; count++)
+					cout << orOut.getcell(count);
+				cout << endl;
+				break;
+			}
+			case 50: //2 - testing putrow
+			{
+				int row, count, temp, cell[8];
+				CellRow crIn;
+				OverRow orIn;
+				CellBlock cbTemp;
+				cout << "Put what row? ";
+				cin >> row;
+				for (count = 0; count < 8; count++)
+				{
+					cout << count << "? ";
+					cin >> temp;
+					crIn.putcell(count, temp);
+					orIn.putcell(count, temp);
+					cell[count] = temp;
+				}
+				cout << "Putting cellrow:" << endl;
+				cbTemp = cbA;
+				cbTemp.putrow(row, crIn);
+				cbTemp.display();
+				cout << "Press [Enter]" << endl;
+				temp = 0;
+				while (temp != 13)
+				{
+					while (!_kbhit()) {}
+					temp = _getch();
+				}
+				cout << "Putting overrow:" << endl;
+				cbTemp = cbA;
+				cbTemp.putrow(row, orIn);
+				cbTemp.display();
+				cout << "Press [Enter]" << endl;
+				temp = 0;
+				while (temp != 13)
+				{
+					while (!_kbhit()) {}
+					temp = _getch();
+				}
+				cout << "Putting int array:" << endl;
+				cbTemp = cbA;
+				cbTemp.putrow(row, cell);
+				cbTemp.display();
+				cbA = cbTemp;
+				cout << "Press [Enter]" << endl;
+				temp = 0;
+				while (temp != 13)
+				{
+					while (!_kbhit()) {}
+					temp = _getch();
+				}
+				break;
+			}
+			case 51: //3 - testing putcol
+			{
+				int row, count, temp, cell[8];
+				CellRow crIn;
+				OverRow orIn;
+				CellBlock cbTemp;
+				cout << "Put what col? ";
+				cin >> row;
+				for (count = 0; count < 8; count++)
+				{
+					cout << count << "? ";
+					cin >> temp;
+					crIn.putcell(count, temp);
+					orIn.putcell(count, temp);
+					cell[count] = temp;
+				}
+				cout << "Putting cellrow:" << endl;
+				cbTemp = cbA;
+				cbTemp.putcol(row, crIn);
+				cbTemp.display();
+				cout << "Press [Enter]" << endl;
+				temp = 0;
+				while (temp != 13)
+				{
+					while (!_kbhit()) {}
+					temp = _getch();
+				}
+				cout << "Putting overrow:" << endl;
+				cbTemp = cbA;
+				cbTemp.putcol(row, orIn);
+				cbTemp.display();
+				cout << "Press [Enter]" << endl;
+				temp = 0;
+				while (temp != 13)
+				{
+					while (!_kbhit()) {}
+					temp = _getch();
+				}
+				cout << "Putting int array:" << endl;
+				cbTemp = cbA;
+				cbTemp.putcol(row, cell);
+				cbTemp.display();
+				cbA = cbTemp;
+				cout << "Press [Enter]" << endl;
+				temp = 0;
+				while (temp != 13)
+				{
+					while (!_kbhit()) {}
+					temp = _getch();
+				}
+				break;
+			}
+			case 52: //4 zero
+			{
+				int temp;
+				CellBlock cbTemp;
+				cbTemp = cbA;
+				cout << "Zeroing... before:" << endl;
+				cbTemp.display();
+				cbTemp.zero();
+				cout << "Press [Enter]" << endl;
+				temp = 0;
+				while (temp != 13)
+				{
+					while (!_kbhit()) {}
+					temp = _getch();
+				}
+				cout << "After:" << endl;
+				cbTemp.display();
+				cout << "Set to zero - press [Enter], return to original - press [Esc]" << endl;
+				temp = 0;
+				while ((temp != 13) && (temp != 27))
+				{
+					while (!_kbhit()) {}
+					temp = _getch();
+				}
+				if (temp == 13)
+					cbA = cbTemp;
+				break;
+			}
+			case 53: //5 - findcolmax
+			{
+				int coord;
+				cout << "Find what col max? ";
+				cin >> coord;
+				cout << "Result is: " << cbA.findcolmax(coord) << endl;
+				break;
+			}
+			case 54: //6 - findcolmin
+			{
+				int coord;
+				cout << "Find what col min? ";
+				cin >> coord;
+				cout << "Result is: " << cbA.findcolmin(coord) << endl;
+				break;
+			}
+			case 55: //7 - findcolhead
+			{
+				int coord;
+				cout << "Find what col head? ";
+				cin >> coord;
+				cout << "Result is: " << cbA.findcolhead(coord) << endl;
+				break;
+			}
+			case 56: //8 - findrowmax
+			{
+				int coord;
+				cout << "Find what rowmax? ";
+				cin >> coord;
+				cout << "Result is: " << cbA.findrowmax(coord) << endl;
+				break;
+			}
+			case 57: //9 - findrowmin
+			{
+				int coord;
+				cout << "Find what rowmin? ";
+				cin >> coord;
+				cout << "Result is: " << cbA.findrowmin(coord) << endl;
+				break;
+			}
+			case 97: //A - findrowhead
+			{
+				int coord;
+				cout << "Find what rowhead? ";
+				cin >> coord;
+				cout << "Result is: " << cbA.findrowhead(coord) << endl;
+				break;
+			}
+			case 98: //B - shiftright
+			{
+				int count, temp;
+				CellRow crIn;
+				cout << "Shiftright, enter shift in row/col:" << endl;
+				for (count = 0; count < 8; count ++)
+				{
+					cout << count << "? ";
+					cin >> temp;
+					crIn.putcell(count, temp);
+				}
+				cbA.shiftright(crIn);
+				break;
+			}
+			case 99: //C - shiftleft
+			{
+				int count, temp;
+				CellRow crIn;
+				cout << "Shiftleft, enter shift in row/col:" << endl;
+				for (count = 0; count < 8; count ++)
+				{
+					cout << count << "? ";
+					cin >> temp;
+					crIn.putcell(count, temp);
+				}
+				cbA.shiftleft(crIn);
+				break;
+			}
+			case 100: //D - shiftup
+			{
+				int count, temp;
+				CellRow crIn;
+				cout << "Shiftup, enter shift in row/col:" << endl;
+				for (count = 0; count < 8; count ++)
+				{
+					cout << count << "? ";
+					cin >> temp;
+					crIn.putcell(count, temp);
+				}
+				cbA.shiftup(crIn);
+				break;
+			}
+			case 101: //E - shiftdown
+			{
+				int count, temp;
+				CellRow crIn;
+				cout << "Shiftdown, enter shift in row/col:" << endl;
+				for (count = 0; count < 8; count ++)
+				{
+					cout << count << "? ";
+					cin >> temp;
+					crIn.putcell(count, temp);
+				}
+				cbA.shiftdown(crIn);
+				break;
+			}
+			case 102: //F - addcell
+			{
+				int row, col, value;
+				OverRow orTop, orRight;
+				cout << "Add cell" << endl;
+				cout << "Row? ";
+				cin >> row;
+				cout << "Col? ";
+				cin >> col;
+				cout << "Value? ";
+				cin >> value;
+				cbA.addcell(row, col, value, orRight, orTop);
+				cbA.display();
+				cout << "Overrow right: ";
+				for (row = 0; row < 8; row++)
+					cout << orRight.getcell(row);
+				cout << endl << "Overrow top:";
+				for (row = 0; row < 8; row++)
+					cout << orTop.getcell(row);
+				cout << endl << "Press [Enter]" << endl;
+				row = 0;
+				while (row != 13)
+				{
+					while (!_kbhit()) {}
+					row = _getch();
+				}
+				break;
+			}
+			case 103: //G - addrow
+			{
+				int coord, count, temp;
+				OverRow orRow, orRight, orTop;
+				cout << "Add to what row? ";
+				cin >> coord;
+				cout << "Row to add?" << endl;
+				for (count = 0; count < 8; count ++)
+				{
+					cout << count << "? ";
+					cin >> temp;
+					orRow.putcell(count, temp);
+				}
+				cbA.addrow(0, coord, orRow, orRight, orTop);
+				cbA.display();
+				cout << "Overrow right: ";
+				for (count = 0; count < 8; count++)
+					cout << orRight.getcell(count);
+				cout << endl << "Overrow top:";
+				for (count = 0; count < 8; count++)
+					cout << orTop.getcell(count);
+				cout << endl << "Press [Enter]" << endl;
+				count = 0;
+				while (count != 13)
+				{
+					while (!_kbhit()) {}
+					count = _getch();
+				}				
+				break;
+			}
+			case 104: //H - addcol
+			{
+				int coord, count, temp;
+				OverRow orRow, orRight, orTop;
+				cout << "Add to what col? ";
+				cin >> coord;
+				cout << "Row to add?" << endl;
+				for (count = 0; count < 8; count ++)
+				{
+					cout << count << "? ";
+					cin >> temp;
+					orRow.putcell(count, temp);
+				}
+				cbA.addcol(coord, 0, orRow, orRight, orTop);
+				cbA.display();
+				cout << "Overrow right: ";
+				for (count = 0; count < 8; count++)
+					cout << orRight.getcell(count);
+				cout << endl << "Overrow top:";
+				for (count = 0; count < 8; count++)
+					cout << orTop.getcell(count);
+				cout << endl << "Press [Enter]" << endl;
+				count = 0;
+				while (count != 13)
+				{
+					while (!_kbhit()) {}
+					count = _getch();
+				}				
+				break;
+			}
+			case 105: //I - addblock
+			{
+				int row, col, count, key2;
+				OverRow orRight, orTop;
+
+				cout << "Add what block?" << endl;
+				for (col = 7; col > -1; col--)
+				{
+					for (row = 0; row < 8; row++)
+					{
+						while (!_kbhit()) {}
+						key2 = _getch();
+						if ((key2 < 58) && (key2 > 47))
+							cbB.putcell(row, col, key2 - 48);
+						else if (key2 == 41)
+							cbB.putcell(row, col, 0);
+						else if (key2 == 33)
+							cbB.putcell(row, col, -1);
+						else if (key2 == 64)
+							cbB.putcell(row, col, -2);
+						else if (key2 == 35)
+							cbB.putcell(row, col, -3);
+						else if (key2 == 36)
+							cbB.putcell(row, col, -4);
+						else if (key2 == 37)
+							cbB.putcell(row, col, -5);
+						else if (key2 == 94)
+							cbB.putcell(row, col, -6);
+						else if (key2 == 38)
+							cbB.putcell(row, col, -7);
+						else if (key2 == 42)
+							cbB.putcell(row, col, -8);
+						else if (key2 == 40)
+							cbB.putcell(row, col, -9);
+						else
+							row--;
+						printf( "% 1i", cbB.getcell(row, col));
+					}
+					cout << endl;
+				}
+				cout << endl << "Here is the number you entered:" << endl;
+				cbB.display();
+				cout << "Press [Enter]" << endl;
+				while (key2 != 13)
+				{
+					while (!_kbhit()){}
+					key2 = _getch();
+				}
+				cbA.addblock(0, 0, cbB, orRight, orTop);
+				cout << "addblock result:" << endl;
+				cbA.display();
+				cout << "Overrow right: ";
+				for (count = 0; count < 8; count++)
+					cout << orRight.getcell(count);
+				cout << endl << "Overrow top:";
+				for (count = 0; count < 8; count++)
+					cout << orTop.getcell(count);
+				cout << endl << "Press [Enter]" << endl;
+				count = 0;
+				while (count != 13)
+				{
+					while (!_kbhit()) {}
+					count = _getch();
+				}				
+				break;
+			}
+			case 106: //J - scalarmultiply
+			{
+				int value, count;
+				OverRow orRight, orTop;
+				cout << "Multiply by what? ";
+				cin >> value;
+				cbA.scalarmultiply(value, orRight, orTop);
+				cout << "Scalarmultiply result:" << endl;
+				cbA.display();
+				cout << "Overrow right: ";
+				for (count = 0; count < 8; count++)
+					cout << orRight.getcell(count);
+				cout << endl << "Overrow top:";
+				for (count = 0; count < 8; count++)
+					cout << orTop.getcell(count);
+				cout << endl << "Press [Enter]" << endl;
+				count = 0;
+				while (count != 13)
+				{
+					while (!_kbhit()) {}
+					count = _getch();
+				}				
+				break;
+			}
+		}					
+	}
+	return 0;
+}
+
+OTHER SCRAP
+	
+/*
+//Direct operations - operations that change the object
+	void addcell(int x, int y, int value, OverRow &orCarryOverRight, OverRow &orCarryOverTop);
+	void addrow(int xoffset, int y, OverRow & orValue, OverRow &orCarryOverRight, OverRow &orCarryOverTop);
+	void addcol(int x, int yoffset, OverRow &orValue, OverRow &orCarryOverRight, OverRow &orCarryOverTop);
+	void addblock(int xoffset, int yoffset, CellBlock &cbValue, OverRow &orCarryOverRight, OverRow &orCarryOverTop);
+	void scalarmultiply(int value, OverRow &orCarryOverRight, OverRow &orCarryOverTop);
+*/
+
+
+	/*
+	while (keyin != 32)
+	{
+		while (!_kbhit()) {}
+		keyin = _getch();
+		printf( "%i", keyin);
+		if (keyin == 33)
+			cout << endl << "You did it!" << endl;
+	}
+	cout << "Enter A number" << endl;
+	*/
+
+	/*
+	StaticMDN s32A;
+	int a, b;
+	for (a = -16; a < 16; a++)
+		for (b = -16; b < 16; b++)
+			s32A.putcell(a, b, (a + b) % 10);
+
+	cin >> a;
+	cin >> b;
+	s32A.display(0, 0, a, b);
+	/*
+	int temp = 1;
+	CellBlock cbA;
+	OverRow orTemp;
+	while (temp != 0)
+	{
+		cbA.addcell(0, 0, temp, orTemp, orTemp);
+		cbA.display();
+		cin >> temp;
+	}
+
+
+	/*
+	int cellin[8], row, col, base = 0;
+	CellRow crTemp;
+	CellBlock cbA, cbB;
+	cout << "Base? ";
+	while ( base==0 )
+	{
+		cin >> base;
+		if ((base < 2) || (base > 32))
+		{
+			cout << "Base must be between 2 and 32." << endl;
+			base = 0;
+		}
+	}
+	cout << "First number:\n";
+	for (row = 0; row < 8; row ++)
+	{
+		cout << "Row " << row << ":\n";
+		for (col = 0; col < 8; col ++)
+		{
+			cout << col << ": ";
+			cin >> cellin[col];
+			if ((cellin[col] > (base - 1)) || (cellin[col] < (1 - base)))
+			{
+				cout << "Must be between " << -base
+					<< " and " << base << endl;
+				col--;
+			}
+			crTemp.putcell(cellin);
+			cbA.putrow(row, crTemp);
+		}
+
+	}
+	cbA.display();
+	*/
+	return 0;
+/*
+
+ARRAY OF OBJECTS ON THE FREE STORE
+	int * test[10];
+	int * ptest;
+	int count;
+	for (count = 0; count < 10; count++)
+	{
+		ptest = new int;
+		test[count] = ptest;
+	}
+	for (count = 0; count < 10; count++)
+	{
+		*test[count] = count;
+		cout << count << ": " << *test[count] << endl;
+	}
